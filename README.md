@@ -1,7 +1,7 @@
 <h1 align="center">Hi, I'm Azharuddin 👋</h1>
 
 <p align="center">
-  <b>Senior Backend Engineer · Go & Microservices</b><br/>
+  <b>Senior Fullstack Engineer · Go · TypeScript · React · Microservices</b><br/>
   10 years shipping software — from Web Developer to Backend Engineer scaling e-commerce at production scale.
 </p>
 
@@ -20,11 +20,11 @@
 
 ## 👨‍💻 About Me
 
-Backend Engineer with **10 years** in the tech industry — from Web Developer → Developer → Backend Engineer. I've helped rebuild and scale **Jamtangan.com & Voila** from a PHP monolith into a multi-tenant, event-driven **microservices** ecosystem serving 2 brands on one platform. I care about clean architecture, testable code, and systems that stay reliable under load. These days I also design and operate **multi-agent AI development workflows** to ship faster without dropping quality.
+Fullstack Engineer with **10 years** in the tech industry — from Web Developer → Developer → Backend/Fullstack Engineer. I've helped rebuild and scale **Jamtangan.com & Voila** from a PHP monolith into a multi-tenant, event-driven **microservices** ecosystem serving 2 brands on one platform — building both the Go services and the React front-office that sits on top. I care about clean architecture, testable code, and systems that stay reliable under load. These days I also design and operate **multi-agent AI development workflows** to ship faster without dropping quality.
 
-- 🔭 Currently: Backend Engineer @ **PT. Ming Jaya Sejahtera (Catalyst Tech / Machtwatch)**
+- 🔭 Currently: Fullstack Engineer @ **PT. Ming Jaya Sejahtera (Catalyst Tech / Machtwatch)**
 - 🤖 Building: a **14-role AI-agent dev team** on Claude Code + MCP with quality gates & ADRs
-- 🧩 I pair deep backend engineering with an architect's eye — designing the system, not just the endpoint
+- 🧩 Comfortable across the stack — Go microservices, GraphQL/REST APIs, and React frontends
 - 📍 Lamongan, Jawa Timur, Indonesia
 
 ---
@@ -80,16 +80,87 @@ Designed and operate a **multi-agent AI development workflow** for Go microservi
 
 ## 🛠️ Tech Stack
 
-| | |
-|---|---|
-| **Backend** | Go (Gin, Echo, chi), PHP (Laravel, Yii, CodeIgniter), Node.js |
-| **API** | GraphQL (gqlgen, Apollo Federation), REST, gRPC |
-| **Frontend** | React.js, React Native, AngularJS |
-| **Database** | PostgreSQL, MySQL, MongoDB, Redis, Elasticsearch, Typesense |
-| **Messaging** | NSQ, RabbitMQ, Kafka, Amazon SQS |
-| **Cloud & Infra** | AWS (EKS, S3, CodeBuild), GCP, Docker, Kubernetes (Helm) |
-| **Observability** | OpenTelemetry, Prometheus, NewRelic, SonarQube |
-| **AI / Agentic** | opencode, Claude Code, MCP, agentic workflow design |
+**Languages**
+
+![Go](https://img.shields.io/badge/Go-00ADD8?style=flat-square&logo=go&logoColor=white)
+![PHP](https://img.shields.io/badge/PHP-777BB4?style=flat-square&logo=php&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
+![SQL](https://img.shields.io/badge/SQL-4479A1?style=flat-square&logo=postgresql&logoColor=white)
+![Bash](https://img.shields.io/badge/Bash-4EAA25?style=flat-square&logo=gnubash&logoColor=white)
+
+**Backend & Frameworks**
+
+![Gin](https://img.shields.io/badge/Gin-008ECF?style=flat-square&logo=go&logoColor=white)
+![Echo](https://img.shields.io/badge/Echo-00ADD8?style=flat-square&logo=go&logoColor=white)
+![chi](https://img.shields.io/badge/chi-00ADD8?style=flat-square&logo=go&logoColor=white)
+![Node.js](https://img.shields.io/badge/Node.js-339933?style=flat-square&logo=nodedotjs&logoColor=white)
+![Laravel](https://img.shields.io/badge/Laravel-FF2D20?style=flat-square&logo=laravel&logoColor=white)
+![CodeIgniter](https://img.shields.io/badge/CodeIgniter-EF4223?style=flat-square&logo=codeigniter&logoColor=white)
+![Yii](https://img.shields.io/badge/Yii-0073BB?style=flat-square&logo=php&logoColor=white)
+
+**API**
+
+![GraphQL](https://img.shields.io/badge/GraphQL-E10098?style=flat-square&logo=graphql&logoColor=white)
+![Apollo Federation](https://img.shields.io/badge/Apollo%20Federation-311C87?style=flat-square&logo=apollographql&logoColor=white)
+![REST](https://img.shields.io/badge/REST-005571?style=flat-square&logo=json&logoColor=white)
+![gRPC](https://img.shields.io/badge/gRPC-244B5A?style=flat-square&logo=trpc&logoColor=white)
+![Protobuf](https://img.shields.io/badge/Protobuf-EA4335?style=flat-square&logo=protobuf&logoColor=white)
+
+**Frontend**
+
+![React](https://img.shields.io/badge/React-61DAFB?style=flat-square&logo=react&logoColor=black)
+![React Native](https://img.shields.io/badge/React%20Native-20232A?style=flat-square&logo=react&logoColor=61DAFB)
+![AngularJS](https://img.shields.io/badge/AngularJS-DD0031?style=flat-square&logo=angular&logoColor=white)
+![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white)
+![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white)
+
+**Databases & Search**
+
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white)
+![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=flat-square&logo=mysql&logoColor=white)
+![MongoDB](https://img.shields.io/badge/MongoDB-47A248?style=flat-square&logo=mongodb&logoColor=white)
+![Redis](https://img.shields.io/badge/Redis-DC382D?style=flat-square&logo=redis&logoColor=white)
+![Elasticsearch](https://img.shields.io/badge/Elasticsearch-005571?style=flat-square&logo=elasticsearch&logoColor=white)
+![Typesense](https://img.shields.io/badge/Typesense-1A1A2E?style=flat-square&logo=algolia&logoColor=white)
+
+**Messaging & Streaming**
+
+![NSQ](https://img.shields.io/badge/NSQ-2E7D32?style=flat-square&logo=apachekafka&logoColor=white)
+![RabbitMQ](https://img.shields.io/badge/RabbitMQ-FF6600?style=flat-square&logo=rabbitmq&logoColor=white)
+![Kafka](https://img.shields.io/badge/Apache%20Kafka-231F20?style=flat-square&logo=apachekafka&logoColor=white)
+![Amazon SQS](https://img.shields.io/badge/Amazon%20SQS-FF4F8B?style=flat-square&logo=amazonsqs&logoColor=white)
+
+**Cloud & DevOps**
+
+![AWS](https://img.shields.io/badge/AWS-232F3E?style=flat-square&logo=amazonwebservices&logoColor=white)
+![GCP](https://img.shields.io/badge/Google%20Cloud-4285F4?style=flat-square&logo=googlecloud&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white)
+![Kubernetes](https://img.shields.io/badge/Kubernetes-326CE5?style=flat-square&logo=kubernetes&logoColor=white)
+![Helm](https://img.shields.io/badge/Helm-0F1689?style=flat-square&logo=helm&logoColor=white)
+![KrakenD](https://img.shields.io/badge/KrakenD-0095D5?style=flat-square&logo=krakenjs&logoColor=white)
+![Linux](https://img.shields.io/badge/Linux-FCC624?style=flat-square&logo=linux&logoColor=black)
+
+**Observability & Quality**
+
+![OpenTelemetry](https://img.shields.io/badge/OpenTelemetry-425CC7?style=flat-square&logo=opentelemetry&logoColor=white)
+![Prometheus](https://img.shields.io/badge/Prometheus-E6522C?style=flat-square&logo=prometheus&logoColor=white)
+![New Relic](https://img.shields.io/badge/New%20Relic-1CE783?style=flat-square&logo=newrelic&logoColor=black)
+![SonarQube](https://img.shields.io/badge/SonarQube-4E9BCD?style=flat-square&logo=sonarqube&logoColor=white)
+![golangci-lint](https://img.shields.io/badge/golangci--lint-00ADD8?style=flat-square&logo=go&logoColor=white)
+
+**AI / Agentic**
+
+![Claude](https://img.shields.io/badge/Claude%20Code-D97757?style=flat-square&logo=anthropic&logoColor=white)
+![MCP](https://img.shields.io/badge/MCP-1A1A2E?style=flat-square&logo=modelcontextprotocol&logoColor=white)
+![opencode](https://img.shields.io/badge/opencode-000000?style=flat-square&logo=opencollective&logoColor=white)
+
+**Tools**
+
+![Git](https://img.shields.io/badge/Git-F05032?style=flat-square&logo=git&logoColor=white)
+![Jira](https://img.shields.io/badge/Jira-0052CC?style=flat-square&logo=jira&logoColor=white)
+![Confluence](https://img.shields.io/badge/Confluence-172B4D?style=flat-square&logo=confluence&logoColor=white)
+![Postman](https://img.shields.io/badge/Postman-FF6C37?style=flat-square&logo=postman&logoColor=white)
 
 ---
 
