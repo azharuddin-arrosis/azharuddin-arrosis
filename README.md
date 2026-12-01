@@ -76,7 +76,7 @@ Three things running in parallel right now, plus a decade of e-commerce behind t
 - **eDOT — eSuite eProcurement** · AI-Augmented Engineer, Sept 2026–Present. Multi-module enterprise procurement, Go + Next.js, run on the agent pipeline below.
 - **PT. Sinergi Informatika Semen Indonesia (SISI)** · Senior Software Engineer, Aug 2026–Present. Back at SISI to build the Peruri e-procurement portal, Laravel + React.
 - **PT. Ming Jaya Sejahtera (Catalyst Tech)** — Jamtangan.com & Voila · Backend Engineer, 2018–2026. Ten years of e-commerce: a PHP monolith turned into multi-tenant Go microservices.
-- 📍 Lamongan, Jawa Timur, Indonesia
+- 📍 Gresik, Jawa Timur, Indonesia
 
 ---
 
