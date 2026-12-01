@@ -368,8 +368,6 @@ Impact: took campus ordering online and gave employees self-service training and
 
 ## Portfolio
 
-Per-product breakdowns live in [`notes/portfolio/`](notes/portfolio/).
-
 ### Twin Brother Studio · 2020–now
 
 | Project | What it is | Tags |
