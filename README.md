@@ -112,11 +112,20 @@ Self-founded. Every client since 2020 I found on my own.
 
 Multi-module enterprise procurement platform for a national EDI company — procurement, supply, QSR, and finance modules, each a Go service with its own Next.js app.
 
-| Area | What I built |
-| --- | --- |
-| Backend services | Go hexagonal (ports & adapters), Fiber + gRPC, MongoDB, Redis, RabbitMQ — catalogue and branch-availability logic, procurement and supply flows |
-| Frontend apps | Turborepo + pnpm monorepo — Next.js apps for procurement, supply, QSR and finance, plus the shared packages they run on |
-| Delivery model | YouTrack tickets (`EPC-*`), one MR per repo + target branch with one commit per ticket so any ticket can be reverted alone, Sonar gate scored on the diff only, AI review bot plus a local reviewer before an MR flips to Ready |
+| Feature area | What I built | Tech |
+| --- | --- | --- |
+| **Process Automator** | A no-code automation builder for procurement documents: triggers, steps, and a **Send Notification** action — flag-gated per company, wired into Add/Edit Step with a template picker, validation, User Activities diff, and Execution History | Go · Next.js · TanStack Query · Remote Config flags |
+| **Notification pipeline** | Template-driven email per document (job request, contract, purchase request differ), a hard 3 s ceiling when calling the Notification Engine, recipient handling, and invalid-template rejection on save and on deactivate | Go gRPC · Novu · Hermes templates |
+| **Custom Views** | Reusable saved grids across modules: creator-scoped default views (fixed a leak where one user's default bled into others), delete failures surfaced instead of silently swallowed, active-view wiring guarded by tests | React · TanStack Query · vitest |
+| **Purchase Order & PO Changes** | Multi-column document search, status shown as display labels instead of raw slugs in activity logs, pinned action column, sort-indicator fix, "+N others" line-item hover, related-document tables aligned to Figma | Go · Next.js |
+| **Catalogue & branch availability** | Editable branch availability, branch per import line instead of inferred, explicit "All Branches" storage, catalogue reads | Go hexagonal · MongoDB |
+| **Scheduled Reports** | Recipient shown as email instead of a name, saved custom view shown by name instead of id, report history generation skipping legacy files | Next.js · Go |
+| **Sourcing Event** | Only published, active forms offered in pickers; approver shown once in approval progress | Go · React |
+| **Comment attribution** | Vendor/buyer company name stamped on PO, PO Change, contract and job-request comments across brands | Go |
+| **Access control** | Bank Statement sidebar and route gated by RNP permission instead of being always visible | React · RBAC |
+| **Data operations** | Media bucket migration (public → private) with a production runbook, VIR sequence backfill, feeder sequence design | Go · MongoDB · ops runbook |
+
+Delivery detail: YouTrack tickets (`EPC-*`) → one MR per repo + target branch with one commit per ticket so any ticket can be reverted alone → Sonar gate scored on the diff only, AI review bot plus a local reviewer before an MR flips to Ready.
 
 ### How the AI workflow runs on eSuite
 
@@ -138,7 +147,7 @@ Detail that matters:
 - **Shared-infrastructure check before code** — if a feature hangs a breaker, cache, retry budget or decorator on something other live features already use, the blast radius and the flag-off cost get answered in writing *before* building, not at review time.
 - **Continuity** — `logwork/` (rolling five days, each entry ending with a `Next` line), `worktodo/` for per-day investigation notes and triage sweeps, `daily/` standup reports, `pr-notes/` per-ticket MR notes with screenshots.
 
-### PT. Sinergi Informatika Semen Indonesia (SISI) — Software Engineer · 2026–now
+### PT. Sinergi Informatika Semen Indonesia (SISI) — Senior Software Engineer · 2026–now
 
 Returned in 2026 to build the Peruri e-procurement portal: Laravel 11 API + React 18 SPA, run as an agent team under least privilege.
 
