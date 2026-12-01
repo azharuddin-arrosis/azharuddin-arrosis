@@ -98,8 +98,6 @@ I don't use AI as autocomplete. I build the engineering system around it — age
 
 ## Experience
 
-Deeper notes per role — scope, stack decisions, what broke and why — live in [`notes/experience/`](notes/experience/).
-
 ### Twin Brother Studio — Founder & Owner · 2020–now
 
 Self-founded. Every client since 2020 I found on my own.
