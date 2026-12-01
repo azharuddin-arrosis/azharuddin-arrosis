@@ -1,170 +1,192 @@
 <h1 align="center">Hi, I'm Azharuddin 👋</h1>
 
 <p align="center">
-  <b>Senior Fullstack Engineer · Go · TypeScript · React · Microservices</b><br/>
-  10 years shipping software — from Web Developer to Backend Engineer scaling e-commerce at production scale.
+  <b>Senior Software Engineer · AI-Augmented · Go · TypeScript · React</b><br/>
+  I build production systems with AI as a partner I direct, not autocomplete I lean on. I design and run multi-agent development workflows with quality gates, and I've spent ten years shipping e-commerce at production scale — from a PHP monolith to a multi-tenant Go microservices platform. Today I run my own studio: I find the clients, build the product, and ship it end to end.
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Go-00ADD8?style=for-the-badge&logo=go&logoColor=white" />
-  <img src="https://img.shields.io/badge/GraphQL-E10098?style=for-the-badge&logo=graphql&logoColor=white" />
-  <img src="https://img.shields.io/badge/PostgreSQL-4169E1?style=for-the-badge&logo=postgresql&logoColor=white" />
-  <img src="https://img.shields.io/badge/MongoDB-47A248?style=for-the-badge&logo=mongodb&logoColor=white" />
-  <img src="https://img.shields.io/badge/Redis-DC382D?style=for-the-badge&logo=redis&logoColor=white" />
-  <img src="https://img.shields.io/badge/Kubernetes-326CE5?style=for-the-badge&logo=kubernetes&logoColor=white" />
-  <img src="https://img.shields.io/badge/AWS-232F3E?style=for-the-badge&logo=amazonwebservices&logoColor=white" />
-  <img src="https://img.shields.io/badge/React-61DAFB?style=for-the-badge&logo=react&logoColor=black" />
+  <img src="https://img.shields.io/badge/Go-00ADD8?style=flat-square&logo=go&logoColor=white" alt="Go" />
+  <img src="https://img.shields.io/badge/PHP-777BB4?style=flat-square&logo=php&logoColor=white" alt="PHP" />
+  <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black" alt="JavaScript" />
+  <img src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript" />
+  <img src="https://img.shields.io/badge/SQL-4479A1?style=flat-square&logo=postgresql&logoColor=white" alt="SQL" />
+  <img src="https://img.shields.io/badge/Bash-4EAA25?style=flat-square&logo=gnubash&logoColor=white" alt="Bash" />
+  <img src="https://img.shields.io/badge/Gin-008ECF?style=flat-square&logo=go&logoColor=white" alt="Gin" />
+  <img src="https://img.shields.io/badge/Echo-00ADD8?style=flat-square&logo=go&logoColor=white" alt="Echo" />
+  <img src="https://img.shields.io/badge/chi-00ADD8?style=flat-square&logo=go&logoColor=white" alt="chi" />
+  <img src="https://img.shields.io/badge/Node.js-339933?style=flat-square&logo=nodedotjs&logoColor=white" alt="Node.js" />
+  <img src="https://img.shields.io/badge/Laravel-FF2D20?style=flat-square&logo=laravel&logoColor=white" alt="Laravel" />
+  <img src="https://img.shields.io/badge/CodeIgniter-EF4223?style=flat-square&logo=codeigniter&logoColor=white" alt="CodeIgniter" />
+  <img src="https://img.shields.io/badge/Yii-0073BB?style=flat-square&logo=php&logoColor=white" alt="Yii" />
+  <img src="https://img.shields.io/badge/GraphQL-E10098?style=flat-square&logo=graphql&logoColor=white" alt="GraphQL" />
+  <img src="https://img.shields.io/badge/Apollo%20Federation-311C87?style=flat-square&logo=apollographql&logoColor=white" alt="Apollo Federation" />
+  <img src="https://img.shields.io/badge/REST-005571?style=flat-square&logo=json&logoColor=white" alt="REST" />
+  <img src="https://img.shields.io/badge/gRPC-244B5A?style=flat-square&logo=trpc&logoColor=white" alt="gRPC" />
+  <img src="https://img.shields.io/badge/Protobuf-EA4335?style=flat-square&logo=protobuf&logoColor=white" alt="Protobuf" />
+  <img src="https://img.shields.io/badge/React-61DAFB?style=flat-square&logo=react&logoColor=black" alt="React" />
+  <img src="https://img.shields.io/badge/Next.js-000000?style=flat-square&logo=nextdotjs&logoColor=white" alt="Next.js" />
+  <img src="https://img.shields.io/badge/Nuxt-00DC82?style=flat-square&logo=nuxt&logoColor=white" alt="Nuxt" />
+  <img src="https://img.shields.io/badge/Vue-4FC08D?style=flat-square&logo=vuedotjs&logoColor=white" alt="Vue" />
+  <img src="https://img.shields.io/badge/React%20Native-20232A?style=flat-square&logo=react&logoColor=61DAFB" alt="React Native" />
+  <img src="https://img.shields.io/badge/AngularJS-DD0031?style=flat-square&logo=angular&logoColor=white" alt="AngularJS" />
+  <img src="https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white" alt="HTML5" />
+  <img src="https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white" alt="CSS3" />
+  <img src="https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white" alt="PostgreSQL" />
+  <img src="https://img.shields.io/badge/MySQL-4479A1?style=flat-square&logo=mysql&logoColor=white" alt="MySQL" />
+  <img src="https://img.shields.io/badge/MongoDB-47A248?style=flat-square&logo=mongodb&logoColor=white" alt="MongoDB" />
+  <img src="https://img.shields.io/badge/Redis-DC382D?style=flat-square&logo=redis&logoColor=white" alt="Redis" />
+  <img src="https://img.shields.io/badge/Elasticsearch-005571?style=flat-square&logo=elasticsearch&logoColor=white" alt="Elasticsearch" />
+  <img src="https://img.shields.io/badge/Typesense-1A1A2E?style=flat-square&logo=algolia&logoColor=white" alt="Typesense" />
+  <img src="https://img.shields.io/badge/NSQ-2E7D32?style=flat-square&logo=apachekafka&logoColor=white" alt="NSQ" />
+  <img src="https://img.shields.io/badge/RabbitMQ-FF6600?style=flat-square&logo=rabbitmq&logoColor=white" alt="RabbitMQ" />
+  <img src="https://img.shields.io/badge/Apache%20Kafka-231F20?style=flat-square&logo=apachekafka&logoColor=white" alt="Kafka" />
+  <img src="https://img.shields.io/badge/Amazon%20SQS-FF4F8B?style=flat-square&logo=amazonsqs&logoColor=white" alt="Amazon SQS" />
+  <img src="https://img.shields.io/badge/AWS-232F3E?style=flat-square&logo=amazonwebservices&logoColor=white" alt="AWS" />
+  <img src="https://img.shields.io/badge/Google%20Cloud-4285F4?style=flat-square&logo=googlecloud&logoColor=white" alt="GCP" />
+  <img src="https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white" alt="Docker" />
+  <img src="https://img.shields.io/badge/Kubernetes-326CE5?style=flat-square&logo=kubernetes&logoColor=white" alt="Kubernetes" />
+  <img src="https://img.shields.io/badge/Helm-0F1689?style=flat-square&logo=helm&logoColor=white" alt="Helm" />
+  <img src="https://img.shields.io/badge/KrakenD-0095D5?style=flat-square&logo=krakenjs&logoColor=white" alt="KrakenD" />
+  <img src="https://img.shields.io/badge/Linux-FCC624?style=flat-square&logo=linux&logoColor=black" alt="Linux" />
+  <img src="https://img.shields.io/badge/OpenTelemetry-425CC7?style=flat-square&logo=opentelemetry&logoColor=white" alt="OpenTelemetry" />
+  <img src="https://img.shields.io/badge/Prometheus-E6522C?style=flat-square&logo=prometheus&logoColor=white" alt="Prometheus" />
+  <img src="https://img.shields.io/badge/New%20Relic-1CE783?style=flat-square&logo=newrelic&logoColor=black" alt="New Relic" />
+  <img src="https://img.shields.io/badge/SonarQube-4E9BCD?style=flat-square&logo=sonarqube&logoColor=white" alt="SonarQube" />
+  <img src="https://img.shields.io/badge/golangci--lint-00ADD8?style=flat-square&logo=go&logoColor=white" alt="golangci-lint" />
+  <img src="https://img.shields.io/badge/Claude%20Code-D97757?style=flat-square&logo=anthropic&logoColor=white" alt="Claude Code" />
+  <img src="https://img.shields.io/badge/Antigravity-4285F4?style=flat-square&logo=google&logoColor=white" alt="Antigravity" />
+  <img src="https://img.shields.io/badge/gemini--cli-8E75B2?style=flat-square&logo=googlegemini&logoColor=white" alt="gemini-cli" />
+  <img src="https://img.shields.io/badge/opencode-000000?style=flat-square&logo=opencollective&logoColor=white" alt="opencode" />
+  <img src="https://img.shields.io/badge/Pi-605DEC?style=flat-square" alt="Pi" />
+  <img src="https://img.shields.io/badge/MCP-1A1A2E?style=flat-square&logo=modelcontextprotocol&logoColor=white" alt="MCP" />
+  <img src="https://img.shields.io/badge/Git-F05032?style=flat-square&logo=git&logoColor=white" alt="Git" />
+  <img src="https://img.shields.io/badge/Jira-0052CC?style=flat-square&logo=jira&logoColor=white" alt="Jira" />
+  <img src="https://img.shields.io/badge/Confluence-172B4D?style=flat-square&logo=confluence&logoColor=white" alt="Confluence" />
+  <img src="https://img.shields.io/badge/Postman-FF6C37?style=flat-square&logo=postman&logoColor=white" alt="Postman" />
 </p>
 
 ---
 
-## 👨‍💻 About Me
+## About Me
 
-Fullstack Engineer with **10 years** in the tech industry — from Web Developer → Developer → Backend/Fullstack Engineer. I've helped rebuild and scale **Jamtangan.com & Voila** from a PHP monolith into a multi-tenant, event-driven **microservices** ecosystem serving 2 brands on one platform — building both the Go services and the React front-office that sits on top. I care about clean architecture, testable code, and systems that stay reliable under load. These days I also design and operate **multi-agent AI development workflows** to ship faster without dropping quality.
-
-- 🔭 Currently: Fullstack Engineer @ **PT. Ming Jaya Sejahtera (Catalyst Tech / Machtwatch)**
-- 🤖 Building: a **14-role AI-agent dev team** on Claude Code + MCP with quality gates & ADRs
-- 🧩 Comfortable across the stack — Go microservices, GraphQL/REST APIs, and React frontends
+- **Twin Brother Studio** · Founder & Owner, 2020–now. My own studio. I find the clients, build the product, and ship. Client work plus in-house products.
+- **PT. Ming Jaya Sejahtera (Catalyst Tech)** — Jamtangan.com & Voila · Backend Engineer, 2018–now.
 - 📍 Lamongan, Jawa Timur, Indonesia
 
 ---
 
-## 🚀 Things I've Built
+## AI-Augmented / Agentic Engineering
 
-### 🛒 Jamtangan.com + Voila — Multi-tenant E-commerce Platform · *Machtwatch (2018–now)*
-Rebuilt from a PHP (Slim) monolith into dozens of independently deployable Go services behind a **GraphQL Federation** gateway, powering 2 brands on one platform.
+I build production software with a multi-agent AI team I run as architect and reviewer. Tools: opencode, Claude Code, MCP, Antigravity, gemini-cli, and Pi.
 
-- **Product & Catalog** — catalog with Elasticsearch + Typesense search & autocomplete, product detail pages, review system, watch comparison tool, and a **flashsale engine**
-- **Order & Checkout** — full order lifecycle (placed → processed → shipped → delivered), multi-channel checkout, **marketplace order ingestion** (Shopee, Tokopedia, Lazada)
-- **Payment** — multi-tenant, multi-gateway payment service (**Midtrans**, bank transfer, e-wallet, COD) with submission → confirmation → settlement, refunds, and invoice generation
-- **Inventory & Supply Chain** — multi-location stock, real-time stock sync across brands, **ERP integration** (purchase order, supplier management)
-- **Fulfillment & Logistics** — shipment orders, **AWB tracking**, multi-warehouse fulfillment
-- **Notification** — central service for email, push notification & **WhatsApp** with per-brand template engine
-- **Omnichannel & POS** — a **POS system (jt-pos-be)** for physical stores + channel source tracking
-- **CMS & Backoffice** — content management, product publishing, order dashboard, user management with **RBAC**
-- **Async & Scheduled** — background workers (email, payment, stock sync, data export) and midnight reconciliation / daily reporting jobs
-- **Platform** — internal SDK (cache, HMAC auth, middleware, encryption), event-driven backbone on **NSQ + RabbitMQ** (Protobuf), Docker multi-stage builds, **Kubernetes (Helm)**, AWS CodeBuild CI/CD, ≥80% test coverage & SonarQube gates, OpenTelemetry + Prometheus + NewRelic
-
-### 🌐 comodo.id — Fullstack · *Freelance (2023)*
-- Built **internal tools** (frontend) and user-facing pages
-- Developed backend services in **Go**
-
-### 🗺️ Astra International (SO Imam Bonjol) — Event Monitoring · *Freelance (2022–2023)*
-- Built an **end-to-end internal event monitoring app** (submission → approval flow)
-- Integrated **maps** to monitor ongoing events in real time
-
-### 🏭 Semen Indonesia Group (SISI) — Internal Enterprise Apps · *2017–2018*
-- **Optimus Mobile & Web** — consolidated multiple existing internal apps into one
-- Company **news portal** + REST APIs for various SIG internal applications
-- **Safety Hygiene Environment System**
-- **Course Learning Design (CLD)** module — DMS learning material per course, role settings, learning-partner management
-- Migrated **eLearning reports** into the app; monitored bugs in the SIG **HR Information System**
-
-### 🎓 Bandung Techno Park — Web Development · *2016–2017*
-- Built **dkantin.com** — a web-based online store
-- Helped develop **Semen Indonesia's e-learning platform** on Moodle
-- Built e-learning reports with CodeIgniter
+- **Quality gates** — mandatory principal review before every PR, enforced Clean Architecture / Repository / Factory patterns, passing `build` & `test`, and an ADR for every architectural decision
+- **Workflows** — feature, bug, bug-hunt, optimization, trivial — with automated agent-to-agent handoffs, per-agent token/context budgets, and templates for ADR, PrincipalReview, PerfReport (before/after), and FindingReport
+- **My role** — architect & reviewer: I define the spec, steer the agents, and approve every output
 
 ---
 
-## 🤖 AI-Augmented / Agentic Engineering
+## Experience
 
-Designed and operate a **multi-agent AI development workflow** for Go microservices on **opencode + Claude Code + MCP**:
+### Twin Brother Studio — Founder & Owner · 2020–now
 
-- A **14-role AI-agent team** (PM, Tech Lead, Backend/Frontend leads as *principal reviewers*, engineers, QA, bug hunter, optimizer) with a clear hierarchy
-- **Quality gates** — mandatory principal review before every PR, enforced Clean Architecture / Repository / Factory patterns, passing `build` & `test`, and an **ADR** for every architectural decision
-- **5 formal workflows** (feature, bug, bug-hunt, optimization, trivial) with automated agent-to-agent handoffs and per-agent token/context budgets
-- Acting as **architect & reviewer** — steering and approving agent output, not passive AI usage
+Self-founded. Every client since 2020 I found on my own.
 
----
+| Project | What it is | Tags |
+| --- | --- | --- |
+| TBS ERP (E-Proc TGM) | Enterprise Purchase-to-Pay — IAM/UAM (Ed25519 JWT, RBAC), ERP core (procurement, logistics, accounting, assets), API gateway, gRPC contracts, Nuxt 3 / Vue 3 frontend | Go · Nuxt · Vue |
+| comodo.id · Fullstack · 2023 | Cross-border e-commerce for marine commodities, Go + Next.js. Admin: product/catalog, orders, RBAC, inventory, payments, reporting. User-facing: listing/search, cart/checkout, order tracking | Go · Next.js |
+| Astra International SO Imam Bonjol · 2022–23 | End-to-end internal event monitoring app, submission → approval flow with a live map | Event Monitoring · Maps |
 
-## 🛠️ Tech Stack
+### PT. Ming Jaya Sejahtera (Catalyst Tech / Machtwatch) — Backend Engineer · 2018–now
 
-**Languages**
+One multi-tenant platform powering two premium sub-brands: **Jamtangan.com** (premium watch e-commerce) and **Voila**. Started as a PHP (Slim) monolith, rebuilt into dozens of independently deployable Go services behind a GraphQL Federation gateway (Go 1.13 → 1.24).
 
-![Go](https://img.shields.io/badge/Go-00ADD8?style=flat-square&logo=go&logoColor=white)
-![PHP](https://img.shields.io/badge/PHP-777BB4?style=flat-square&logo=php&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
-![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
-![SQL](https://img.shields.io/badge/SQL-4479A1?style=flat-square&logo=postgresql&logoColor=white)
-![Bash](https://img.shields.io/badge/Bash-4EAA25?style=flat-square&logo=gnubash&logoColor=white)
+| Domain | What I built |
+| --- | --- |
+| Multi-tenant core | Custom X-Client-Id routing (Go chi) isolating business logic per brand: separate payment flows, notification templates, and ERP handlers for Jamtangan vs Voila |
+| Catalog & search | Elasticsearch + Typesense autocomplete, product pages, reviews, watch comparison, flashsale engine |
+| Orders & checkout | Full lifecycle (placed → delivered), multi-channel, marketplace ingestion (Shopee, Tokopedia, Lazada) |
+| Payments | Midtrans + bank transfer + e-wallet + COD, submission → settlement, refunds, invoicing, reconciliation |
+| Inventory & ERP | Multi-location stock (warehouse + store) with real-time sync across brands and marketplaces; purchase order, supplier notification, incoming purchase with quality check; stock allocation per channel with quota management; ERP bridge to the external ERP with per-brand handlers |
+| Fulfillment | Shipment orders, AWB tracking, multi-warehouse with stock transfer |
+| Notifications | Email, push, WhatsApp with a per-brand template engine |
+| Omnichannel & POS | POS system for physical stores, channel source tracking |
+| CMS & backoffice | Content, product publishing, order dashboard, user management with RBAC (roles, permissions, activity log) |
+| Platform | Internal SDK (cache, HMAC auth, middleware, encryption), NSQ + RabbitMQ (Protobuf), Docker multi-stage, Kubernetes (Helm), AWS CodeBuild, ≥80% coverage with SonarQube + golangci-lint gates, OpenTelemetry + Prometheus + NewRelic |
 
-**Backend & Frameworks**
+### PT. Sinergi Informatika Semen Indonesia (SISI) — Software Engineer · 2017–18
 
-![Gin](https://img.shields.io/badge/Gin-008ECF?style=flat-square&logo=go&logoColor=white)
-![Echo](https://img.shields.io/badge/Echo-00ADD8?style=flat-square&logo=go&logoColor=white)
-![chi](https://img.shields.io/badge/chi-00ADD8?style=flat-square&logo=go&logoColor=white)
-![Node.js](https://img.shields.io/badge/Node.js-339933?style=flat-square&logo=nodedotjs&logoColor=white)
-![Laravel](https://img.shields.io/badge/Laravel-FF2D20?style=flat-square&logo=laravel&logoColor=white)
-![CodeIgniter](https://img.shields.io/badge/CodeIgniter-EF4223?style=flat-square&logo=codeigniter&logoColor=white)
-![Yii](https://img.shields.io/badge/Yii-0073BB?style=flat-square&logo=php&logoColor=white)
+Enterprise internal apps for Indonesia's state-owned cement group.
 
-**API**
+| Project | What I built |
+| --- | --- |
+| Optimus Mobile & Web | Consolidated several internal apps into one. React Native + AngularJS frontends, PHP (Yii/CodeIgniter) + MySQL backend, EasyUI |
+| News portal | Company-wide internal news, with REST APIs consumed by other SIG apps |
+| SHE system | Digitized safety, hygiene, and environment reporting into a single system |
+| CLD module | DMS for learning material per course, role settings, and learning-partner management |
+| eLearning reports + HRIS | Migrated eLearning reports into the app and monitored bugs in the SIG HR Information System |
 
-![GraphQL](https://img.shields.io/badge/GraphQL-E10098?style=flat-square&logo=graphql&logoColor=white)
-![Apollo Federation](https://img.shields.io/badge/Apollo%20Federation-311C87?style=flat-square&logo=apollographql&logoColor=white)
-![REST](https://img.shields.io/badge/REST-005571?style=flat-square&logo=json&logoColor=white)
-![gRPC](https://img.shields.io/badge/gRPC-244B5A?style=flat-square&logo=trpc&logoColor=white)
-![Protobuf](https://img.shields.io/badge/Protobuf-EA4335?style=flat-square&logo=protobuf&logoColor=white)
+Impact: collapsed a scattered set of internal tools into one Optimus app with a single entry point, and moved safety and learning workflows from manual processes to centralized systems.
 
-**Frontend**
+### Bandung Techno Park — Web Developer · 2016–17
 
-![React](https://img.shields.io/badge/React-61DAFB?style=flat-square&logo=react&logoColor=black)
-![React Native](https://img.shields.io/badge/React%20Native-20232A?style=flat-square&logo=react&logoColor=61DAFB)
-![AngularJS](https://img.shields.io/badge/AngularJS-DD0031?style=flat-square&logo=angular&logoColor=white)
-![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white)
-![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white)
+| Project | What I built |
+| --- | --- |
+| dkantin.com | A web-based online store for a campus canteen (PHP, CodeIgniter) |
+| Semen Indonesia e-learning | Helped develop the e-learning platform on Moodle |
+| eLearning reports | Built reporting modules with CodeIgniter |
 
-**Databases & Search**
-
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white)
-![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=flat-square&logo=mysql&logoColor=white)
-![MongoDB](https://img.shields.io/badge/MongoDB-47A248?style=flat-square&logo=mongodb&logoColor=white)
-![Redis](https://img.shields.io/badge/Redis-DC382D?style=flat-square&logo=redis&logoColor=white)
-![Elasticsearch](https://img.shields.io/badge/Elasticsearch-005571?style=flat-square&logo=elasticsearch&logoColor=white)
-![Typesense](https://img.shields.io/badge/Typesense-1A1A2E?style=flat-square&logo=algolia&logoColor=white)
-
-**Messaging & Streaming**
-
-![NSQ](https://img.shields.io/badge/NSQ-2E7D32?style=flat-square&logo=apachekafka&logoColor=white)
-![RabbitMQ](https://img.shields.io/badge/RabbitMQ-FF6600?style=flat-square&logo=rabbitmq&logoColor=white)
-![Kafka](https://img.shields.io/badge/Apache%20Kafka-231F20?style=flat-square&logo=apachekafka&logoColor=white)
-![Amazon SQS](https://img.shields.io/badge/Amazon%20SQS-FF4F8B?style=flat-square&logo=amazonsqs&logoColor=white)
-
-**Cloud & DevOps**
-
-![AWS](https://img.shields.io/badge/AWS-232F3E?style=flat-square&logo=amazonwebservices&logoColor=white)
-![GCP](https://img.shields.io/badge/Google%20Cloud-4285F4?style=flat-square&logo=googlecloud&logoColor=white)
-![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white)
-![Kubernetes](https://img.shields.io/badge/Kubernetes-326CE5?style=flat-square&logo=kubernetes&logoColor=white)
-![Helm](https://img.shields.io/badge/Helm-0F1689?style=flat-square&logo=helm&logoColor=white)
-![KrakenD](https://img.shields.io/badge/KrakenD-0095D5?style=flat-square&logo=krakenjs&logoColor=white)
-![Linux](https://img.shields.io/badge/Linux-FCC624?style=flat-square&logo=linux&logoColor=black)
-
-**Observability & Quality**
-
-![OpenTelemetry](https://img.shields.io/badge/OpenTelemetry-425CC7?style=flat-square&logo=opentelemetry&logoColor=white)
-![Prometheus](https://img.shields.io/badge/Prometheus-E6522C?style=flat-square&logo=prometheus&logoColor=white)
-![New Relic](https://img.shields.io/badge/New%20Relic-1CE783?style=flat-square&logo=newrelic&logoColor=black)
-![SonarQube](https://img.shields.io/badge/SonarQube-4E9BCD?style=flat-square&logo=sonarqube&logoColor=white)
-![golangci-lint](https://img.shields.io/badge/golangci--lint-00ADD8?style=flat-square&logo=go&logoColor=white)
-
-**AI / Agentic**
-
-![Claude](https://img.shields.io/badge/Claude%20Code-D97757?style=flat-square&logo=anthropic&logoColor=white)
-![MCP](https://img.shields.io/badge/MCP-1A1A2E?style=flat-square&logo=modelcontextprotocol&logoColor=white)
-![opencode](https://img.shields.io/badge/opencode-000000?style=flat-square&logo=opencollective&logoColor=white)
-
-**Tools**
-
-![Git](https://img.shields.io/badge/Git-F05032?style=flat-square&logo=git&logoColor=white)
-![Jira](https://img.shields.io/badge/Jira-0052CC?style=flat-square&logo=jira&logoColor=white)
-![Confluence](https://img.shields.io/badge/Confluence-172B4D?style=flat-square&logo=confluence&logoColor=white)
-![Postman](https://img.shields.io/badge/Postman-FF6C37?style=flat-square&logo=postman&logoColor=white)
+Impact: took campus ordering online and gave employees self-service training and reporting through the Moodle platform.
 
 ---
 
-## 📊 GitHub Stats
+## Portfolio
+
+### PT. Ming Jaya Sejahtera (Catalyst Tech / Machtwatch) · 2018–now
+
+Products and systems built on the Catalyst Platform — two e-commerce storefronts, a multi-tenant backoffice, POS, internal tooling, and inventory systems.
+
+| Project | What it is | Tags |
+| --- | --- | --- |
+| Jamtangan.com — Storefront | Premium watch storefront: catalog, PDP, reviews, checkout, flashsale engine | Storefront · GraphQL · Elasticsearch |
+| Voila — Storefront | Second-brand storefront on the same multi-tenant platform | Multi-tenant · Storefront |
+| XMS — Catalyst Backoffice | Multi-tenant backoffice for products, orders, content, and RBAC across brands | CMS · RBAC · React |
+| XMS — Multi-Tenant | Tenant switcher and per-brand data isolation via the X-Client-Id routing layer | X-Client-Id · Isolation |
+| POS — Jamtangan | Point-of-sale for physical stores with stock sync and channel source tracking | POS · Omnichannel |
+| POS — Voila | Voila POS on the same engine, configured per tenant | POS · Multi-tenant |
+| Internal Tools — Jamtangan | Operational internal tooling: order, content, and config management | Internal Tools · Backoffice |
+| Internal Tools — Voila | Voila operational panel, sharing components with the Jamtangan tools | Internal Tools · Ops |
+| Reseller — Voila | Reseller portal: order management, special pricing, performance tracking | Reseller · B2B |
+| Inventory Management | Multi-location inventory: real-time stock, ERP integration, fulfillment | Inventory · Supply Chain |
+
+### Twin Brother Studio · 2020–now
+
+| Project | What it is | Tags |
+| --- | --- | --- |
+| comodo.id | Cross-border e-commerce for marine commodities, Go + Next.js | Go · Next.js · E-commerce |
+| Astra International SO Imam Bonjol | Event monitoring app, submission → approval flow with a live map | Event Monitoring · Maps |
+| TBS ERP E-Proc | Enterprise Purchase-to-Pay ERP | Go · Nuxt · Vue |
+
+### PT. Sinergi Informatika Semen Indonesia (SISI) · 2017–18
+
+| Project | What it is | Tags |
+| --- | --- | --- |
+| Optimus Mobile & Web | Consolidated several internal apps into one | React Native · AngularJS · PHP |
+| News portal | Company-wide internal news + REST APIs | PHP · MySQL |
+| SHE system | Safety, hygiene, and environment reporting | PHP · Web |
+| CLD module | Course learning design DMS | PHP · MySQL |
+
+### Bandung Techno Park · 2016–17
+
+| Project | What it is | Tags |
+| --- | --- | --- |
+| dkantin.com | Campus online store | PHP · CodeIgniter |
+| e-learning | Semen Indonesia e-learning platform | Moodle · PHP |
+
+---
+
+## GitHub Stats
 
 <p align="center">
   <img height="165" src="https://github-readme-stats.vercel.app/api?username=azharuddin-arrosis&show_icons=true&theme=tokyonight&hide_border=true&count_private=true" />
@@ -177,7 +199,7 @@ Designed and operate a **multi-agent AI development workflow** for Go microservi
 
 ---
 
-## 📫 Reach Me
+## Reach Me
 
 <p align="center">
   <a href="https://www.linkedin.com/in/azharoce"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" /></a>
