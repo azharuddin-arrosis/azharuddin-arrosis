@@ -424,6 +424,15 @@ Products and systems built on the Catalyst Platform — two e-commerce storefron
 
 ---
 
+## Reach Me
+
+<p align="center">
+  <a href="https://www.linkedin.com/in/azharoce"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" /></a>
+  <a href="mailto:azharoce@gmail.com"><img src="https://img.shields.io/badge/Email-EA4335?style=for-the-badge&logo=gmail&logoColor=white" /></a>
+</p>
+
+---
+
 ## GitHub Stats
 
 <p align="center">
@@ -435,11 +444,3 @@ Products and systems built on the Catalyst Platform — two e-commerce storefron
   <img src="https://github-readme-streak-stats.herokuapp.com/?user=azharuddin-arrosis&theme=tokyonight&hide_border=true" />
 </p>
 
----
-
-## Reach Me
-
-<p align="center">
-  <a href="https://www.linkedin.com/in/azharoce"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" /></a>
-  <a href="mailto:azharoce@gmail.com"><img src="https://img.shields.io/badge/Email-EA4335?style=for-the-badge&logo=gmail&logoColor=white" /></a>
-</p>
