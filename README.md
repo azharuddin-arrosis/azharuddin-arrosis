@@ -78,11 +78,21 @@
 
 ## AI-Augmented / Agentic Engineering
 
-I build production software with a multi-agent AI team I run as architect and reviewer. Tools: opencode, Claude Code, MCP, Antigravity, gemini-cli, and Pi.
+I don't use AI as autocomplete. I build the engineering system around it — agent rosters, formal workflows, and gates. Three implementations, all in daily use.
 
-- **Quality gates** — mandatory principal review before every PR, enforced Clean Architecture / Repository / Factory patterns, passing `build` & `test`, and an ADR for every architectural decision
-- **Workflows** — feature, bug, bug-hunt, optimization, trivial — with automated agent-to-agent handoffs, per-agent token/context budgets, and templates for ADR, PrincipalReview, PerfReport (before/after), and FindingReport
-- **My role** — architect & reviewer: I define the spec, steer the agents, and approve every output
+- **Domain squad — enterprise ERP.** 15 named agents parallelized per business module: PM/orchestrator, principal architect, IAM, procurement, warehouse, finance, assets, sales, production, frontend, DevOps, QA, UI/UX. Contract-first on gRPC/Protobuf, isolated tenant databases, work items synced to Plane and OpenProject.
+- **Reusable kit — any repo.** A stack-agnostic orchestrator + backend + frontend + QA kit with role definitions, definition-of-done, and anti-patterns, shipped with presets for Laravel + React. The API contract is written and agreed before integration starts.
+- **Token & memory standard.** Token-efficient agent configs (slim tool schemas, MCP loaded on demand), a cross-session `WORKLOG` discipline so every session starts from the last decision instead of re-reading the repo, and persistent memory across sessions.
+
+**Gates per feature**
+
+- **5 mandatory artifacts** — business guide, technical spec (DDL + REST contract + DTO), Mermaid sequence flow, tests ≥80% with a positive/negative/boundary matrix, and an upstream/downstream ERP chain map
+- **Pre-MR checklist → 1 ticket = 1 commit → MR with the 4 pillars** (problem, solution, impact, test results)
+- **Principal review before every PR**, `build` + `test` green, SonarQube + golangci-lint, ADR for every architectural decision
+
+**Toolchain** — opencode, Claude Code, MCP (context7, OpenProject, Figma), Antigravity, gemini-cli, Pi. Tracker-agnostic: OpenProject, Plane, YouTrack, Jira.
+
+**My role** — architect & reviewer: I write the spec, steer the agents, and approve every output.
 
 ---
 
@@ -95,8 +105,32 @@ Self-founded. Every client since 2020 I found on my own.
 | Project | What it is | Tags |
 | --- | --- | --- |
 | TBS ERP (E-Proc TGM) | Enterprise Purchase-to-Pay — IAM/UAM (Ed25519 JWT, RBAC), ERP core (procurement, logistics, accounting, assets), API gateway, gRPC contracts, Nuxt 3 / Vue 3 frontend | Go · Nuxt · Vue |
+| eDOT — eSuite eProcurement · Freelance · 2026–now | Multi-module enterprise procurement (procurement, supply, QSR, finance). Go hexagonal backend + Next.js Turborepo frontend, driven by a full AI SDLC pipeline — see below | Go · Next.js · Playwright · YouTrack |
+| Peruri E-Procurement · Freelance · 2026–now | State-owned (BUMN) procurement portal. Laravel 11 API + React 18 SPA, run by a 5-agent least-privilege team with worktree isolation and visual QA against Figma | Laravel · React · OpenProject |
 | comodo.id · Fullstack · 2023 | Cross-border e-commerce for marine commodities, Go + Next.js. Admin: product/catalog, orders, RBAC, inventory, payments, reporting. User-facing: listing/search, cart/checkout, order tracking | Go · Next.js |
 | Astra International SO Imam Bonjol · 2022–23 | End-to-end internal event monitoring app, submission → approval flow with a live map | Event Monitoring · Maps |
+
+### How the AI workflow runs
+
+Both freelance builds run on the same pipeline I wrote — PRD to merged MR. Every stage drops an artifact on disk, so a new session resumes from the last decision instead of re-reading the repo.
+
+| Stage | What actually happens | Artifact |
+| --- | --- | --- |
+| **1. PRD intake** | The PRD is pulled from the tracker (YouTrack / OpenProject) or the wiki and checked against a six-point completeness list. The verdict is binary — READY, or NOT READY and the pipeline **stops** and emits the open questions back to the PM. No guessing past a vague PRD. | `prd-verify-report.md`, `prd-questions.md` |
+| **2. Upstream** | Context bundle (both repos + PRD + design system + Figma) → decisions locked with their rejected alternative → task tree sized and ordered into waves → scenarios catalogued **before** any test code | `PLAN.md`, `TASK.md`, `SCENARIO.md`, `INTEGRATION_SCENARIO.md` |
+| **3. Downstream** | Each task is routed to one of three modes: **bundle** (one agent end-to-end), **direct** (sequential in the main session), or **parallel** (agents in separate git worktrees, capped at 3 concurrent) | commits, branches |
+| **4. Test cases** | Unit coverage tiered by domain sensitivity (80 / 90 / 95) → endpoint tests validated against the API spec → E2E in Maestro + Playwright → a live browser walk for what unit tests miss (stale query keys after mutation, token refresh storms, swallowed modal errors) | test suites, `SCENARIO.md` |
+| **5. Gates** | Local Sonar KPI ≥ 90 scored on the diff only, Semgrep + Gitleaks, AI review threads resolved, `check-types` / `vitest` / `lint` green (BE: `go test -race`, swagger), plus a blast-radius + zero-cost-when-off check for anything touching shared infrastructure | review report |
+| **6. Track** | YouTrack state follows the MR: Draft → Ready to Review → merged → Ready to Test → QA → Done. Code that's done but mis-stated loses its SP, so state sync is a rule, not a habit | ticket state |
+
+Detail that matters:
+
+- **Locked decisions** — each one is recorded with its reason and the alternative that was rejected, so the agent can't quietly drift back to the cheaper option mid-implementation.
+- **Test cases are per ticket** — one row per expected condition (not a fixed three), each row carrying before/after evidence. A "Pass" with an empty evidence cell is not allowed; unit tests are tabulated separately and never substitute for evidence.
+- **Shared-infrastructure check before code** — if a feature attaches a breaker, cache, retry budget or decorator onto something other live features already use, the blast radius and the flag-off cost get answered in writing *before* building, not at review time.
+- **Continuity** — `logwork/` (rolling 5 days, each entry ends with a `Next` line), `worktodo/` for per-day investigation notes and triage sweeps, `daily/` standup reports, `pr-notes/` per-ticket MR notes with screenshots. On the other project the same role is played by a `WORKLOG.md` read at the top of every session.
+- **Ship shape** — 1 repo + 1 target branch = 1 MR, 1 commit per ticket so any ticket can be reverted alone; MR description carries problem / solution / impact / test results; story points tracked weekly.
+- **Role split (Peruri)** — five roles under least privilege: only the two coder agents may touch code; the PM, the reviewer and the QA auditor verify the diff, the pipeline and the UI against Figma, and are explicitly forbidden from writing application code.
 
 ### PT. Ming Jaya Sejahtera (Catalyst Tech / Machtwatch) — Backend Engineer · 2018–now
 
