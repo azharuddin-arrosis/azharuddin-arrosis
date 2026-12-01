@@ -98,9 +98,38 @@ I don't use AI as autocomplete. I build the engineering system around it — age
 
 ## Experience
 
+Deeper notes per role — scope, stack decisions, what broke and why — live in [`notes/experience/`](notes/experience/).
+
 ### Twin Brother Studio — Founder & Owner · 2020–now
 
 Self-founded. Every client since 2020 I found on my own.
+
+<p>
+  <img src="https://img.shields.io/badge/Go-00ADD8?style=flat-square&logo=go&logoColor=white" alt="Go" />
+  <img src="https://img.shields.io/badge/Fiber-00ADD8?style=flat-square&logo=go&logoColor=white" alt="Fiber" />
+  <img src="https://img.shields.io/badge/gRPC-244c5a?style=flat-square&logo=grpc&logoColor=white" alt="gRPC" />
+  <img src="https://img.shields.io/badge/Protocol_Buffers-4285F4?style=flat-square&logo=protobuf&logoColor=white" alt="Protocol Buffers" />
+  <img src="https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white" alt="PostgreSQL" />
+  <img src="https://img.shields.io/badge/Redis-DC382D?style=flat-square&logo=redis&logoColor=white" alt="Redis" />
+  <img src="https://img.shields.io/badge/Nuxt-00DC82?style=flat-square&logo=nuxt&logoColor=white" alt="Nuxt" />
+  <img src="https://img.shields.io/badge/Vue.js-4FC08D?style=flat-square&logo=vuedotjs&logoColor=white" alt="Vue.js" />
+  <img src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript" />
+  <img src="https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white" alt="Tailwind CSS" />
+  <img src="https://img.shields.io/badge/Next.js-000000?style=flat-square&logo=nextdotjs&logoColor=white" alt="Next.js" />
+  <img src="https://img.shields.io/badge/OpenTelemetry-425CC7?style=flat-square&logo=opentelemetry&logoColor=white" alt="OpenTelemetry" />
+  <img src="https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white" alt="Docker" />
+  <img src="https://img.shields.io/badge/K3s-FFC61C?style=flat-square&logo=k3s&logoColor=black" alt="K3s" />
+  <img src="https://img.shields.io/badge/SonarQube-4E9BCD?style=flat-square&logo=sonarqube&logoColor=white" alt="SonarQube" />
+</p>
+
+| Layer | Stack |
+| --- | --- |
+| Backend | Go · hexagonal (ports & adapters) · Fiber v2 · gRPC + grpc-gateway |
+| Data | PostgreSQL (multi-tenant) · Redis · RabbitMQ |
+| Auth | JWT Ed25519 · dynamic RBAC · separate IAM service |
+| Frontend | Nuxt 3/4 · Vue 3 · TypeScript · Tailwind CSS · universal DataGrid |
+| Ops | Docker Compose · K3s · OpenObserve · OpenTelemetry |
+| Quality | SonarQube · golangci-lint · coverage floor on the modules that move money |
 
 | Project | What it is | Tags |
 | --- | --- | --- |
@@ -111,6 +140,41 @@ Self-founded. Every client since 2020 I found on my own.
 ### eDOT — eSuite eProcurement · AI-Augmented Engineer · 2026–now
 
 Multi-module enterprise procurement platform for a national EDI company — procurement, supply, QSR, and finance modules, each a Go service with its own Next.js app.
+
+<p>
+  <img src="https://img.shields.io/badge/Go-00ADD8?style=flat-square&logo=go&logoColor=white" alt="Go" />
+  <img src="https://img.shields.io/badge/Fiber-00ADD8?style=flat-square&logo=go&logoColor=white" alt="Fiber" />
+  <img src="https://img.shields.io/badge/gRPC-244c5a?style=flat-square&logo=grpc&logoColor=white" alt="gRPC" />
+  <img src="https://img.shields.io/badge/Protocol_Buffers-4285F4?style=flat-square&logo=protobuf&logoColor=white" alt="Protocol Buffers" />
+  <img src="https://img.shields.io/badge/MongoDB-47A248?style=flat-square&logo=mongodb&logoColor=white" alt="MongoDB" />
+  <img src="https://img.shields.io/badge/Redis-DC382D?style=flat-square&logo=redis&logoColor=white" alt="Redis" />
+  <img src="https://img.shields.io/badge/RabbitMQ-FF6600?style=flat-square&logo=rabbitmq&logoColor=white" alt="RabbitMQ" />
+  <img src="https://img.shields.io/badge/OpenTelemetry-425CC7?style=flat-square&logo=opentelemetry&logoColor=white" alt="OpenTelemetry" />
+  <img src="https://img.shields.io/badge/Next.js-000000?style=flat-square&logo=nextdotjs&logoColor=white" alt="Next.js" />
+  <img src="https://img.shields.io/badge/React-61DAFB?style=flat-square&logo=react&logoColor=black" alt="React" />
+  <img src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript" />
+  <img src="https://img.shields.io/badge/Turborepo-EF4444?style=flat-square&logo=turborepo&logoColor=white" alt="Turborepo" />
+  <img src="https://img.shields.io/badge/pnpm-F69220?style=flat-square&logo=pnpm&logoColor=white" alt="pnpm" />
+  <img src="https://img.shields.io/badge/TanStack_Query-FF4154?style=flat-square&logo=reactquery&logoColor=white" alt="TanStack Query" />
+  <img src="https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white" alt="Tailwind CSS" />
+  <img src="https://img.shields.io/badge/Vitest-6E9F18?style=flat-square&logo=vitest&logoColor=white" alt="Vitest" />
+  <img src="https://img.shields.io/badge/Playwright-2EAD33?style=flat-square&logo=playwright&logoColor=white" alt="Playwright" />
+  <img src="https://img.shields.io/badge/Maestro-6C47FF?style=flat-square&logo=maestro&logoColor=white" alt="Maestro" />
+  <img src="https://img.shields.io/badge/SonarQube-4E9BCD?style=flat-square&logo=sonarqube&logoColor=white" alt="SonarQube" />
+  <img src="https://img.shields.io/badge/Semgrep-1289D9?style=flat-square&logo=semgrep&logoColor=white" alt="Semgrep" />
+  <img src="https://img.shields.io/badge/GitLab-FC6D26?style=flat-square&logo=gitlab&logoColor=white" alt="GitLab" />
+</p>
+
+| Layer | Stack |
+| --- | --- |
+| Backend | Go · hexagonal (ports & adapters) · Fiber v2 · gRPC + Protocol Buffers |
+| Data | MongoDB (v1 + v2 driver) · Redis · RabbitMQ |
+| Observability | OpenTelemetry (OTLP traces + metrics) via otelfiber / otelmongo / redisotel · Swagger |
+| Frontend | Next.js · React · TypeScript · Turborepo + pnpm monorepo |
+| UI & state | TanStack Query · Tailwind CSS · shared component packages |
+| Testing | Vitest · Playwright · Maestro · endpoint tests against the API spec |
+| Quality | SonarQube (diff-scored KPI ≥ 90) · Semgrep · Gitleaks · module coverage tiers 80/90/95 |
+| Delivery | GitLab MR per repo + target branch · Docker · CI gates before Ready |
 
 | Feature area | What I built | Tech |
 | --- | --- | --- |
@@ -125,7 +189,7 @@ Multi-module enterprise procurement platform for a national EDI company — proc
 | **Access control** | Bank Statement sidebar and route gated by RNP permission instead of being always visible | React · RBAC |
 | **Data operations** | Media bucket migration (public → private) with a production runbook, VIR sequence backfill, feeder sequence design | Go · MongoDB · ops runbook |
 
-Delivery detail: YouTrack tickets (`EPC-*`) → one MR per repo + target branch with one commit per ticket so any ticket can be reverted alone → Sonar gate scored on the diff only, AI review bot plus a local reviewer before an MR flips to Ready.
+Delivery detail: YouTrack tickets → one MR per repo + target branch with one commit per ticket so any ticket can be reverted alone → Sonar gate scored on the diff only, AI review bot plus a local reviewer before an MR flips to Ready.
 
 ### How the AI workflow runs on eSuite
 
@@ -151,6 +215,40 @@ Detail that matters:
 
 Returned in 2026 to build the Peruri e-procurement portal: Laravel 11 API + React 18 SPA, run as an agent team under least privilege.
 
+<p>
+  <img src="https://img.shields.io/badge/PHP-777BB4?style=flat-square&logo=php&logoColor=white" alt="PHP" />
+  <img src="https://img.shields.io/badge/Laravel_11-FF2D20?style=flat-square&logo=laravel&logoColor=white" alt="Laravel" />
+  <img src="https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white" alt="PostgreSQL" />
+  <img src="https://img.shields.io/badge/React_18-61DAFB?style=flat-square&logo=react&logoColor=black" alt="React" />
+  <img src="https://img.shields.io/badge/Redux-764ABC?style=flat-square&logo=redux&logoColor=white" alt="Redux" />
+  <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black" alt="JavaScript" />
+  <img src="https://img.shields.io/badge/Webpack-8DD6F9?style=flat-square&logo=webpack&logoColor=black" alt="Webpack" />
+  <img src="https://img.shields.io/badge/Bootstrap_4-7952B3?style=flat-square&logo=bootstrap&logoColor=white" alt="Bootstrap" />
+  <img src="https://img.shields.io/badge/Pusher_|_Laravel_Echo-300D4F?style=flat-square&logo=pusher&logoColor=white" alt="Pusher" />
+  <img src="https://img.shields.io/badge/PHPUnit-3C9CD7?style=flat-square&logo=php&logoColor=white" alt="PHPUnit" />
+  <img src="https://img.shields.io/badge/Jest-C21325?style=flat-square&logo=jest&logoColor=white" alt="Jest" />
+  <img src="https://img.shields.io/badge/Playwright-2EAD33?style=flat-square&logo=playwright&logoColor=white" alt="Playwright" />
+  <img src="https://img.shields.io/badge/PHPStan-8892BF?style=flat-square&logo=php&logoColor=white" alt="PHPStan" />
+  <img src="https://img.shields.io/badge/ESLint-4B32C3?style=flat-square&logo=eslint&logoColor=white" alt="ESLint" />
+  <img src="https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white" alt="Docker" />
+  <img src="https://img.shields.io/badge/GitLab-FC6D26?style=flat-square&logo=gitlab&logoColor=white" alt="GitLab" />
+  <img src="https://img.shields.io/badge/OpenProject-1A67A3?style=flat-square&logo=openproject&logoColor=white" alt="OpenProject" />
+  <img src="https://img.shields.io/badge/Figma-F24E1E?style=flat-square&logo=figma&logoColor=white" alt="Figma" />
+</p>
+
+| Layer | Stack |
+| --- | --- |
+| Backend | PHP 8.2 · Laravel 11 · REST API · JWT auth · `spatie/laravel-permission` |
+| Data | PostgreSQL · Eloquent · queued jobs on the database driver · S3-compatible storage |
+| Frontend | React 18 · Redux · React Router · Bootstrap 4 / reactstrap · Sass |
+| Build | Webpack (ejected CRA) · ESLint · production build is a hard gate before MR |
+| Feature libs | CKEditor 5 · Handsontable · ApexCharts · FilePond · i18next via Tolgee |
+| Realtime | Pusher + Laravel Echo |
+| Docs & exports | Scramble (OpenAPI) · Dompdf · Laravel Excel · QR codes |
+| Testing | PHPUnit / Pest on the API · Jest on components · Playwright flows + visual diff vs Figma |
+| Quality | PHPStan · Laravel Pint · ESLint · zero code smell before MR |
+| Delivery | OpenProject parent → subtask · git worktree per coder · 1 ticket = 1 commit |
+
 | Area | What I built |
 | --- | --- |
 | Agent team | Five roles — PM/orchestrator, backend coder, frontend coder, reviewer, QA auditor. Only the two coders may touch code; PM, reviewer and QA verify the diff, the pipeline and the UI, and are forbidden from writing application code |
@@ -162,6 +260,40 @@ Returned in 2026 to build the Peruri e-procurement portal: Laravel 11 API + Reac
 ### PT. Ming Jaya Sejahtera (Catalyst Tech / Machtwatch) — Backend Engineer · 2018–now
 
 One multi-tenant platform powering two premium sub-brands: **Jamtangan.com** (premium watch e-commerce) and **Voila**. Started as a PHP (Slim) monolith, rebuilt into dozens of independently deployable Go services behind a GraphQL Federation gateway (Go 1.13 → 1.24).
+
+<p>
+  <img src="https://img.shields.io/badge/Go_1.13_→_1.24-00ADD8?style=flat-square&logo=go&logoColor=white" alt="Go" />
+  <img src="https://img.shields.io/badge/GraphQL_Federation-E10098?style=flat-square&logo=graphql&logoColor=white" alt="GraphQL" />
+  <img src="https://img.shields.io/badge/gRPC-244c5a?style=flat-square&logo=grpc&logoColor=white" alt="gRPC" />
+  <img src="https://img.shields.io/badge/Protocol_Buffers-4285F4?style=flat-square&logo=protobuf&logoColor=white" alt="Protocol Buffers" />
+  <img src="https://img.shields.io/badge/Elasticsearch-005571?style=flat-square&logo=elasticsearch&logoColor=white" alt="Elasticsearch" />
+  <img src="https://img.shields.io/badge/Typesense-FF5C39?style=flat-square&logo=typesense&logoColor=white" alt="Typesense" />
+  <img src="https://img.shields.io/badge/Redis-DC382D?style=flat-square&logo=redis&logoColor=white" alt="Redis" />
+  <img src="https://img.shields.io/badge/RabbitMQ-FF6600?style=flat-square&logo=rabbitmq&logoColor=white" alt="RabbitMQ" />
+  <img src="https://img.shields.io/badge/NSQ-1A1A1A?style=flat-square&logo=go&logoColor=white" alt="NSQ" />
+  <img src="https://img.shields.io/badge/React-61DAFB?style=flat-square&logo=react&logoColor=black" alt="React" />
+  <img src="https://img.shields.io/badge/PHP_Slim-777BB4?style=flat-square&logo=php&logoColor=white" alt="PHP Slim" />
+  <img src="https://img.shields.io/badge/Kubernetes_(Helm)-326CE5?style=flat-square&logo=kubernetes&logoColor=white" alt="Kubernetes" />
+  <img src="https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white" alt="Docker" />
+  <img src="https://img.shields.io/badge/AWS_CodeBuild-FF9900?style=flat-square&logo=amazonaws&logoColor=white" alt="AWS CodeBuild" />
+  <img src="https://img.shields.io/badge/OpenTelemetry-425CC7?style=flat-square&logo=opentelemetry&logoColor=white" alt="OpenTelemetry" />
+  <img src="https://img.shields.io/badge/Prometheus-E6522C?style=flat-square&logo=prometheus&logoColor=white" alt="Prometheus" />
+  <img src="https://img.shields.io/badge/New_Relic-1CE783?style=flat-square&logo=newrelic&logoColor=black" alt="New Relic" />
+  <img src="https://img.shields.io/badge/SonarQube-4E9BCD?style=flat-square&logo=sonarqube&logoColor=white" alt="SonarQube" />
+</p>
+
+| Layer | Stack |
+| --- | --- |
+| Backend | Go 1.13 → 1.24 · dozens of independently deployable services · GraphQL Federation gateway |
+| Tenancy | Custom `X-Client-Id` routing (Go chi) — per-brand payments, notification templates and ERP handlers |
+| Data & search | Elasticsearch · Typesense autocomplete · Redis |
+| Messaging | NSQ + RabbitMQ with Protobuf payloads |
+| Internal SDK | Cache, HMAC auth, middleware, encryption — one shared kit every service imports |
+| Frontend | React backoffice — XMS, POS, reseller portal, internal tools |
+| Ops | Docker multi-stage · Kubernetes (Helm) · AWS CodeBuild |
+| Observability | OpenTelemetry · Prometheus · New Relic |
+| Quality | ≥80% coverage · SonarQube + golangci-lint gates in CI |
+| Legacy | PHP (Slim) monolith, migrated domain by domain into the Go mesh |
 
 | Domain | What I built |
 | --- | --- |
@@ -180,6 +312,24 @@ One multi-tenant platform powering two premium sub-brands: **Jamtangan.com** (pr
 
 Enterprise internal apps for Indonesia's state-owned cement group.
 
+<p>
+  <img src="https://img.shields.io/badge/PHP-777BB4?style=flat-square&logo=php&logoColor=white" alt="PHP" />
+  <img src="https://img.shields.io/badge/CodeIgniter-EF4223?style=flat-square&logo=codeigniter&logoColor=white" alt="CodeIgniter" />
+  <img src="https://img.shields.io/badge/Yii-40B3D8?style=flat-square&logo=yii&logoColor=white" alt="Yii" />
+  <img src="https://img.shields.io/badge/MySQL-4479A1?style=flat-square&logo=mysql&logoColor=white" alt="MySQL" />
+  <img src="https://img.shields.io/badge/AngularJS-E23237?style=flat-square&logo=angularjs&logoColor=white" alt="AngularJS" />
+  <img src="https://img.shields.io/badge/React_Native-61DAFB?style=flat-square&logo=react&logoColor=black" alt="React Native" />
+  <img src="https://img.shields.io/badge/EasyUI-1E88E5?style=flat-square&logo=jquery&logoColor=white" alt="EasyUI" />
+  <img src="https://img.shields.io/badge/Moodle-F98012?style=flat-square&logo=moodle&logoColor=white" alt="Moodle" />
+</p>
+
+| Layer | Stack |
+| --- | --- |
+| Backend | PHP · Yii · CodeIgniter · MySQL |
+| Frontend | AngularJS · React Native (mobile) · EasyUI |
+| Integration | REST APIs consumed by other SIG applications |
+| Systems | Optimus, internal news, SHE, CLD, eLearning reporting, HRIS |
+
 | Project | What I built |
 | --- | --- |
 | Optimus Mobile & Web | Consolidated several internal apps into one. React Native + AngularJS frontends, PHP (Yii/CodeIgniter) + MySQL backend, EasyUI |
@@ -192,6 +342,20 @@ Impact: collapsed a scattered set of internal tools into one Optimus app with a 
 
 ### Bandung Techno Park — Web Developer · 2016–17
 
+<p>
+  <img src="https://img.shields.io/badge/PHP-777BB4?style=flat-square&logo=php&logoColor=white" alt="PHP" />
+  <img src="https://img.shields.io/badge/CodeIgniter-EF4223?style=flat-square&logo=codeigniter&logoColor=white" alt="CodeIgniter" />
+  <img src="https://img.shields.io/badge/MySQL-4479A1?style=flat-square&logo=mysql&logoColor=white" alt="MySQL" />
+  <img src="https://img.shields.io/badge/jQuery-0769AD?style=flat-square&logo=jquery&logoColor=white" alt="jQuery" />
+  <img src="https://img.shields.io/badge/Moodle-F98012?style=flat-square&logo=moodle&logoColor=white" alt="Moodle" />
+</p>
+
+| Layer | Stack |
+| --- | --- |
+| Web | PHP · CodeIgniter · MySQL · jQuery |
+| Platform | Moodle — the Semen Indonesia e-learning platform |
+| Reporting | CodeIgniter reporting modules |
+
 | Project | What I built |
 | --- | --- |
 | dkantin.com | A web-based online store for a campus canteen (PHP, CodeIgniter) |
@@ -203,6 +367,8 @@ Impact: took campus ordering online and gave employees self-service training and
 ---
 
 ## Portfolio
+
+Per-product breakdowns live in [`notes/portfolio/`](notes/portfolio/).
 
 ### Twin Brother Studio · 2020–now
 
