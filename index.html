@@ -1,0 +1,1015 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Azharuddin Arrosis — Senior Software Engineer</title>
+<meta name="description" content="Senior software engineer, AI-augmented. Ten years of e-commerce at production scale, now running three concurrent engagements on agent pipelines with real gates." />
+<meta name="theme-color" content="#F6F7F3" />
+<meta property="og:type" content="profile" />
+<meta property="og:title" content="Azharuddin Arrosis — Senior Software Engineer" />
+<meta property="og:description" content="Ten years of production e-commerce, from a PHP monolith to a multi-tenant Go platform. Today: three concurrent engagements on an AI delivery pipeline with real gates." />
+<meta property="og:locale" content="en_US" />
+<link rel="icon" href="favicon.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --paper:#F6F7F3;
+    --ink:#11151A;
+    --graphite:#5C646C;
+    --rule:#DCDFD8;
+    --rule-strong:#B9BEB5;
+    --accent:#2233A8;
+    --accent-tint:#E9EBF8;
+    --live:#1E6B46;
+    --closed:#8A8F88;
+    --shell:min(1180px, 92vw);
+    --gutter:180px;
+    --step:clamp(56px, 8vw, 104px);
+  }
+
+  *{box-sizing:border-box}
+
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"Instrument Sans", system-ui, -apple-system, sans-serif;
+    font-size:16.5px;
+    line-height:1.62;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  a{color:inherit}
+  a:focus-visible,summary:focus-visible{
+    outline:2px solid var(--accent);
+    outline-offset:3px;
+    border-radius:2px;
+  }
+
+  .wrap{width:var(--shell);margin:0 auto}
+
+  /* ── masthead ─────────────────────────────────────────── */
+  .masthead{padding:clamp(32px,5vw,56px) 0 0}
+
+  .topline{
+    display:flex;flex-wrap:wrap;gap:12px 28px;align-items:baseline;
+    justify-content:space-between;
+    font-family:"IBM Plex Mono",monospace;
+    font-size:11.5px;letter-spacing:.13em;text-transform:uppercase;
+    color:var(--graphite);
+    padding-bottom:16px;
+    border-bottom:1px solid var(--rule-strong);
+  }
+  .topline .dot{color:var(--rule-strong);padding:0 6px}
+  .topline a{text-decoration:none;border-bottom:1px solid var(--rule-strong);padding-bottom:1px}
+  .topline a:hover{border-color:var(--accent);color:var(--accent)}
+
+  h1{
+    font-family:"Bricolage Grotesque", sans-serif;
+    font-weight:800;
+    font-size:clamp(2.9rem, 8.4vw, 6.2rem);
+    line-height:.92;
+    letter-spacing:-.035em;
+    margin:clamp(28px,4vw,44px) 0 0;
+    max-width:15ch;
+  }
+  h1 span{display:block}
+  h1 .surname{color:var(--accent)}
+
+  .thesis{
+    margin:clamp(20px,3vw,30px) 0 0;
+    max-width:56ch;
+    font-size:clamp(1.02rem,1.6vw,1.18rem);
+    color:#2A3138;
+  }
+
+  /* metadata sheet */
+  .meta{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+    gap:0;
+    margin-top:clamp(32px,4vw,48px);
+    border-top:1px solid var(--rule-strong);
+    border-bottom:1px solid var(--rule-strong);
+  }
+  .meta div{padding:14px 0;border-bottom:1px solid var(--rule)}
+  .meta div:nth-last-child(-n+1){border-bottom:none}
+  .meta dt,.meta .k{
+    font-family:"IBM Plex Mono",monospace;
+    font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--graphite);display:block;margin-bottom:5px;
+  }
+  .meta .v{font-size:.94rem;line-height:1.45}
+  @media (min-width:900px){
+    .meta{grid-template-columns:repeat(4,1fr);column-gap:28px}
+    .meta div{border-bottom:none}
+  }
+
+  /* ── section scaffolding ──────────────────────────────── */
+  section{padding-top:var(--step)}
+
+  .head{
+    display:grid;
+    gap:6px 28px;
+    padding-bottom:14px;
+    border-bottom:1px solid var(--ink);
+  }
+  @media (min-width:820px){
+    .head{grid-template-columns:var(--gutter) 1fr;align-items:end}
+  }
+  .head .id{
+    font-family:"IBM Plex Mono",monospace;
+    font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--accent);
+  }
+  .head h2{
+    font-family:"Bricolage Grotesque",sans-serif;
+    font-weight:600;
+    font-size:clamp(1.55rem,3vw,2.15rem);
+    letter-spacing:-.02em;
+    margin:0;
+    line-height:1.1;
+  }
+  .head p{
+    margin:0;
+    color:var(--graphite);
+    font-size:.95rem;
+    max-width:62ch;
+    grid-column:1 / -1;
+  }
+  @media (min-width:820px){ .head p{grid-column:2} }
+
+  /* ── tracks (timeline) ────────────────────────────────── */
+  .tracks{
+    margin-top:28px;
+    display:grid;
+    gap:2px;
+    font-size:.9rem;
+  }
+  .axis,.lane{
+    display:grid;
+    grid-template-columns:var(--gutter) 1fr;
+    align-items:center;
+    gap:0 18px;
+  }
+  @media (max-width:819px){
+    .axis,.lane{grid-template-columns:1fr}
+  }
+
+  .axis{
+    font-family:"IBM Plex Mono",monospace;
+    font-size:10px;letter-spacing:.06em;
+    color:var(--graphite);
+    padding-bottom:6px;
+    border-bottom:1px solid var(--rule);
+  }
+  .axis .years{
+    display:grid;
+    grid-template-columns:repeat(11,1fr);
+  }
+  .axis .years span{text-align:left;padding-left:2px}
+  @media (max-width:819px){ .axis{display:none} }
+
+  .lane{padding:9px 0;border-bottom:1px solid var(--rule)}
+  .lane:last-child{border-bottom:none}
+
+  .lane .who{
+    display:flex;flex-direction:column;gap:2px;
+    font-weight:600;font-size:.86rem;line-height:1.25;
+  }
+  .lane .who small{
+    font-family:"IBM Plex Mono",monospace;
+    font-weight:400;font-size:10px;letter-spacing:.05em;
+    color:var(--graphite);text-transform:uppercase;
+  }
+
+  .bar-area{
+    display:grid;
+    grid-template-columns:repeat(11,1fr);
+    align-items:center;
+    gap:3px;
+  }
+  @media (max-width:819px){
+    .bar-area{display:none}
+  }
+
+  .bar{
+    height:22px;
+    background:var(--ink);
+    border-radius:2px;
+    transform-origin:left center;
+    position:relative;
+    overflow:hidden;
+  }
+  .bar span{
+    position:absolute;inset:0;
+    display:flex;align-items:center;
+    padding-left:9px;
+    font-family:"IBM Plex Mono",monospace;
+    font-size:10.5px;line-height:1;letter-spacing:.02em;
+    color:var(--paper);
+    white-space:nowrap;
+    overflow:hidden;
+  }
+  .bar.is-live{background:var(--accent)}
+  .bar.is-closed{background:#C9CDC5}
+  .bar.is-closed span{color:#3E4449}
+  .bar.is-split{border-radius:2px}
+
+  /* mobile fallback for lanes */
+  .lane .mobile-range{
+    display:none;
+    font-family:"IBM Plex Mono",monospace;
+    font-size:11px;color:var(--graphite);
+  }
+  @media (max-width:819px){
+    .lane .mobile-range{display:block}
+    .lane{padding:12px 0}
+  }
+
+  /* reveal — hidden state only applies when JS is running */
+  .js .reveal{opacity:0;transform:translateY(10px);transition:opacity .6s ease,transform .6s ease}
+  .js .reveal.in{opacity:1;transform:none}
+  .js .bar{transform:scaleX(0);transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+  .js .is-ready .bar{transform:scaleX(1)}
+  @media (prefers-reduced-motion: reduce){
+    .js .reveal,.js .bar{opacity:1 !important;transform:none !important;transition:none !important}
+  }
+
+  /* ── workflow pipeline ───────────────────────────────── */
+  .pipeline{
+    margin-top:26px;
+    display:grid;
+    gap:0;
+    border-top:1px solid var(--rule);
+  }
+  .stage{
+    display:grid;
+    gap:4px 28px;
+    padding:18px 0;
+    border-bottom:1px solid var(--rule);
+  }
+  @media (min-width:820px){
+    .stage{grid-template-columns:52px 1fr 300px;align-items:start}
+  }
+  .stage .n{
+    font-family:"IBM Plex Mono",monospace;
+    font-size:11px;color:var(--accent);letter-spacing:.08em;
+    padding-top:5px;
+  }
+  .stage h3{
+    margin:0;
+    font-family:"Bricolage Grotesque",sans-serif;
+    font-weight:600;font-size:1.05rem;letter-spacing:-.01em;
+  }
+  .stage p{margin:2px 0 0;color:#313840;font-size:.93rem;max-width:56ch}
+  .stage .art{
+    font-family:"IBM Plex Mono",monospace;
+    font-size:10.5px;line-height:1.7;color:var(--graphite);
+  }
+  .stage .art b{color:var(--ink);font-weight:500;display:block;letter-spacing:.1em;text-transform:uppercase;font-size:9.5px}
+
+  .rules{
+    margin-top:22px;
+    display:grid;gap:10px;
+    padding:18px 20px;
+    background:var(--accent-tint);
+    border-left:2px solid var(--accent);
+    font-size:.92rem;
+  }
+  .rules strong{font-weight:600}
+  .rules ul{margin:0;padding-left:18px;display:grid;gap:6px}
+  .rules li::marker{color:var(--accent)}
+
+  /* ── roles ───────────────────────────────────────────── */
+  .role{
+    padding:26px 0 22px;
+    border-bottom:1px solid var(--rule);
+    display:grid;
+    gap:14px;
+  }
+  @media (min-width:820px){
+    .role{grid-template-columns:var(--gutter) 1fr;gap:0 28px}
+    .role .body{grid-column:2}
+  }
+
+  .role .stamp{
+    display:flex;flex-direction:column;gap:8px;
+    font-family:"IBM Plex Mono",monospace;
+    font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;
+    color:var(--graphite);
+  }
+  .role .stamp .years{color:var(--ink);letter-spacing:.06em}
+
+  .chip{
+    display:inline-flex;align-items:center;gap:6px;
+    font-family:"IBM Plex Mono",monospace;
+    font-size:9.5px;letter-spacing:.11em;text-transform:uppercase;
+    padding:3px 8px;border:1px solid var(--rule-strong);border-radius:100px;
+    color:var(--graphite);width:max-content;
+  }
+  .chip.live{color:var(--live);border-color:#B4CBBB}
+  .chip.live::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--live)}
+
+  .role h3{
+    margin:0;
+    font-family:"Bricolage Grotesque",sans-serif;
+    font-weight:600;
+    font-size:clamp(1.15rem,2vw,1.4rem);
+    letter-spacing:-.015em;
+    line-height:1.2;
+  }
+  .role .org{
+    display:block;
+    font-family:"IBM Plex Mono",monospace;
+    font-size:11px;letter-spacing:.06em;text-transform:uppercase;
+    color:var(--graphite);margin-top:5px;font-weight:400;
+  }
+  .role .lede{margin:10px 0 0;font-size:.96rem;color:#2E353C;max-width:66ch}
+
+  .stack{
+    display:flex;flex-wrap:wrap;gap:5px;
+    margin:14px 0 0;
+    list-style:none;padding:0;
+  }
+  .stack li{
+    font-family:"IBM Plex Mono",monospace;
+    font-size:10.5px;letter-spacing:.03em;
+    color:#2B3238;
+    background:#EDEFE9;
+    border:1px solid #E2E5DD;
+    padding:2px 7px;border-radius:3px;
+  }
+
+  .facts{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:7px;max-width:70ch}
+  .facts li{
+    position:relative;padding-left:16px;
+    font-size:.93rem;color:#333A42;
+  }
+  .facts li::before{
+    content:"";position:absolute;left:0;top:.62em;
+    width:6px;height:1px;background:var(--rule-strong);
+  }
+  .facts b{font-weight:600;color:var(--ink)}
+
+  .role details{margin-top:14px;border-top:1px dashed var(--rule)}
+  .role summary{
+    cursor:pointer;list-style:none;
+    padding:10px 0 0;
+    font-family:"IBM Plex Mono",monospace;
+    font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;
+    color:var(--accent);
+  }
+  .role summary::-webkit-details-marker{display:none}
+  .role summary::after{content:" +"}
+  .role details[open] summary::after{content:" −"}
+  .role summary:hover{text-decoration:underline}
+
+  .tbl{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:12px;
+    font-size:.88rem;
+  }
+  .tbl th{
+    text-align:left;
+    font-family:"IBM Plex Mono",monospace;
+    font-size:9.5px;letter-spacing:.11em;text-transform:uppercase;
+    color:var(--graphite);font-weight:400;
+    padding:0 14px 7px 0;
+    border-bottom:1px solid var(--rule);
+  }
+  .tbl td{
+    padding:9px 14px 9px 0;
+    border-bottom:1px solid var(--rule);
+    vertical-align:top;
+    color:#333A42;
+  }
+  .tbl td:first-child{color:var(--ink);font-weight:500;width:30%}
+  .tbl td:last-child{width:20%}
+  .tbl tr:last-child td{border-bottom:none}
+  .tbl .mono{font-family:"IBM Plex Mono",monospace;font-size:10.5px;color:var(--graphite);letter-spacing:.02em}
+  @media (max-width:640px){
+    .tbl td:first-child{width:auto}
+    .tbl thead{display:none}
+    .tbl td{display:block;padding:2px 0;border:none}
+    .tbl tr{display:block;padding:10px 0;border-bottom:1px solid var(--rule)}
+    .tbl tr:last-child{border-bottom:none}
+  }
+
+  /* ── portfolio groups ────────────────────────────────── */
+  .groups{margin-top:22px;border-top:1px solid var(--rule)}
+  .group{border-bottom:1px solid var(--rule)}
+  .group summary{
+    cursor:pointer;list-style:none;
+    display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline;
+    justify-content:space-between;
+    padding:14px 0;
+  }
+  .group summary::-webkit-details-marker{display:none}
+  .group summary .g-name{
+    font-family:"Bricolage Grotesque",sans-serif;
+    font-weight:600;font-size:1.02rem;letter-spacing:-.01em;
+  }
+  .group summary .g-name::before{
+    content:"+";
+    display:inline-block;width:1.2em;
+    font-family:"IBM Plex Mono",monospace;
+    font-weight:400;font-size:.85em;
+    color:var(--accent);
+  }
+  .group[open] summary .g-name::before{content:"−"}
+  .group summary .g-meta{
+    font-family:"IBM Plex Mono",monospace;
+    font-size:10px;letter-spacing:.11em;text-transform:uppercase;color:var(--graphite);
+  }
+  .group[open] summary{border-bottom:1px solid var(--rule)}
+  .group summary:hover .g-name{color:var(--accent)}
+  .group .tbl{margin:0 0 20px}
+
+  /* ── footer ──────────────────────────────────────────── */
+  footer{
+    margin-top:var(--step);
+    border-top:1px solid var(--ink);
+    padding:clamp(32px,4vw,48px) 0 clamp(48px,6vw,80px);
+    display:grid;gap:20px;
+  }
+  @media (min-width:820px){
+    footer{grid-template-columns:var(--gutter) 1fr;gap:0 28px}
+    footer .fbody{grid-column:2}
+  }
+  footer .fid{
+    font-family:"IBM Plex Mono",monospace;
+    font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);
+  }
+  footer h2{
+    font-family:"Bricolage Grotesque",sans-serif;
+    font-weight:600;font-size:clamp(1.5rem,3.4vw,2.2rem);
+    letter-spacing:-.02em;margin:0;
+  }
+  .contact{
+    display:flex;flex-wrap:wrap;gap:10px 12px;
+    margin-top:18px;
+    list-style:none;padding:0;
+  }
+  .contact a{
+    display:inline-flex;align-items:center;gap:8px;
+    font-family:"IBM Plex Mono",monospace;
+    font-size:11.5px;letter-spacing:.05em;
+    text-decoration:none;
+    padding:10px 16px;
+    border:1px solid var(--ink);
+    border-radius:2px;
+    transition:background .18s ease,color .18s ease;
+  }
+  .contact a:hover{background:var(--ink);color:var(--paper)}
+  .contact a.primary{background:var(--ink);color:var(--paper)}
+  .contact a.primary:hover{background:var(--accent);border-color:var(--accent)}
+  .sig{
+    margin-top:26px;
+    font-family:"IBM Plex Mono",monospace;
+    font-size:10.5px;color:var(--graphite);letter-spacing:.04em;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .contact a{transition:none}
+  }
+
+  /* ── print ───────────────────────────────────────────── */
+  @media print{
+    :root{--paper:#fff;--ink:#000;--graphite:#333;--rule:#C4C4C4;--rule-strong:#999;--accent:#000;--accent-tint:#F0F0F0;--live:#000;--closed:#555}
+    body{font-size:10.5pt;line-height:1.45}
+    .wrap{width:auto;margin:0;padding:0}
+    .topline a::after{content:" (" attr(href) ")";font-size:8pt}
+    .tracks,.bar-area{display:none}
+    .role,.group,.stage{break-inside:avoid}
+    section{padding-top:22px}
+    .chip{border-color:#999}
+    .contact a{border:none;padding:0;background:none !important;color:#000 !important}
+    .js .reveal{opacity:1 !important;transform:none !important}
+    h1{font-size:34pt}
+  }
+</style>
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+
+<div class="wrap">
+
+  <header class="masthead">
+    <div class="topline">
+      <span>Azharuddin Arrosis<span class="dot">/</span>Curriculum Vitae<span class="dot">/</span>Rev. 2026.12</span>
+      <span>
+        <a href="https://github.com/azharuddin-arrosis">GitHub</a>
+        <span class="dot">·</span>
+        <a href="https://www.linkedin.com/in/azharoce">LinkedIn</a>
+        <span class="dot">·</span>
+        <a href="mailto:azharoce@gmail.com">Email</a>
+      </span>
+    </div>
+
+    <h1><span>Azharuddin</span><span class="surname">Arrosis</span></h1>
+
+    <p class="thesis">
+      Senior software engineer. I build production systems with AI as a partner I direct, not
+      autocomplete I lean on — agent rosters, written workflows, and gates that hold. Ten years
+      shipping e-commerce at production scale, from a PHP monolith to a multi-tenant Go platform.
+      Today: three products moving in parallel.
+    </p>
+
+    <dl class="meta">
+      <div>
+        <span class="k">Role</span>
+        <div class="v">Senior Software Engineer<br />AI-augmented · Go · TypeScript</div>
+      </div>
+      <div>
+        <span class="k">Based</span>
+        <div class="v">Lamongan, East Java, Indonesia<br />Remote, GMT+7</div>
+      </div>
+      <div>
+        <span class="k">Status</span>
+        <div class="v">3 concurrent engagements<br />TBS · eDOT · SISI</div>
+      </div>
+      <div>
+        <span class="k">Contact</span>
+        <div class="v"><a href="mailto:azharoce@gmail.com">azharoce@gmail.com</a><br /><a href="https://www.linkedin.com/in/azharoce">linkedin.com/in/azharoce</a></div>
+      </div>
+    </dl>
+  </header>
+
+  <!-- ─────────────────────────────────────────────── 01 -->
+  <section id="tracks">
+    <div class="head">
+      <div class="id">01 — Tracks</div>
+      <h2>Nine years, three of them concurrent</h2>
+      <p>Each bar is a real engagement. Two of them overlapped in 2026 — that overlap is the point, not an accident of formatting.</p>
+    </div>
+
+    <div class="tracks" id="track-board">
+      <div class="axis">
+        <div></div>
+        <div class="years">
+          <span>2016</span><span>2017</span><span>2018</span><span>2019</span><span>2020</span><span>2021</span>
+          <span>2022</span><span>2023</span><span>2024</span><span>2025</span><span>2026</span>
+        </div>
+      </div>
+
+      <div class="lane">
+        <div class="who">Twin Brother Studio<small>Founder &amp; owner</small><span class="mobile-range">2020 → present</span></div>
+        <div class="bar-area">
+          <div class="bar is-live" style="grid-column:5 / 12"><span>Studio · own clients</span></div>
+        </div>
+      </div>
+
+      <div class="lane">
+        <div class="who">Ming Jaya Sejahtera<small>Jamtangan · Voila</small><span class="mobile-range">2018 → Jul 2026</span></div>
+        <div class="bar-area">
+          <div class="bar is-closed" style="grid-column:3 / 12"><span>Jamtangan.com · Voila · Catalyst platform</span></div>
+        </div>
+      </div>
+
+      <div class="lane">
+        <div class="who">PT. SISI<small>Two tours</small><span class="mobile-range">2017 → 2018 · Aug 2026 → present</span></div>
+        <div class="bar-area">
+          <div class="bar is-closed is-split" style="grid-column:2 / 4"><span>First tour</span></div>
+          <div class="bar is-live" style="grid-column:11 / 12"><span>Return</span></div>
+        </div>
+      </div>
+
+      <div class="lane">
+        <div class="who">eDOT<small>eSuite eProcurement</small><span class="mobile-range">Sept 2026 → present</span></div>
+        <div class="bar-area">
+          <div class="bar is-live" style="grid-column:11 / 12"></div>
+        </div>
+      </div>
+
+      <div class="lane">
+        <div class="who">Bandung Techno Park<small>First job</small><span class="mobile-range">2016 → 2017</span></div>
+        <div class="bar-area">
+          <div class="bar is-closed" style="grid-column:1 / 3"><span>Web developer</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─────────────────────────────────────────────── 02 -->
+  <section id="workflow">
+    <div class="head">
+      <div class="id">02 — Method</div>
+      <h2>The pipeline I run on every feature</h2>
+      <p>PRD to merged MR. Each stage leaves an artifact on disk, so the next session resumes from the last decision instead of re-reading the repo.</p>
+    </div>
+
+    <div class="pipeline">
+      <div class="stage">
+        <div class="n">01</div>
+        <div>
+          <h3>PRD intake — a binary gate</h3>
+          <p>The PRD is pulled from the tracker or the wiki and checked against a six-point completeness list. READY, or NOT READY and the pipeline stops and hands the open questions back to the PM. No guessing past a vague spec.</p>
+        </div>
+        <div class="art"><b>Output</b>prd-verify-report.md<br />prd-questions.md</div>
+      </div>
+
+      <div class="stage">
+        <div class="n">02</div>
+        <div>
+          <h3>Upstream — plan before code</h3>
+          <p>Context bundle from both repo sides, the PRD, design system and Figma. Decisions locked with the alternative that was rejected. Task tree sized into waves. Scenarios catalogued before a single test exists.</p>
+        </div>
+        <div class="art"><b>Output</b>PLAN.md · TASK.md<br />SCENARIO.md · INTEGRATION_SCENARIO.md</div>
+      </div>
+
+      <div class="stage">
+        <div class="n">03</div>
+        <div>
+          <h3>Downstream — three execution modes</h3>
+          <p>Bundle (one agent end-to-end), direct (sequential in the main session), or parallel (agents in separate git worktrees, capped at three concurrent so branches never collide).</p>
+        </div>
+        <div class="art"><b>Output</b>branches · commits<br />one worktree per ticket</div>
+      </div>
+
+      <div class="stage">
+        <div class="n">04</div>
+        <div>
+          <h3>Test cases with evidence</h3>
+          <p>Unit coverage tiered by domain sensitivity — 80 / 90 / 95 — because procurement state transitions deserve more than a settings page. Then endpoint tests against the API spec, E2E in Maestro and Playwright, and a live browser walk for what unit tests structurally cannot catch.</p>
+        </div>
+        <div class="art"><b>Output</b>test suites · evidence per row<br />“Pass” with no evidence isn't a pass</div>
+      </div>
+
+      <div class="stage">
+        <div class="n">05</div>
+        <div>
+          <h3>Gates before merge</h3>
+          <p>Sonar KPI ≥ 90 scored on the diff only. Semgrep and Gitleaks before push. AI review threads resolved. Types, tests and lint green; race detector and regenerated swagger on the backend.</p>
+        </div>
+        <div class="art"><b>Output</b>review report<br />blast radius + flag-off cost, in writing</div>
+      </div>
+
+      <div class="stage">
+        <div class="n">06</div>
+        <div>
+          <h3>State follows the MR</h3>
+          <p>Draft → Ready to Review → merged → Ready to Test → QA → Done. Code that's done but mis-stated loses its story points, so keeping the tracker honest is a rule, not a habit.</p>
+        </div>
+        <div class="art"><b>Output</b>ticket state · logwork entry<br />with a “Next” line</div>
+      </div>
+    </div>
+
+    <div class="rules">
+      <ul>
+        <li><strong>1 repo + 1 target branch = 1 MR.</strong> One commit per ticket, so any ticket reverts alone.</li>
+        <li><strong>Shared-infrastructure check before code.</strong> If a feature hangs a breaker, cache or retry budget on something live features already use, blast radius and the cost of shipping with the flag off get answered first.</li>
+        <li><strong>Locked decisions keep their reason.</strong> Each one records the alternative that was rejected, so an agent can't quietly drift back to the cheaper option mid-implementation.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ─────────────────────────────────────────────── 03 -->
+  <section id="experience">
+    <div class="head">
+      <div class="id">03 — Experience</div>
+      <h2>Where the work happened</h2>
+      <p>Six engagements, newest first. Open any row for the build detail — stack by layer, and the products underneath.</p>
+    </div>
+
+    <article class="role reveal">
+      <div class="stamp">
+        <span class="years">Sept 2026 — Present</span>
+        <span class="chip live">Active</span>
+      </div>
+      <div class="body">
+        <h3>AI-Augmented Engineer<span class="org">eDOT — eSuite eProcurement</span></h3>
+        <p class="lede">Multi-module enterprise procurement for a national EDI company. Procurement, supply, QSR and finance each live as their own Go service with their own Next.js app on top.</p>
+        <ul class="stack">
+          <li>Go</li><li>hexagonal</li><li>Fiber</li><li>gRPC</li><li>Protobuf</li><li>MongoDB</li><li>Redis</li><li>RabbitMQ</li><li>OpenTelemetry</li><li>Next.js</li><li>React</li><li>Turborepo</li><li>TanStack Query</li><li>Vitest</li><li>Playwright</li><li>SonarQube</li>
+        </ul>
+        <ul class="facts">
+          <li><b>Process Automator</b> — no-code automation builder for procurement documents: triggers, ordered steps, and a Send Notification action. Flag-gated per company so it ships dark, with an activity diff and per-run execution history.</li>
+          <li><b>Notification pipeline</b> — template-driven email per document type, with a hard 3-second ceiling when calling the Notification Engine so a slow render can't hold a request open.</li>
+          <li><b>Custom Views</b> — saved grids across ten modules. Fixed a leak where one user's default view bled into everyone else's screen.</li>
+          <li><b>Purchase Order &amp; PO Changes</b> — multi-column search, human-readable statuses in activity logs, pinned action column, related-document tables matched to Figma.</li>
+        </ul>
+        <details>
+          <summary>Build detail</summary>
+          <table class="tbl">
+            <tbody>
+              <tr><td>Backend</td><td>Go · hexagonal (ports &amp; adapters) · Fiber v2 · gRPC + Protocol Buffers</td></tr>
+              <tr><td>Data</td><td>MongoDB (v1 + v2 driver) · Redis · RabbitMQ</td></tr>
+              <tr><td>Observability</td><td>OpenTelemetry OTLP traces and metrics via otelfiber / otelmongo / redisotel · Swagger</td></tr>
+              <tr><td>Frontend</td><td>Next.js · React · TypeScript · Turborepo + pnpm monorepo</td></tr>
+              <tr><td>Testing</td><td>Vitest · Playwright · Maestro · endpoint tests against the API spec</td></tr>
+              <tr><td>Quality</td><td>Sonar diff-scored KPI ≥ 90 · Semgrep · Gitleaks · coverage tiers 80 / 90 / 95</td></tr>
+              <tr><td>Delivery</td><td>GitLab MR per repo + target branch · Docker · CI gates before Ready</td></tr>
+            </tbody>
+          </table>
+        </details>
+      </div>
+    </article>
+
+    <article class="role reveal">
+      <div class="stamp">
+        <span class="years">Aug 2026 — Present</span>
+        <span class="chip live">Active</span>
+      </div>
+      <div class="body">
+        <h3>Senior Software Engineer<span class="org">PT. Sinergi Informatika Semen Indonesia (SISI) · Second tour</span></h3>
+        <p class="lede">Came back to SISI in 2026 to build the Peruri e-procurement portal — a state-owned (BUMN) platform — as a senior engineer on an agent-run team under least privilege.</p>
+        <ul class="stack">
+          <li>PHP 8.2</li><li>Laravel 11</li><li>PostgreSQL</li><li>React 18</li><li>Redux</li><li>Bootstrap</li><li>Pusher</li><li>PHPUnit</li><li>Jest</li><li>Playwright</li><li>PHPStan</li><li>OpenProject</li><li>Figma</li>
+        </ul>
+        <ul class="facts">
+          <li><b>Five roles, two coders.</b> PM, backend coder, frontend coder, reviewer, QA auditor. Only the coders may touch code; the reviewer and QA verify the diff, pipeline and UI. If the reviewer can also patch the code, review becomes cosmetic.</li>
+          <li><b>Worktree isolation.</b> Each coder works in its own git worktree, which removes the class of bug where two agents revert each other's edits.</li>
+          <li><b>Visual QA.</b> Playwright flows plus a diff of the running UI against the Figma reference, attached to the ticket as evidence.</li>
+          <li><b>Hard gates.</b> Production build mandatory before any MR, zero code smell, one ticket = one commit, post-merge retest to Ready to Test.</li>
+        </ul>
+        <details>
+          <summary>Build detail</summary>
+          <table class="tbl">
+            <tbody>
+              <tr><td>Backend</td><td>PHP 8.2 · Laravel 11 · REST · JWT auth · spatie/laravel-permission</td></tr>
+              <tr><td>Data</td><td>PostgreSQL · Eloquent · queued jobs · S3-compatible storage</td></tr>
+              <tr><td>Frontend</td><td>React 18 · Redux · React Router · Bootstrap 4 / reactstrap · Sass · webpack</td></tr>
+              <tr><td>Domain libs</td><td>CKEditor 5 · Handsontable · ApexCharts · FilePond · i18next via Tolgee</td></tr>
+              <tr><td>Docs &amp; exports</td><td>Scramble OpenAPI · Dompdf · Laravel Excel · QR codes</td></tr>
+              <tr><td>Testing</td><td>Pest / PHPUnit · Jest · Playwright · visual diff against Figma</td></tr>
+              <tr><td>Delivery</td><td>OpenProject parent → subtask · worktree per coder · 1 ticket = 1 commit</td></tr>
+            </tbody>
+          </table>
+        </details>
+      </div>
+    </article>
+
+    <article class="role reveal">
+      <div class="stamp">
+        <span class="years">2020 — Present</span>
+        <span class="chip live">Active</span>
+      </div>
+      <div class="body">
+        <h3>Founder &amp; Owner<span class="org">Twin Brother Studio</span></h3>
+        <p class="lede">My own studio. Every client since 2020 I found on my own — I take the requirement, write the spec, decide the architecture and ship. Client work plus in-house products.</p>
+        <ul class="stack">
+          <li>Go</li><li>Fiber</li><li>gRPC</li><li>grpc-gateway</li><li>PostgreSQL</li><li>Redis</li><li>RabbitMQ</li><li>JWT Ed25519</li><li>Nuxt 4</li><li>Vue 3</li><li>TypeScript</li><li>Tailwind</li><li>Next.js</li><li>Docker</li><li>K3s</li><li>SonarQube</li>
+        </ul>
+        <ul class="facts">
+          <li><b>TBS ERP — enterprise Purchase-to-Pay.</b> Procurement, logistics, accounting and fixed assets behind one gateway, with a separate IAM service (dynamic RBAC, Ed25519 JWT, gRPC auth) and Protobuf contracts between services.</li>
+          <li><b>comodo.id — cross-border commerce.</b> Go + Next.js for marine commodities: admin for catalog, orders, RBAC, inventory, payments and reporting; storefront with search, cart, checkout and tracking.</li>
+          <li><b>Astra International — event monitoring.</b> Submission → approval flow with a live map for the operations team.</li>
+        </ul>
+        <details>
+          <summary>Build detail</summary>
+          <table class="tbl">
+            <tbody>
+              <tr><td>Backend</td><td>Go · hexagonal · Fiber v2 · gRPC + grpc-gateway</td></tr>
+              <tr><td>Auth</td><td>JWT Ed25519 · dynamic RBAC · separate IAM service</td></tr>
+              <tr><td>Frontend</td><td>Nuxt 3/4 · Vue 3 · TypeScript · Tailwind · universal DataGrid</td></tr>
+              <tr><td>Ops</td><td>Docker Compose · K3s · OpenObserve · OpenTelemetry</td></tr>
+              <tr><td>Quality</td><td>SonarQube · golangci-lint · coverage floor on money-moving modules</td></tr>
+            </tbody>
+          </table>
+        </details>
+      </div>
+    </article>
+
+    <article class="role reveal">
+      <div class="stamp">
+        <span class="years">2018 — Jul 2026</span>
+        <span class="chip">Closed</span>
+      </div>
+      <div class="body">
+        <h3>Backend Engineer<span class="org">PT. Ming Jaya Sejahtera (Catalyst Tech / Machtwatch)</span></h3>
+        <p class="lede">One multi-tenant platform, two premium sub-brands: Jamtangan.com and Voila. Started as a PHP (Slim) monolith and was rebuilt, domain by domain, into dozens of independently deployable Go services behind a GraphQL Federation gateway.</p>
+        <ul class="stack">
+          <li>Go 1.13 → 1.24</li><li>GraphQL Federation</li><li>gRPC</li><li>Protobuf</li><li>Elasticsearch</li><li>Typesense</li><li>Redis</li><li>NSQ</li><li>RabbitMQ</li><li>Kubernetes</li><li>Helm</li><li>AWS CodeBuild</li><li>OpenTelemetry</li><li>New Relic</li><li>React</li>
+        </ul>
+        <ul class="facts">
+          <li><b>Multi-tenant core.</b> Custom <span class="mono">X-Client-Id</span> routing in Go chi isolating per-brand payment flows, notification templates and ERP handlers. One codebase, two products that behave differently where it matters.</li>
+          <li><b>Commerce.</b> Catalog and search, order lifecycle, marketplace ingestion from Shopee, Tokopedia and Lazada, payments across Midtrans, transfer, e-wallet and COD with refunds and reconciliation.</li>
+          <li><b>Inventory &amp; ERP.</b> Warehouse + store + marketplace + channel quota all feeding one stock service, with an ERP bridge and per-brand handlers.</li>
+          <li><b>Platform.</b> Internal SDK (cache, HMAC auth, middleware, encryption), messaging over NSQ and RabbitMQ with Protobuf payloads, Helm on Kubernetes, OpenTelemetry + Prometheus + New Relic.</li>
+        </ul>
+        <details>
+          <summary>Build detail</summary>
+          <table class="tbl">
+            <tbody>
+              <tr><td>Tenancy</td><td>X-Client-Id routing (Go chi) · per-brand payments, templates, ERP handlers</td></tr>
+              <tr><td>Data &amp; search</td><td>Elasticsearch · Typesense autocomplete · Redis</td></tr>
+              <tr><td>Messaging</td><td>NSQ + RabbitMQ with Protobuf payloads</td></tr>
+              <tr><td>Ops</td><td>Docker multi-stage · Kubernetes (Helm) · AWS CodeBuild</td></tr>
+              <tr><td>Quality</td><td>≥ 80% coverage · SonarQube + golangci-lint gates in CI</td></tr>
+            </tbody>
+          </table>
+        </details>
+      </div>
+    </article>
+
+    <article class="role reveal">
+      <div class="stamp">
+        <span class="years">2017 — 2018</span>
+        <span class="chip">Closed</span>
+      </div>
+      <div class="body">
+        <h3>Software Engineer<span class="org">PT. Sinergi Informatika Semen Indonesia (SISI) · First tour</span></h3>
+        <p class="lede">Enterprise internal apps for Indonesia's state-owned cement group. Mostly consolidation work — several small internal tools turned into a few systems people actually used.</p>
+        <ul class="stack">
+          <li>PHP</li><li>Yii</li><li>CodeIgniter</li><li>MySQL</li><li>AngularJS</li><li>React Native</li><li>EasyUI</li><li>Moodle</li>
+        </ul>
+        <ul class="facts">
+          <li><b>Optimus Mobile &amp; Web</b> — the consolidation project: React Native mobile front, AngularJS web front, PHP + MySQL behind, one login, one entry point.</li>
+          <li><b>SHE system</b> — safety, hygiene and environment reporting digitised, with the paper trail that used to live in spreadsheets.</li>
+          <li><b>CLD module</b> — a DMS for course learning material, role settings and learning-partner management.</li>
+          <li><b>News portal + eLearning reports + HRIS</b> — company-wide internal news with REST APIs other SIG apps consumed, and reporting migrated into the app.</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="role reveal">
+      <div class="stamp">
+        <span class="years">2016 — 2017</span>
+        <span class="chip">Closed</span>
+      </div>
+      <div class="body">
+        <h3>Web Developer<span class="org">Bandung Techno Park</span></h3>
+        <p class="lede">First professional job, at the technology incubator attached to Telkom University. Small web products, two-person projects, deployment by hand.</p>
+        <ul class="stack">
+          <li>PHP</li><li>CodeIgniter</li><li>MySQL</li><li>jQuery</li><li>Moodle</li>
+        </ul>
+        <ul class="facts">
+          <li><b>dkantin.com</b> — online store for a campus canteen: product listing, cart, order flow.</li>
+          <li><b>Semen Indonesia e-learning</b> — Moodle platform: course structure, enrolment, the custom theme and extensions.</li>
+          <li><b>eLearning reports</b> — reporting modules over Moodle data so admins could see progress without opening each course.</li>
+        </ul>
+      </div>
+    </article>
+  </section>
+
+  <!-- ─────────────────────────────────────────────── 04 -->
+  <section id="portfolio">
+    <div class="head">
+      <div class="id">04 — Portfolio</div>
+      <h2>What was actually shipped</h2>
+      <p>Grouped by engagement. Open a group for the products underneath.</p>
+    </div>
+
+    <div class="groups">
+      <details class="group" open>
+        <summary><span class="g-name">Twin Brother Studio</span><span class="g-meta">2020 — present · 3 products</span></summary>
+        <table class="tbl">
+          <thead><tr><th>Product</th><th>What it is</th><th>Stack</th></tr></thead>
+          <tbody>
+            <tr><td>TBS ERP (E-Proc TGM)</td><td>Enterprise Purchase-to-Pay: IAM/UAM, procurement, logistics, accounting, fixed assets, gRPC contracts, Nuxt 3 / Vue 3 frontend across six repos</td><td class="mono">Go · Nuxt · Vue</td></tr>
+            <tr><td>comodo.id</td><td>Cross-border e-commerce for marine commodities — admin and storefront</td><td class="mono">Go · Next.js</td></tr>
+            <tr><td>Astra International — SO Imam Bonjol</td><td>Event monitoring: submission → approval with a live map</td><td class="mono">Maps · Approvals</td></tr>
+          </tbody>
+        </table>
+      </details>
+
+      <details class="group">
+        <summary><span class="g-name">eDOT — eSuite eProcurement</span><span class="g-meta">2026 — present · 10 feature areas</span></summary>
+        <table class="tbl">
+          <thead><tr><th>Feature area</th><th>What it does</th><th>Stack</th></tr></thead>
+          <tbody>
+            <tr><td>Process Automator</td><td>No-code triggers and steps for procurement documents, with a Send Notification action, flag gating, activity diff and execution history</td><td class="mono">Go · Next.js</td></tr>
+            <tr><td>Notification pipeline</td><td>Per-document email templates and a 3-second ceiling on the Notification Engine call</td><td class="mono">Go gRPC · Hermes</td></tr>
+            <tr><td>Custom Views</td><td>Saved grids across ten modules, creator-scoped defaults, guarded by tests</td><td class="mono">React · vitest</td></tr>
+            <tr><td>Purchase Order &amp; PO Changes</td><td>Multi-column search, readable statuses, pinned actions, Figma-matched tables</td><td class="mono">Go · Next.js</td></tr>
+            <tr><td>Catalogue &amp; branch availability</td><td>Per-line branch handling, explicit “All Branches”, editable availability</td><td class="mono">Go · MongoDB</td></tr>
+            <tr><td>Scheduled Reports</td><td>Recipients by email, saved views by name, legacy files skipped</td><td class="mono">Next.js · Go</td></tr>
+            <tr><td>Sourcing Event</td><td>Published-and-active forms only; approver rendered once</td><td class="mono">Go · React</td></tr>
+            <tr><td>Comment attribution</td><td>Vendor/buyer company name stamped across PO, PO Change, contract and job request</td><td class="mono">Go</td></tr>
+            <tr><td>Access control</td><td>Bank Statement gated by permission instead of visibility</td><td class="mono">React · RBAC</td></tr>
+            <tr><td>Data operations</td><td>Media bucket migration public → private with a runbook, sequence backfills, feeder design</td><td class="mono">Go · MongoDB</td></tr>
+          </tbody>
+        </table>
+      </details>
+
+      <details class="group">
+        <summary><span class="g-name">PT. SISI — Peruri E-Procurement</span><span class="g-meta">2026 — present · 1 platform</span></summary>
+        <table class="tbl">
+          <thead><tr><th>Area</th><th>Scope</th><th>Stack</th></tr></thead>
+          <tbody>
+            <tr><td>Procurement preparation</td><td>Tender preparation flows including the KKPK/D document path — complete and correct before anything is published</td><td class="mono">Laravel · React</td></tr>
+            <tr><td>Document engine</td><td>Generated PDFs, spreadsheet exports, QR verification, parsing of uploaded supplier files</td><td class="mono">Dompdf · Laravel Excel</td></tr>
+            <tr><td>Rich authoring</td><td>Tender documents and announcements with collaborative editing pieces</td><td class="mono">CKEditor 5</td></tr>
+            <tr><td>Tabular entry</td><td>Spreadsheet-style grids where the data genuinely is a table</td><td class="mono">Handsontable</td></tr>
+            <tr><td>Admin &amp; access</td><td>Roles and permissions, admin screens, datatable listings</td><td class="mono">spatie · PostgreSQL</td></tr>
+            <tr><td>Realtime &amp; i18n</td><td>Live updates, translations editable without a deploy</td><td class="mono">Pusher · Tolgee</td></tr>
+          </tbody>
+        </table>
+      </details>
+
+      <details class="group">
+        <summary><span class="g-name">PT. Ming Jaya Sejahtera</span><span class="g-meta">2018 — 2026 · 10 products</span></summary>
+        <table class="tbl">
+          <thead><tr><th>Product</th><th>What it is</th><th>Stack</th></tr></thead>
+          <tbody>
+            <tr><td>Jamtangan.com — Storefront</td><td>Premium watch storefront: catalog, PDP, reviews, flashsale engine</td><td class="mono">Elasticsearch · GraphQL</td></tr>
+            <tr><td>Voila — Storefront</td><td>Second brand on the same multi-tenant core</td><td class="mono">Multi-tenant</td></tr>
+            <tr><td>XMS — Catalyst Backoffice</td><td>Products, orders, content and RBAC across brands</td><td class="mono">React · RBAC</td></tr>
+            <tr><td>XMS — Multi-Tenant</td><td>Tenant switcher and per-brand isolation on X-Client-Id</td><td class="mono">Isolation</td></tr>
+            <tr><td>POS — Jamtangan / Voila</td><td>Point-of-sale for physical stores with stock sync and channel tracking</td><td class="mono">POS · Omnichannel</td></tr>
+            <tr><td>Internal Tools</td><td>Operational tooling for orders, content and config, shared across brands</td><td class="mono">Backoffice</td></tr>
+            <tr><td>Reseller — Voila</td><td>Reseller portal: orders, special pricing, performance</td><td class="mono">B2B</td></tr>
+            <tr><td>Inventory Management</td><td>Multi-location stock, ERP integration, fulfillment</td><td class="mono">Supply chain</td></tr>
+          </tbody>
+        </table>
+      </details>
+
+      <details class="group">
+        <summary><span class="g-name">PT. SISI — first tour</span><span class="g-meta">2017 — 2018 · 5 systems</span></summary>
+        <table class="tbl">
+          <thead><tr><th>System</th><th>Scope</th><th>Stack</th></tr></thead>
+          <tbody>
+            <tr><td>Optimus Mobile &amp; Web</td><td>Several internal apps consolidated into one with a single entry point</td><td class="mono">React Native · AngularJS</td></tr>
+            <tr><td>News portal</td><td>Company-wide internal news with REST APIs other apps consumed</td><td class="mono">PHP · MySQL</td></tr>
+            <tr><td>SHE system</td><td>Safety, hygiene and environment reporting, digitised</td><td class="mono">PHP</td></tr>
+            <tr><td>CLD module</td><td>Course learning design DMS, roles, learning partners</td><td class="mono">PHP · MySQL</td></tr>
+            <tr><td>eLearning reports + HRIS</td><td>Reporting migrated into the app; HRIS bugs monitored</td><td class="mono">PHP · MySQL</td></tr>
+          </tbody>
+        </table>
+      </details>
+
+      <details class="group">
+        <summary><span class="g-name">Bandung Techno Park</span><span class="g-meta">2016 — 2017 · 3 projects</span></summary>
+        <table class="tbl">
+          <thead><tr><th>Project</th><th>What it is</th><th>Stack</th></tr></thead>
+          <tbody>
+            <tr><td>dkantin.com</td><td>Campus canteen online store</td><td class="mono">CodeIgniter</td></tr>
+            <tr><td>Semen Indonesia e-learning</td><td>Moodle platform — course structure, enrolment, extensions</td><td class="mono">Moodle · PHP</td></tr>
+            <tr><td>eLearning reports</td><td>Reporting modules over Moodle data</td><td class="mono">CodeIgniter</td></tr>
+          </tbody>
+        </table>
+      </details>
+    </div>
+  </section>
+
+  <!-- ─────────────────────────────────────────────── 05 -->
+  <footer>
+    <div class="fid">05 — Contact</div>
+    <div class="fbody">
+      <h2>Open to senior engineering work.</h2>
+      <p class="thesis" style="margin-top:14px;font-size:1rem;">
+        Currently running three engagements, so I'm selective about what comes next — but if it's
+        procurement, ERP or an AI-augmented delivery problem, that's the conversation I want.
+      </p>
+      <ul class="contact">
+        <li><a class="primary" href="mailto:azharoce@gmail.com">azharoce@gmail.com</a></li>
+        <li><a href="https://www.linkedin.com/in/azharoce">LinkedIn</a></li>
+        <li><a href="https://github.com/azharuddin-arrosis">GitHub</a></li>
+      </ul>
+      <p class="sig">Lamongan, East Java · GMT+7 · rev 2026.12</p>
+    </div>
+  </footer>
+
+</div>
+
+<script>
+  (function () {
+    var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var board = document.getElementById('track-board');
+
+    // Bars draw once the board is on screen.
+    if (board) {
+      if (reduced) {
+        board.classList.add('is-ready');
+      } else if ('IntersectionObserver' in window) {
+        var barObserver = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-ready');
+              barObserver.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.25 });
+        barObserver.observe(board);
+      } else {
+        board.classList.add('is-ready');
+      }
+    }
+
+    // Section reveals.
+    var targets = document.querySelectorAll('.reveal');
+    if (reduced || !('IntersectionObserver' in window)) {
+      targets.forEach(function (t) { t.classList.add('in'); });
+      return;
+    }
+    var revealObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { rootMargin: '0px 0px -12% 0px', threshold: 0.06 });
+    targets.forEach(function (t) { revealObserver.observe(t); });
+  })();
+</script>
+</body>
+</html>
