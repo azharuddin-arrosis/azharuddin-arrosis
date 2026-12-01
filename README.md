@@ -138,6 +138,18 @@ Detail that matters:
 - **Shared-infrastructure check before code** — if a feature hangs a breaker, cache, retry budget or decorator on something other live features already use, the blast radius and the flag-off cost get answered in writing *before* building, not at review time.
 - **Continuity** — `logwork/` (rolling five days, each entry ending with a `Next` line), `worktodo/` for per-day investigation notes and triage sweeps, `daily/` standup reports, `pr-notes/` per-ticket MR notes with screenshots.
 
+### PT. Sinergi Informatika Semen Indonesia (SISI) — Software Engineer · 2026–now
+
+Returned in 2026 to build the Peruri e-procurement portal: Laravel 11 API + React 18 SPA, run as an agent team under least privilege.
+
+| Area | What I built |
+| --- | --- |
+| Agent team | Five roles — PM/orchestrator, backend coder, frontend coder, reviewer, QA auditor. Only the two coders may touch code; PM, reviewer and QA verify the diff, the pipeline and the UI, and are forbidden from writing application code |
+| Task flow | The parent OpenProject ticket is broken into subtasks carrying acceptance criteria and a named co-assignee agent; each coder works in its own git worktree so branches never collide |
+| Test & QA | Pest/PHPUnit on the API, Jest on components, Playwright for browser flows, and a visual pass that diffs the built UI against the Figma reference; `npm run build` is mandatory before an MR or the pipeline blocks |
+| Gates | 1 ticket = 1 commit, MR description with problem / solution / impact / test results, zero code smell (PHPStan, ESLint), post-merge retest before the ticket goes to `Ready to Test` |
+| Continuity | `WORKLOG.md` — the top of the file is read at the start of every session and prepended at the end of every task, so context survives across sessions and machines |
+
 ### PT. Ming Jaya Sejahtera (Catalyst Tech / Machtwatch) — Backend Engineer · 2018–now
 
 One multi-tenant platform powering two premium sub-brands: **Jamtangan.com** (premium watch e-commerce) and **Voila**. Started as a PHP (Slim) monolith, rebuilt into dozens of independently deployable Go services behind a GraphQL Federation gateway (Go 1.13 → 1.24).
@@ -155,11 +167,9 @@ One multi-tenant platform powering two premium sub-brands: **Jamtangan.com** (pr
 | CMS & backoffice | Content, product publishing, order dashboard, user management with RBAC (roles, permissions, activity log) |
 | Platform | Internal SDK (cache, HMAC auth, middleware, encryption), NSQ + RabbitMQ (Protobuf), Docker multi-stage, Kubernetes (Helm), AWS CodeBuild, ≥80% coverage with SonarQube + golangci-lint gates, OpenTelemetry + Prometheus + NewRelic |
 
-### PT. Sinergi Informatika Semen Indonesia (SISI) — Software Engineer · 2017–18, 2026–now
+### PT. Sinergi Informatika Semen Indonesia (SISI) — Software Engineer · 2017–18
 
-Two tours. The first built the internal platform for Indonesia's state-owned cement group; the second came back in 2026 to ship Peruri's e-procurement portal.
-
-**2017–18 — Enterprise internal apps**
+Enterprise internal apps for Indonesia's state-owned cement group.
 
 | Project | What I built |
 | --- | --- |
@@ -170,18 +180,6 @@ Two tours. The first built the internal platform for Indonesia's state-owned cem
 | eLearning reports + HRIS | Migrated eLearning reports into the app and monitored bugs in the SIG HR Information System |
 
 Impact: collapsed a scattered set of internal tools into one Optimus app with a single entry point, and moved safety and learning workflows from manual processes to centralized systems.
-
-**2026–now — Peruri E-Procurement**
-
-State-owned procurement portal: Laravel 11 API + React 18 SPA, worked as an agent team under least privilege.
-
-| Area | What I built |
-| --- | --- |
-| Agent team | Five roles — PM/orchestrator, backend coder, frontend coder, reviewer, QA auditor. Only the two coders may touch code; PM, reviewer and QA verify the diff, the pipeline and the UI, and are forbidden from writing application code |
-| Task flow | Parent ticket in OpenProject is broken into subtasks carrying acceptance criteria and a named co-assignee agent; each coder works in its own git worktree so branches never collide |
-| Test & QA | Pest/PHPUnit on the API, Jest on components, Playwright for browser flows, and a visual pass that diffs the built UI against the Figma reference; `npm run build` is mandatory before an MR or the pipeline blocks |
-| Gates | 1 ticket = 1 commit, MR description with problem / solution / impact / test results, zero code smell (PHPStan, ESLint), post-merge retest before the ticket goes to `Ready to Test` |
-| Continuity | `WORKLOG.md` — the top of the file is read at the start of every session and prepended at the end of every task, so context survives across sessions and machines |
 
 ### Bandung Techno Park — Web Developer · 2016–17
 
@@ -196,23 +194,6 @@ Impact: took campus ordering online and gave employees self-service training and
 ---
 
 ## Portfolio
-
-### PT. Ming Jaya Sejahtera (Catalyst Tech / Machtwatch) · 2018–now
-
-Products and systems built on the Catalyst Platform — two e-commerce storefronts, a multi-tenant backoffice, POS, internal tooling, and inventory systems.
-
-| Project | What it is | Tags |
-| --- | --- | --- |
-| Jamtangan.com — Storefront | Premium watch storefront: catalog, PDP, reviews, checkout, flashsale engine | Storefront · GraphQL · Elasticsearch |
-| Voila — Storefront | Second-brand storefront on the same multi-tenant platform | Multi-tenant · Storefront |
-| XMS — Catalyst Backoffice | Multi-tenant backoffice for products, orders, content, and RBAC across brands | CMS · RBAC · React |
-| XMS — Multi-Tenant | Tenant switcher and per-brand data isolation via the X-Client-Id routing layer | X-Client-Id · Isolation |
-| POS — Jamtangan | Point-of-sale for physical stores with stock sync and channel source tracking | POS · Omnichannel |
-| POS — Voila | Voila POS on the same engine, configured per tenant | POS · Multi-tenant |
-| Internal Tools — Jamtangan | Operational internal tooling: order, content, and config management | Internal Tools · Backoffice |
-| Internal Tools — Voila | Voila operational panel, sharing components with the Jamtangan tools | Internal Tools · Ops |
-| Reseller — Voila | Reseller portal: order management, special pricing, performance tracking | Reseller · B2B |
-| Inventory Management | Multi-location inventory: real-time stock, ERP integration, fulfillment | Inventory · Supply Chain |
 
 ### Twin Brother Studio · 2020–now
 
@@ -231,11 +212,33 @@ Products and systems built on the Catalyst Platform — two e-commerce storefron
 | Frontend apps | Turborepo + pnpm monorepo — Next.js apps for procurement, supply, QSR, finance + shared packages | Next.js · Turborepo |
 | Delivery pipeline | PRD intake gate → plan artifacts → parallel agent execution → test evidence → MR, tracked in YouTrack | YouTrack · Playwright |
 
-### PT. Sinergi Informatika Semen Indonesia (SISI) · 2017–18, 2026–now
+### PT. Sinergi Informatika Semen Indonesia (SISI) · 2026–now
 
 | Project | What it is | Tags |
 | --- | --- | --- |
 | Peruri E-Procurement | State-owned procurement portal — Laravel 11 API + React 18 SPA, least-privilege agent team, visual QA against Figma | Laravel · React · OpenProject |
+
+### PT. Ming Jaya Sejahtera (Catalyst Tech / Machtwatch) · 2018–now
+
+Products and systems built on the Catalyst Platform — two e-commerce storefronts, a multi-tenant backoffice, POS, internal tooling, and inventory systems.
+
+| Project | What it is | Tags |
+| --- | --- | --- |
+| Jamtangan.com — Storefront | Premium watch storefront: catalog, PDP, reviews, checkout, flashsale engine | Storefront · GraphQL · Elasticsearch |
+| Voila — Storefront | Second-brand storefront on the same multi-tenant platform | Multi-tenant · Storefront |
+| XMS — Catalyst Backoffice | Multi-tenant backoffice for products, orders, content, and RBAC across brands | CMS · RBAC · React |
+| XMS — Multi-Tenant | Tenant switcher and per-brand data isolation via the X-Client-Id routing layer | X-Client-Id · Isolation |
+| POS — Jamtangan | Point-of-sale for physical stores with stock sync and channel source tracking | POS · Omnichannel |
+| POS — Voila | Voila POS on the same engine, configured per tenant | POS · Multi-tenant |
+| Internal Tools — Jamtangan | Operational internal tooling: order, content, and config management | Internal Tools · Backoffice |
+| Internal Tools — Voila | Voila operational panel, sharing components with the Jamtangan tools | Internal Tools · Ops |
+| Reseller — Voila | Reseller portal: order management, special pricing, performance tracking | Reseller · B2B |
+| Inventory Management | Multi-location inventory: real-time stock, ERP integration, fulfillment | Inventory · Supply Chain |
+
+### PT. Sinergi Informatika Semen Indonesia (SISI) · 2017–18
+
+| Project | What it is | Tags |
+| --- | --- | --- |
 | Optimus Mobile & Web | Consolidated several internal apps into one | React Native · AngularJS · PHP |
 | News portal | Company-wide internal news + REST APIs | PHP · MySQL |
 | SHE system | Safety, hygiene, and environment reporting | PHP · Web |
