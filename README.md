@@ -108,36 +108,35 @@ Self-founded. Every client since 2020 I found on my own.
 | comodo.id · Fullstack · 2023 | Cross-border e-commerce for marine commodities, Go + Next.js. Admin: product/catalog, orders, RBAC, inventory, payments, reporting. User-facing: listing/search, cart/checkout, order tracking | Go · Next.js |
 | Astra International SO Imam Bonjol · 2022–23 | End-to-end internal event monitoring app, submission → approval flow with a live map | Event Monitoring · Maps |
 
-### Freelance — Direct Engagement · 2026–now
+### eDOT — eSuite eProcurement · AI-Augmented Engineer · 2026–now
 
-Direct client work, outside the studio. Both run on the pipeline below.
+Multi-module enterprise procurement platform for a national EDI company — procurement, supply, QSR, and finance modules, each a Go service with its own Next.js app.
 
-| Project | What it is | Tags |
-| --- | --- | --- |
-| eDOT — eSuite eProcurement · 2026–now | Multi-module enterprise procurement (procurement, supply, QSR, finance). Go hexagonal backend + Next.js Turborepo frontend, driven by a full AI SDLC pipeline — see below | Go · Next.js · Playwright · YouTrack |
-| Peruri E-Procurement · 2026–now | State-owned (BUMN) procurement portal. Laravel 11 API + React 18 SPA, run by a 5-agent least-privilege team with worktree isolation and visual QA against Figma | Laravel · React · OpenProject |
+| Area | What I built |
+| --- | --- |
+| Backend services | Go hexagonal (ports & adapters), Fiber + gRPC, MongoDB, Redis, RabbitMQ — catalogue and branch-availability logic, procurement and supply flows |
+| Frontend apps | Turborepo + pnpm monorepo — Next.js apps for procurement, supply, QSR and finance, plus the shared packages they run on |
+| Delivery model | YouTrack tickets (`EPC-*`), one MR per repo + target branch with one commit per ticket so any ticket can be reverted alone, Sonar gate scored on the diff only, AI review bot plus a local reviewer before an MR flips to Ready |
 
-### How the AI workflow runs
+### How the AI workflow runs on eSuite
 
-Both freelance builds run on the same pipeline I wrote — PRD to merged MR. Every stage drops an artifact on disk, so a new session resumes from the last decision instead of re-reading the repo.
+Every feature goes through one pipeline I wrote — PRD to merged MR. Each stage leaves an artifact on disk, so the next session resumes from the last decision instead of re-reading the repo.
 
 | Stage | What actually happens | Artifact |
 | --- | --- | --- |
-| **1. PRD intake** | The PRD is pulled from the tracker (YouTrack / OpenProject) or the wiki and checked against a six-point completeness list. The verdict is binary — READY, or NOT READY and the pipeline **stops** and emits the open questions back to the PM. No guessing past a vague PRD. | `prd-verify-report.md`, `prd-questions.md` |
+| **1. PRD intake** | The PRD is pulled from the tracker or the wiki and checked against a six-point completeness list. The verdict is binary — READY, or NOT READY and the pipeline **stops** and emits the open questions back to the PM. No guessing past a vague PRD. | `prd-verify-report.md`, `prd-questions.md` |
 | **2. Upstream** | Context bundle (both repos + PRD + design system + Figma) → decisions locked with their rejected alternative → task tree sized and ordered into waves → scenarios catalogued **before** any test code | `PLAN.md`, `TASK.md`, `SCENARIO.md`, `INTEGRATION_SCENARIO.md` |
 | **3. Downstream** | Each task is routed to one of three modes: **bundle** (one agent end-to-end), **direct** (sequential in the main session), or **parallel** (agents in separate git worktrees, capped at 3 concurrent) | commits, branches |
 | **4. Test cases** | Unit coverage tiered by domain sensitivity (80 / 90 / 95) → endpoint tests validated against the API spec → E2E in Maestro + Playwright → a live browser walk for what unit tests miss (stale query keys after mutation, token refresh storms, swallowed modal errors) | test suites, `SCENARIO.md` |
-| **5. Gates** | Local Sonar KPI ≥ 90 scored on the diff only, Semgrep + Gitleaks, AI review threads resolved, `check-types` / `vitest` / `lint` green (BE: `go test -race`, swagger), plus a blast-radius + zero-cost-when-off check for anything touching shared infrastructure | review report |
-| **6. Track** | YouTrack state follows the MR: Draft → Ready to Review → merged → Ready to Test → QA → Done. Code that's done but mis-stated loses its SP, so state sync is a rule, not a habit | ticket state |
+| **5. Gates** | Local Sonar KPI ≥ 90 scored on the diff only, Semgrep + Gitleaks, AI review threads resolved, `check-types` / `vitest` / `lint` green (BE: `go test -race`, swagger), plus a blast-radius and zero-cost-when-off check for anything touching shared infrastructure | review report |
+| **6. Track** | YouTrack state follows the MR: Draft → Ready to Review → merged → Ready to Test → QA → Done. Code that's done but mis-stated loses its story points, so state sync is a rule, not a habit | ticket state |
 
 Detail that matters:
 
-- **Locked decisions** — each one is recorded with its reason and the alternative that was rejected, so the agent can't quietly drift back to the cheaper option mid-implementation.
-- **Test cases are per ticket** — one row per expected condition (not a fixed three), each row carrying before/after evidence. A "Pass" with an empty evidence cell is not allowed; unit tests are tabulated separately and never substitute for evidence.
-- **Shared-infrastructure check before code** — if a feature attaches a breaker, cache, retry budget or decorator onto something other live features already use, the blast radius and the flag-off cost get answered in writing *before* building, not at review time.
-- **Continuity** — `logwork/` (rolling 5 days, each entry ends with a `Next` line), `worktodo/` for per-day investigation notes and triage sweeps, `daily/` standup reports, `pr-notes/` per-ticket MR notes with screenshots. On the other project the same role is played by a `WORKLOG.md` read at the top of every session.
-- **Ship shape** — 1 repo + 1 target branch = 1 MR, 1 commit per ticket so any ticket can be reverted alone; MR description carries problem / solution / impact / test results; story points tracked weekly.
-- **Role split (Peruri)** — five roles under least privilege: only the two coder agents may touch code; the PM, the reviewer and the QA auditor verify the diff, the pipeline and the UI against Figma, and are explicitly forbidden from writing application code.
+- **Locked decisions** — each recorded with its reason and the alternative that was rejected, so an agent can't quietly drift back to the cheaper option mid-implementation.
+- **Test cases are per ticket** — one row per expected condition (not a fixed three), each row carrying before/after evidence. A "Pass" with an empty evidence cell isn't allowed; unit tests are tabulated separately and never substitute for evidence.
+- **Shared-infrastructure check before code** — if a feature hangs a breaker, cache, retry budget or decorator on something other live features already use, the blast radius and the flag-off cost get answered in writing *before* building, not at review time.
+- **Continuity** — `logwork/` (rolling five days, each entry ending with a `Next` line), `worktodo/` for per-day investigation notes and triage sweeps, `daily/` standup reports, `pr-notes/` per-ticket MR notes with screenshots.
 
 ### PT. Ming Jaya Sejahtera (Catalyst Tech / Machtwatch) — Backend Engineer · 2018–now
 
@@ -156,9 +155,11 @@ One multi-tenant platform powering two premium sub-brands: **Jamtangan.com** (pr
 | CMS & backoffice | Content, product publishing, order dashboard, user management with RBAC (roles, permissions, activity log) |
 | Platform | Internal SDK (cache, HMAC auth, middleware, encryption), NSQ + RabbitMQ (Protobuf), Docker multi-stage, Kubernetes (Helm), AWS CodeBuild, ≥80% coverage with SonarQube + golangci-lint gates, OpenTelemetry + Prometheus + NewRelic |
 
-### PT. Sinergi Informatika Semen Indonesia (SISI) — Software Engineer · 2017–18
+### PT. Sinergi Informatika Semen Indonesia (SISI) — Software Engineer · 2017–18, 2026–now
 
-Enterprise internal apps for Indonesia's state-owned cement group.
+Two tours. The first built the internal platform for Indonesia's state-owned cement group; the second came back in 2026 to ship Peruri's e-procurement portal.
+
+**2017–18 — Enterprise internal apps**
 
 | Project | What I built |
 | --- | --- |
@@ -169,6 +170,18 @@ Enterprise internal apps for Indonesia's state-owned cement group.
 | eLearning reports + HRIS | Migrated eLearning reports into the app and monitored bugs in the SIG HR Information System |
 
 Impact: collapsed a scattered set of internal tools into one Optimus app with a single entry point, and moved safety and learning workflows from manual processes to centralized systems.
+
+**2026–now — Peruri E-Procurement**
+
+State-owned procurement portal: Laravel 11 API + React 18 SPA, worked as an agent team under least privilege.
+
+| Area | What I built |
+| --- | --- |
+| Agent team | Five roles — PM/orchestrator, backend coder, frontend coder, reviewer, QA auditor. Only the two coders may touch code; PM, reviewer and QA verify the diff, the pipeline and the UI, and are forbidden from writing application code |
+| Task flow | Parent ticket in OpenProject is broken into subtasks carrying acceptance criteria and a named co-assignee agent; each coder works in its own git worktree so branches never collide |
+| Test & QA | Pest/PHPUnit on the API, Jest on components, Playwright for browser flows, and a visual pass that diffs the built UI against the Figma reference; `npm run build` is mandatory before an MR or the pipeline blocks |
+| Gates | 1 ticket = 1 commit, MR description with problem / solution / impact / test results, zero code smell (PHPStan, ESLint), post-merge retest before the ticket goes to `Ready to Test` |
+| Continuity | `WORKLOG.md` — the top of the file is read at the start of every session and prepended at the end of every task, so context survives across sessions and machines |
 
 ### Bandung Techno Park — Web Developer · 2016–17
 
@@ -209,17 +222,20 @@ Products and systems built on the Catalyst Platform — two e-commerce storefron
 | comodo.id · Fullstack · 2023 | Cross-border e-commerce for marine commodities, Go + Next.js | Go · Next.js · E-commerce |
 | Astra International SO Imam Bonjol · 2022–23 | Event monitoring app, submission → approval flow with a live map | Event Monitoring · Maps |
 
-### Freelance — Direct Engagement · 2026–now
+### eDOT — eSuite eProcurement · 2026–now
 
 | Project | What it is | Tags |
 | --- | --- | --- |
-| eDOT — eSuite eProcurement | Multi-module enterprise procurement platform — procurement, supply, QSR, finance. Go hexagonal services behind a Next.js Turborepo frontend | Go · Next.js · YouTrack |
-| Peruri E-Procurement | State-owned (BUMN) procurement portal, Laravel 11 API + React 18 SPA, run by a least-privilege agent team with visual QA against Figma | Laravel · React · OpenProject |
+| Procurement & supply services | Go hexagonal services (Fiber + gRPC, MongoDB, Redis, RabbitMQ) for procurement and supply flows | Go · gRPC · MongoDB |
+| Catalogue & branch availability | Item import with per-line branch handling, editable branch availability, catalogue reads | Go · Domain logic |
+| Frontend apps | Turborepo + pnpm monorepo — Next.js apps for procurement, supply, QSR, finance + shared packages | Next.js · Turborepo |
+| Delivery pipeline | PRD intake gate → plan artifacts → parallel agent execution → test evidence → MR, tracked in YouTrack | YouTrack · Playwright |
 
-### PT. Sinergi Informatika Semen Indonesia (SISI) · 2017–18
+### PT. Sinergi Informatika Semen Indonesia (SISI) · 2017–18, 2026–now
 
 | Project | What it is | Tags |
 | --- | --- | --- |
+| Peruri E-Procurement | State-owned procurement portal — Laravel 11 API + React 18 SPA, least-privilege agent team, visual QA against Figma | Laravel · React · OpenProject |
 | Optimus Mobile & Web | Consolidated several internal apps into one | React Native · AngularJS · PHP |
 | News portal | Company-wide internal news + REST APIs | PHP · MySQL |
 | SHE system | Safety, hygiene, and environment reporting | PHP · Web |
