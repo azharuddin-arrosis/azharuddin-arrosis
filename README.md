@@ -2,7 +2,7 @@
 
 <p align="center">
   <b>Senior Software Engineer · AI-Augmented · Go · TypeScript · React</b><br/>
-  I build production systems with AI as a partner I direct, not autocomplete I lean on. I design and run multi-agent development workflows with quality gates, and I've spent ten years shipping e-commerce at production scale — from a PHP monolith to a multi-tenant Go microservices platform. Today I run my own studio: I find the clients, build the product, and ship it end to end.
+  I build production systems with AI as a partner I direct, not autocomplete I lean on. I design and run multi-agent development workflows with quality gates, and I've spent ten years shipping e-commerce at production scale — from a PHP monolith to a multi-tenant Go microservices platform. Today I run my own studio alongside two concurrent senior engagements: three products moving in parallel, all on the same AI pipeline.
 </p>
 
 <p align="center">
@@ -70,8 +70,12 @@
 
 ## About Me
 
+Three things running in parallel right now, plus a decade of e-commerce behind them.
+
 - **Twin Brother Studio** · Founder & Owner, 2020–now. My own studio. I find the clients, build the product, and ship. Client work plus in-house products.
-- **PT. Ming Jaya Sejahtera (Catalyst Tech)** — Jamtangan.com & Voila · Backend Engineer, 2018–now.
+- **eDOT — eSuite eProcurement** · AI-Augmented Engineer, Sept 2026–now. Multi-module enterprise procurement, Go + Next.js, run on the agent pipeline below.
+- **PT. Sinergi Informatika Semen Indonesia (SISI)** · Senior Software Engineer, Aug 2026–now. Back at SISI to build the Peruri e-procurement portal, Laravel + React.
+- **PT. Ming Jaya Sejahtera (Catalyst Tech)** — Jamtangan.com & Voila · Backend Engineer, 2018–2026. Ten years of e-commerce: a PHP monolith turned into multi-tenant Go microservices.
 - 📍 Lamongan, Jawa Timur, Indonesia
 
 ---
@@ -255,7 +259,7 @@ Returned in 2026 to build the Peruri e-procurement portal: Laravel 11 API + Reac
 | Gates | 1 ticket = 1 commit, MR description with problem / solution / impact / test results, zero code smell (PHPStan, ESLint), post-merge retest before the ticket goes to `Ready to Test` |
 | Continuity | `WORKLOG.md` — the top of the file is read at the start of every session and prepended at the end of every task, so context survives across sessions and machines |
 
-### PT. Ming Jaya Sejahtera (Catalyst Tech / Machtwatch) — Backend Engineer · 2018–now
+### PT. Ming Jaya Sejahtera (Catalyst Tech / Machtwatch) — Backend Engineer · 2018–2026
 
 One multi-tenant platform powering two premium sub-brands: **Jamtangan.com** (premium watch e-commerce) and **Voila**. Started as a PHP (Slim) monolith, rebuilt into dozens of independently deployable Go services behind a GraphQL Federation gateway (Go 1.13 → 1.24).
 
@@ -389,7 +393,7 @@ Impact: took campus ordering online and gave employees self-service training and
 | --- | --- | --- |
 | Peruri E-Procurement | State-owned procurement portal — Laravel 11 API + React 18 SPA, least-privilege agent team, visual QA against Figma | Laravel · React · OpenProject |
 
-### PT. Ming Jaya Sejahtera (Catalyst Tech / Machtwatch) · 2018–now
+### PT. Ming Jaya Sejahtera (Catalyst Tech / Machtwatch) · 2018–2026
 
 Products and systems built on the Catalyst Platform — two e-commerce storefronts, a multi-tenant backoffice, POS, internal tooling, and inventory systems.
 

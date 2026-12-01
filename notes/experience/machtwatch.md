@@ -1,4 +1,4 @@
-# PT. Ming Jaya Sejahtera (Catalyst Tech / Machtwatch) — Backend Engineer · 2018–now
+# PT. Ming Jaya Sejahtera (Catalyst Tech / Machtwatch) — Backend Engineer · 2018–2026
 
 One multi-tenant platform, two premium sub-brands: **Jamtangan.com** (watches) and **Voila**. Started as a PHP (Slim) monolith and was rebuilt, domain by domain, into dozens of independently deployable Go services behind a GraphQL Federation gateway — Go 1.13 to 1.24 over the course of the migration.
 

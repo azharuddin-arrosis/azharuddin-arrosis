@@ -1,4 +1,4 @@
-# Portfolio — PT. Ming Jaya Sejahtera (Catalyst Tech / Machtwatch) · 2018–now
+# Portfolio — PT. Ming Jaya Sejahtera (Catalyst Tech / Machtwatch) · 2018–2026
 
 One multi-tenant platform, two brands: **Jamtangan.com** and **Voila**. Ten products on top of the same core.
 
