@@ -105,10 +105,17 @@ Self-founded. Every client since 2020 I found on my own.
 | Project | What it is | Tags |
 | --- | --- | --- |
 | TBS ERP (E-Proc TGM) | Enterprise Purchase-to-Pay — IAM/UAM (Ed25519 JWT, RBAC), ERP core (procurement, logistics, accounting, assets), API gateway, gRPC contracts, Nuxt 3 / Vue 3 frontend | Go · Nuxt · Vue |
-| eDOT — eSuite eProcurement · Freelance · 2026–now | Multi-module enterprise procurement (procurement, supply, QSR, finance). Go hexagonal backend + Next.js Turborepo frontend, driven by a full AI SDLC pipeline — see below | Go · Next.js · Playwright · YouTrack |
-| Peruri E-Procurement · Freelance · 2026–now | State-owned (BUMN) procurement portal. Laravel 11 API + React 18 SPA, run by a 5-agent least-privilege team with worktree isolation and visual QA against Figma | Laravel · React · OpenProject |
 | comodo.id · Fullstack · 2023 | Cross-border e-commerce for marine commodities, Go + Next.js. Admin: product/catalog, orders, RBAC, inventory, payments, reporting. User-facing: listing/search, cart/checkout, order tracking | Go · Next.js |
 | Astra International SO Imam Bonjol · 2022–23 | End-to-end internal event monitoring app, submission → approval flow with a live map | Event Monitoring · Maps |
+
+### Freelance — Direct Engagement · 2026–now
+
+Direct client work, outside the studio. Both run on the pipeline below.
+
+| Project | What it is | Tags |
+| --- | --- | --- |
+| eDOT — eSuite eProcurement · 2026–now | Multi-module enterprise procurement (procurement, supply, QSR, finance). Go hexagonal backend + Next.js Turborepo frontend, driven by a full AI SDLC pipeline — see below | Go · Next.js · Playwright · YouTrack |
+| Peruri E-Procurement · 2026–now | State-owned (BUMN) procurement portal. Laravel 11 API + React 18 SPA, run by a 5-agent least-privilege team with worktree isolation and visual QA against Figma | Laravel · React · OpenProject |
 
 ### How the AI workflow runs
 
@@ -198,9 +205,16 @@ Products and systems built on the Catalyst Platform — two e-commerce storefron
 
 | Project | What it is | Tags |
 | --- | --- | --- |
-| comodo.id | Cross-border e-commerce for marine commodities, Go + Next.js | Go · Next.js · E-commerce |
-| Astra International SO Imam Bonjol | Event monitoring app, submission → approval flow with a live map | Event Monitoring · Maps |
-| TBS ERP E-Proc | Enterprise Purchase-to-Pay ERP | Go · Nuxt · Vue |
+| TBS ERP (E-Proc TGM) | Enterprise Purchase-to-Pay — IAM/UAM, procurement, logistics, accounting, fixed assets, gRPC contracts, Nuxt 3 / Vue 3 | Go · Nuxt · Vue |
+| comodo.id · Fullstack · 2023 | Cross-border e-commerce for marine commodities, Go + Next.js | Go · Next.js · E-commerce |
+| Astra International SO Imam Bonjol · 2022–23 | Event monitoring app, submission → approval flow with a live map | Event Monitoring · Maps |
+
+### Freelance — Direct Engagement · 2026–now
+
+| Project | What it is | Tags |
+| --- | --- | --- |
+| eDOT — eSuite eProcurement | Multi-module enterprise procurement platform — procurement, supply, QSR, finance. Go hexagonal services behind a Next.js Turborepo frontend | Go · Next.js · YouTrack |
+| Peruri E-Procurement | State-owned (BUMN) procurement portal, Laravel 11 API + React 18 SPA, run by a least-privilege agent team with visual QA against Figma | Laravel · React · OpenProject |
 
 ### PT. Sinergi Informatika Semen Indonesia (SISI) · 2017–18
 
