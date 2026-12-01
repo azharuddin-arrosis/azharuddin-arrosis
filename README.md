@@ -137,7 +137,7 @@ Self-founded. Every client since 2020 I found on my own.
 | --- | --- | --- |
 | TBS ERP (E-Proc TGM) | Enterprise Purchase-to-Pay — IAM/UAM (Ed25519 JWT, RBAC), ERP core (procurement, logistics, accounting, assets), API gateway, gRPC contracts, Nuxt 3 / Vue 3 frontend | Go · Nuxt · Vue |
 | comodo.id · Fullstack · 2023 | Cross-border e-commerce for marine commodities, Go + Next.js. Admin: product/catalog, orders, RBAC, inventory, payments, reporting. User-facing: listing/search, cart/checkout, order tracking | Go · Next.js |
-| Astra International SO Imam Bonjol · 2022–23 | End-to-end internal event monitoring app, submission → approval flow with a live map | Event Monitoring · Maps |
+| Astra International SO Imam Bonjol · 2022–2023 | End-to-end internal event monitoring app, submission → approval flow with a live map | Event Monitoring · Maps |
 
 ### eDOT — eSuite eProcurement · AI-Augmented Engineer · 2026–now
 
@@ -342,7 +342,7 @@ Enterprise internal apps for Indonesia's state-owned cement group.
 
 Impact: collapsed a scattered set of internal tools into one Optimus app with a single entry point, and moved safety and learning workflows from manual processes to centralized systems.
 
-### Bandung Techno Park — Web Developer · 2016–17
+### Bandung Techno Park — Web Developer · 2016–2017
 
 <p>
   <img src="https://img.shields.io/badge/PHP-777BB4?style=flat-square&logo=php&logoColor=white" alt="PHP" />
@@ -376,7 +376,7 @@ Impact: took campus ordering online and gave employees self-service training and
 | --- | --- | --- |
 | TBS ERP (E-Proc TGM) | Enterprise Purchase-to-Pay — IAM/UAM, procurement, logistics, accounting, fixed assets, gRPC contracts, Nuxt 3 / Vue 3 | Go · Nuxt · Vue |
 | comodo.id · Fullstack · 2023 | Cross-border e-commerce for marine commodities, Go + Next.js | Go · Next.js · E-commerce |
-| Astra International SO Imam Bonjol · 2022–23 | Event monitoring app, submission → approval flow with a live map | Event Monitoring · Maps |
+| Astra International SO Imam Bonjol · 2022–2023 | Event monitoring app, submission → approval flow with a live map | Event Monitoring · Maps |
 
 ### eDOT — eSuite eProcurement · 2026–now
 
@@ -419,7 +419,7 @@ Products and systems built on the Catalyst Platform — two e-commerce storefron
 | SHE system | Safety, hygiene, and environment reporting | PHP · Web |
 | CLD module | Course learning design DMS | PHP · MySQL |
 
-### Bandung Techno Park · 2016–17
+### Bandung Techno Park · 2016–2017
 
 | Project | What it is | Tags |
 | --- | --- | --- |

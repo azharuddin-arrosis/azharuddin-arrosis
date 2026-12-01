@@ -27,7 +27,7 @@ Cross-border e-commerce for marine commodities. Go backend, Next.js frontend.
 - **Storefront** — listing and search, cart and checkout, order tracking.
 - **Cross-border bit** — the reason it can't be a normal shop: currency, shipping legs, and customs documentation per destination.
 
-## Astra International — SO Imam Bonjol · 2022–23
+## Astra International — SO Imam Bonjol · 2022–2023
 
 Internal event monitoring app. An event is submitted, routed through an approval chain, and once approved it appears on a live map with its status.
 

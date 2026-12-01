@@ -1,4 +1,4 @@
-# Portfolio — Bandung Techno Park · 2016–17
+# Portfolio — Bandung Techno Park · 2016–2017
 
 Web products built at the technology incubator attached to Telkom University.
 

@@ -1,4 +1,4 @@
-# Bandung Techno Park — Web Developer · 2016–17
+# Bandung Techno Park — Web Developer · 2016–2017
 
 First professional job. Bandung Techno Park is a technology incubator attached to Telkom University; I worked on small web products for its tenants and partners.
 
