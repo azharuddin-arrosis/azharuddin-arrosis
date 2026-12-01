@@ -1,4 +1,4 @@
-# Twin Brother Studio — Founder & Owner · 2020–now
+# Twin Brother Studio — Founder & Owner · 2020–Present
 
 My own studio. Every client since 2020 came from my own outreach — no agency in between, no reseller, no referral chain.
 
@@ -12,7 +12,7 @@ My own studio. Every client since 2020 came from my own outreach — no agency i
 
 | Client | Years | Scope |
 | --- | --- | --- |
-| TBS ERP (E-Proc TGM) | 2024–now | Enterprise Purchase-to-Pay: procurement → logistics → accounting → fixed assets, plus the IAM layer under all of it |
+| TBS ERP (E-Proc TGM) | 2024–Present | Enterprise Purchase-to-Pay: procurement → logistics → accounting → fixed assets, plus the IAM layer under all of it |
 | comodo.id | 2023 | Cross-border e-commerce for marine commodities — admin and storefront |
 | Astra International — SO Imam Bonjol | 2022–2023 | Internal event monitoring: submission → approval with a live map |
 

@@ -1,4 +1,4 @@
-# Portfolio — eDOT eSuite eProcurement · 2026–now
+# Portfolio — eDOT eSuite eProcurement · 2026–Present
 
 Multi-module enterprise procurement platform. Each module is its own Go service with its own Next.js app; they share Protobuf contracts and a common platform SDK.
 

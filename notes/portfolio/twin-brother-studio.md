@@ -1,6 +1,6 @@
-# Portfolio — Twin Brother Studio · 2020–now
+# Portfolio — Twin Brother Studio · 2020–Present
 
-## TBS ERP (E-Proc TGM) · 2024–now
+## TBS ERP (E-Proc TGM) · 2024–Present
 
 Enterprise Purchase-to-Pay: procurement, logistics, finance, fixed assets, and the identity layer under all of it.
 

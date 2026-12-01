@@ -1,4 +1,4 @@
-# eDOT — eSuite eProcurement · AI-Augmented Engineer · 2026–now
+# eDOT — eSuite eProcurement · AI-Augmented Engineer · 2026–Present
 
 Multi-module enterprise procurement platform for a national EDI company. Procurement, supply, QSR, and finance each live as their own Go service with their own Next.js app on top.
 

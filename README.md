@@ -72,9 +72,9 @@
 
 Three things running in parallel right now, plus a decade of e-commerce behind them.
 
-- **Twin Brother Studio** · Founder & Owner, 2020–now. My own studio. I find the clients, build the product, and ship. Client work plus in-house products.
-- **eDOT — eSuite eProcurement** · AI-Augmented Engineer, Sept 2026–now. Multi-module enterprise procurement, Go + Next.js, run on the agent pipeline below.
-- **PT. Sinergi Informatika Semen Indonesia (SISI)** · Senior Software Engineer, Aug 2026–now. Back at SISI to build the Peruri e-procurement portal, Laravel + React.
+- **Twin Brother Studio** · Founder & Owner, 2020–Present. My own studio. I find the clients, build the product, and ship. Client work plus in-house products.
+- **eDOT — eSuite eProcurement** · AI-Augmented Engineer, Sept 2026–Present. Multi-module enterprise procurement, Go + Next.js, run on the agent pipeline below.
+- **PT. Sinergi Informatika Semen Indonesia (SISI)** · Senior Software Engineer, Aug 2026–Present. Back at SISI to build the Peruri e-procurement portal, Laravel + React.
 - **PT. Ming Jaya Sejahtera (Catalyst Tech)** — Jamtangan.com & Voila · Backend Engineer, 2018–2026. Ten years of e-commerce: a PHP monolith turned into multi-tenant Go microservices.
 - 📍 Lamongan, Jawa Timur, Indonesia
 
@@ -102,7 +102,7 @@ I don't use AI as autocomplete. I build the engineering system around it — age
 
 ## Experience
 
-### Twin Brother Studio — Founder & Owner · 2020–now
+### Twin Brother Studio — Founder & Owner · 2020–Present
 
 Self-founded. Every client since 2020 I found on my own.
 
@@ -139,7 +139,7 @@ Self-founded. Every client since 2020 I found on my own.
 | comodo.id · Fullstack · 2023 | Cross-border e-commerce for marine commodities, Go + Next.js. Admin: product/catalog, orders, RBAC, inventory, payments, reporting. User-facing: listing/search, cart/checkout, order tracking | Go · Next.js |
 | Astra International SO Imam Bonjol · 2022–2023 | End-to-end internal event monitoring app, submission → approval flow with a live map | Event Monitoring · Maps |
 
-### eDOT — eSuite eProcurement · AI-Augmented Engineer · 2026–now
+### eDOT — eSuite eProcurement · AI-Augmented Engineer · 2026–Present
 
 Multi-module enterprise procurement platform for a national EDI company — procurement, supply, QSR, and finance modules, each a Go service with its own Next.js app.
 
@@ -213,7 +213,7 @@ Detail that matters:
 - **Shared-infrastructure check before code** — if a feature hangs a breaker, cache, retry budget or decorator on something other live features already use, the blast radius and the flag-off cost get answered in writing *before* building, not at review time.
 - **Continuity** — `logwork/` (rolling five days, each entry ending with a `Next` line), `worktodo/` for per-day investigation notes and triage sweeps, `daily/` standup reports, `pr-notes/` per-ticket MR notes with screenshots.
 
-### PT. Sinergi Informatika Semen Indonesia (SISI) — Senior Software Engineer · 2026–now
+### PT. Sinergi Informatika Semen Indonesia (SISI) — Senior Software Engineer · 2026–Present
 
 Returned in 2026 to build the Peruri e-procurement portal: Laravel 11 API + React 18 SPA, run as an agent team under least privilege.
 
@@ -370,7 +370,7 @@ Impact: took campus ordering online and gave employees self-service training and
 
 ## Portfolio
 
-### Twin Brother Studio · 2020–now
+### Twin Brother Studio · 2020–Present
 
 | Project | What it is | Tags |
 | --- | --- | --- |
@@ -378,7 +378,7 @@ Impact: took campus ordering online and gave employees self-service training and
 | comodo.id · Fullstack · 2023 | Cross-border e-commerce for marine commodities, Go + Next.js | Go · Next.js · E-commerce |
 | Astra International SO Imam Bonjol · 2022–2023 | Event monitoring app, submission → approval flow with a live map | Event Monitoring · Maps |
 
-### eDOT — eSuite eProcurement · 2026–now
+### eDOT — eSuite eProcurement · 2026–Present
 
 | Project | What it is | Tags |
 | --- | --- | --- |
@@ -387,7 +387,7 @@ Impact: took campus ordering online and gave employees self-service training and
 | Frontend apps | Turborepo + pnpm monorepo — Next.js apps for procurement, supply, QSR, finance + shared packages | Next.js · Turborepo |
 | Delivery pipeline | PRD intake gate → plan artifacts → parallel agent execution → test evidence → MR, tracked in YouTrack | YouTrack · Playwright |
 
-### PT. Sinergi Informatika Semen Indonesia (SISI) · 2026–now
+### PT. Sinergi Informatika Semen Indonesia (SISI) · 2026–Present
 
 | Project | What it is | Tags |
 | --- | --- | --- |
