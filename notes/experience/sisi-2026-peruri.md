@@ -1,6 +1,6 @@
 # PT. Sinergi Informatika Semen Indonesia (SISI) — Senior Software Engineer · 2026–now
 
-Second tour. I was at SISI in 2017–18 on the internal platform; in 2026 I came back to build the Peruri e-procurement portal as a senior engineer on an agent-run team.
+Second tour. I was at SISI in 2017–2018 on the internal platform; in 2026 I came back to build the Peruri e-procurement portal as a senior engineer on an agent-run team.
 
 ## The project
 

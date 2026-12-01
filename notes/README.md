@@ -14,7 +14,7 @@ notes/
 | eDOT — eSuite eProcurement · 2026–now | [experience/edot-esuite.md](experience/edot-esuite.md) |
 | PT. SISI — Senior Software Engineer · 2026–now | [experience/sisi-2026-peruri.md](experience/sisi-2026-peruri.md) |
 | PT. Ming Jaya Sejahtera (Catalyst / Machtwatch) · 2018–2026 | [experience/machtwatch.md](experience/machtwatch.md) |
-| PT. SISI — Software Engineer · 2017–18 | [experience/sisi-2017.md](experience/sisi-2017.md) |
+| PT. SISI — Software Engineer · 2017–2018 | [experience/sisi-2017.md](experience/sisi-2017.md) |
 | Bandung Techno Park · 2016–17 | [experience/bandung-techno-park.md](experience/bandung-techno-park.md) |
 
 | Portfolio | Notes |
@@ -23,7 +23,7 @@ notes/
 | eDOT — eSuite eProcurement · 2026–now | [portfolio/edot-esuite.md](portfolio/edot-esuite.md) |
 | PT. SISI · 2026–now | [portfolio/sisi-2026-peruri.md](portfolio/sisi-2026-peruri.md) |
 | PT. Ming Jaya Sejahtera · 2018–2026 | [portfolio/machtwatch.md](portfolio/machtwatch.md) |
-| PT. SISI · 2017–18 | [portfolio/sisi-2017.md](portfolio/sisi-2017.md) |
+| PT. SISI · 2017–2018 | [portfolio/sisi-2017.md](portfolio/sisi-2017.md) |
 | Bandung Techno Park · 2016–17 | [portfolio/bandung-techno-park.md](portfolio/bandung-techno-park.md) |
 
 These are public. Client names stay as they appear in the README; internal trackers, ticket ids and credentials do not.

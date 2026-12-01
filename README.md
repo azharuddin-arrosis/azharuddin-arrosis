@@ -310,7 +310,7 @@ One multi-tenant platform powering two premium sub-brands: **Jamtangan.com** (pr
 | CMS & backoffice | Content, product publishing, order dashboard, user management with RBAC (roles, permissions, activity log) |
 | Platform | Internal SDK (cache, HMAC auth, middleware, encryption), NSQ + RabbitMQ (Protobuf), Docker multi-stage, Kubernetes (Helm), AWS CodeBuild, ≥80% coverage with SonarQube + golangci-lint gates, OpenTelemetry + Prometheus + NewRelic |
 
-### PT. Sinergi Informatika Semen Indonesia (SISI) — Software Engineer · 2017–18
+### PT. Sinergi Informatika Semen Indonesia (SISI) — Software Engineer · 2017–2018
 
 Enterprise internal apps for Indonesia's state-owned cement group.
 
@@ -410,7 +410,7 @@ Products and systems built on the Catalyst Platform — two e-commerce storefron
 | Reseller — Voila | Reseller portal: order management, special pricing, performance tracking | Reseller · B2B |
 | Inventory Management | Multi-location inventory: real-time stock, ERP integration, fulfillment | Inventory · Supply Chain |
 
-### PT. Sinergi Informatika Semen Indonesia (SISI) · 2017–18
+### PT. Sinergi Informatika Semen Indonesia (SISI) · 2017–2018
 
 | Project | What it is | Tags |
 | --- | --- | --- |
