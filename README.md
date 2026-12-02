@@ -139,7 +139,7 @@ Self-founded. Every client since 2020 I found on my own.
 | TBS ERP — Procurement | PR → PO (incl. from BAHP award) → amendment with reason + delta → three-way match; blanket orders, RFI weighted scoring, RFQ, returns, vendor onboarding + provisional limit | Go · PostgreSQL |
 | TBS ERP — IAM / UAM | Dynamic RBAC, hierarchical menus, module subscriptions, privilege overrides, SoD, approval engine ANY_ONE / ALL / N_OF_M + PLT delegation, audit trail | Go · Ed25519 JWT |
 | TBS ERP — Logistics / Finance / Assets | LPB, stock card, transfers, dispatches, stock opname, QC quarantine; COA → journal → GL → trial balance, AP vouchers, AR invoices, cash budget, bank reconciliation, fixed assets, heavy equipment | Go · gRPC |
-| comodo.id · Fullstack · 2023 | Cross-border commerce for marine commodities. Storefront: search, cart, checkout, tracking. CMS: products, packages, orders → invoice, customers, admin, currency + exchange rate | Go · Next.js |
+| Comodo Tech · Fullstack · 2023 | Cross-border commerce for marine commodities. Storefront: search, cart, checkout, tracking. CMS: products, packages, orders → invoice, customers, admin, currency + exchange rate | Go · Next.js |
 | Astra International SO Imam Bonjol · 2022–2023 | Promo event monitoring: proposal per promo point with its own budget line, tiered approval, then planned vs realised spend per point on a live map | Event Monitoring · Maps |
 
 Full breakdown: [notes/portfolio/twin-brother-studio.md](notes/portfolio/twin-brother-studio.md).
@@ -385,8 +385,8 @@ Impact: took campus ordering online and gave employees self-service training and
 | TBS ERP — Logistics & inventory | Item/SKU catalog with category tree and UOM, warehouses and storage locations, goods receipt (LPB), stock card, transfers, dispatches, stock opname, QC inspection and quarantine | Go · gRPC |
 | TBS ERP — Finance, treasury & assets | COA → journal → general ledger → trial balance, AP payment vouchers, AR invoices and receipts, cash budget, bank reconciliation, employee loans, fixed assets and heavy-equipment fleet | Go · PostgreSQL |
 | TBS ERP — Platform | API gateway with proxy and rate limiter, Protobuf contracts between services, Nuxt 4 / Vue 3 frontend with a universal DataGrid, K3s + OpenObserve | Gateway · Nuxt · K3s |
-| comodo.id · Storefront · 2023 | Cross-border storefront for marine commodities — catalog and search, cart, checkout, order tracking | Next.js |
-| comodo.id · CMS · 2023 | Products, packages, orders → invoice, customers, admin users, plus a currency and exchange-rate master behind cross-border pricing | Next.js · Go |
+| Comodo Tech · Storefront · 2023 | Cross-border storefront for marine commodities — catalog and search, cart, checkout, order tracking | Next.js |
+| Comodo Tech · CMS · 2023 | Products, packages, orders → invoice, customers, admin users, plus a currency and exchange-rate master behind cross-border pricing | Next.js · Go |
 | Astra International SO Imam Bonjol · 2022–2023 | Promo event monitoring for the motorcycle network: a proposal is submitted per promo point with its own budget line, approved in tiers, then tracked as planned vs realised spend per point on a live map | Maps · Approvals |
 
 On TBS ERP I authored the ERP core service and the IAM service, and set the Protobuf contracts and gateway that the other services build against.

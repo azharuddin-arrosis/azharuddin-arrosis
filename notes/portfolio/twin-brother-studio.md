@@ -67,7 +67,7 @@ TypeScript · Tailwind · Docker Compose · K3s · OpenObserve · OpenTelemetry 
 
 ---
 
-## comodo.id — cross-border commerce
+## Comodo Tech — cross-border commerce
 
 Marine commodities traded across borders, so the money layer is the interesting part: prices are held
 in a base currency and converted through an exchange-rate master, and every order can carry a
