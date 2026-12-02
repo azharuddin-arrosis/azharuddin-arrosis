@@ -1346,6 +1346,11 @@
     window.trackEvent = track;
 
     document.addEventListener('click', function (e) {
+      var printBtn = e.target.closest('.print-btn');
+      if (printBtn) {
+        track('print_click', { source: 'nav', link_text: (printBtn.textContent || '').trim() });
+      }
+
       var a = e.target.closest('a');
       if (!a) return;
 
