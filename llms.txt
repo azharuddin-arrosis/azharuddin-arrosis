@@ -60,7 +60,7 @@ gate that fails closed.
 
 ## Stack
 
-Go, Fiber, gRPC, Protocol Buffers, grpc-gateway, PostgreSQL, MongoDB, Redis, RabbitMQ, NSQ,
+Go, Rust, Axum, SQLx, Fiber, gRPC, Protocol Buffers, grpc-gateway, PostgreSQL, MongoDB, Redis, RabbitMQ, NSQ,
 Elasticsearch, Typesense, GraphQL Federation, Kubernetes, Helm, Docker, OpenTelemetry,
 SonarQube, Semgrep, TypeScript, React, Next.js, Vue 3, Nuxt 4, Tailwind.
 

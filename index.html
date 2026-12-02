@@ -35,7 +35,7 @@
 <meta property="og:url" content="https://azharuddinarrosis.twinbrotherstudio.com/" />
 
 <meta name="author" content="Azharuddin Arrosis" />
-<meta name="keywords" content="Azharuddin Arrosis, Senior Software Engineer, Go, Golang, gRPC, PostgreSQL, ERP, eProcurement, IAM, Multi-tenant SaaS, TypeScript, Next.js, AI Agent Pipelines, Gresik, Indonesia" />
+<meta name="keywords" content="Azharuddin Arrosis, Senior Software Engineer, Go, Golang, Rust, Axum, SQLx, gRPC, PostgreSQL, ERP, eProcurement, IAM, Multi-tenant SaaS, TypeScript, Next.js, AI Agent Pipelines, Gresik, Indonesia" />
 <meta name="format-detection" content="telephone=no" />
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
 <meta property="og:type" content="profile" />
@@ -45,8 +45,8 @@
 <meta property="og:locale" content="en_US" />
 <meta property="profile:first_name" content="Azharuddin" />
 <meta property="profile:last_name" content="Arrosis" />
-<meta property="og:image" content="https://azharuddinarrosis.twinbrotherstudio.com/assets/og-card.png?cache=1" />
-<meta property="og:image:secure_url" content="https://azharuddinarrosis.twinbrotherstudio.com/assets/og-card.png?cache=1" />
+<meta property="og:image" content="https://azharuddinarrosis.twinbrotherstudio.com/assets/og-card.png?cache=2" />
+<meta property="og:image:secure_url" content="https://azharuddinarrosis.twinbrotherstudio.com/assets/og-card.png?cache=2" />
 <meta property="og:image:type" content="image/png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
@@ -55,12 +55,12 @@
 <meta name="twitter:url" content="https://azharuddinarrosis.twinbrotherstudio.com/" />
 <meta name="twitter:title" content="Azharuddin Arrosis — Senior Software Engineer, Go &amp; ERP" />
 <meta name="twitter:description" content="Senior software engineer in Gresik, Indonesia. Ten years of e-commerce at production scale — Go, PostgreSQL, ERP and IAM — now shipping with AI agent pipelines." />
-<meta name="twitter:image" content="https://azharuddinarrosis.twinbrotherstudio.com/assets/og-card.png?cache=1" />
+<meta name="twitter:image" content="https://azharuddinarrosis.twinbrotherstudio.com/assets/og-card.png?cache=2" />
 <meta name="twitter:image:alt" content="Azharuddin Arrosis — senior software engineer, Go and TypeScript" />
 <link rel="alternate" type="text/plain" href="llms.txt" title="Plain-text summary for AI agents" />
 <link rel="sitemap" type="application/xml" href="sitemap.xml" />
-<link rel="icon" href="favicon.svg?cache=1" type="image/svg+xml" />
-<link rel="apple-touch-icon" href="assets/og-card.png?cache=1" />
+<link rel="icon" href="favicon.svg?cache=2" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="assets/og-card.png?cache=2" />
 <link rel="preload" as="image" type="image/webp"
       imagesrcset="assets/portrait-f0c5c283-600.webp 600w, assets/portrait-f0c5c283-900.webp 900w"
       imagesizes="264px" fetchpriority="high" />
@@ -815,7 +815,7 @@
         "https://azharuddin-arrosis.github.io/"
       ],
       "knowsAbout": [
-        "Go", "gRPC", "Protocol Buffers", "PostgreSQL", "Multi-tenant architecture",
+        "Go", "Rust", "Axum", "SQLx", "gRPC", "Protocol Buffers", "PostgreSQL", "Multi-tenant architecture",
         "Procurement and ERP systems", "Identity and access management",
         "TypeScript", "Next.js", "Vue and Nuxt", "Kubernetes",
         "AI agent orchestration", "Software delivery automation"
@@ -866,7 +866,7 @@
         <span class="dot">·</span>
         <a href="mailto:azharoce@gmail.com">Email</a>
         <span class="dot">·</span>
-        <a href="azharuddin-arrosis.pdf?cache=1">PDF</a>
+        <a href="azharuddin-arrosis.pdf?cache=2">PDF</a>
       </span>
     </div>
 
@@ -1311,9 +1311,9 @@
               <h4 class="product-title">SAJI — restaurant POS &amp; inventory</h4>
               <span class="product-meta">2025 — 2026 · 20+ branches · offline-first</span>
             </div>
-            <p class="product-desc" data-i18n="exp.tbs.saji.desc">Offline-first restaurant POS, kitchen display, waiter handheld, floor plan, QR self-order, and multi-warehouse inventory with append-only stock ledger.</p>
+            <p class="product-desc" data-i18n="exp.tbs.saji.desc">Offline-first restaurant POS, kitchen display, waiter handheld, floor plan, QR self-order, and multi-warehouse inventory with append-only stock ledger — with a Strangler Fig backend migration plan from Laravel 12 to a 12-crate Rust Cargo Workspace (Axum + SQLx).</p>
             <ul class="stack">
-              <li>Laravel 12 (PHP 8.4)</li><li>PostgreSQL 16</li><li>React 18 PWA</li><li>Sanctum</li><li>spatie</li><li>Laravel Reverb</li><li>Redis</li><li>Horizon</li><li>Dexie (IndexedDB)</li><li>Pest</li><li>Playwright</li>
+              <li>Laravel 12 (PHP 8.4)</li><li>Rust (Axum + SQLx)</li><li>Cargo Workspace</li><li>PostgreSQL 16</li><li>React 18 PWA</li><li>Tauri (POS hardware)</li><li>Sanctum / JWT</li><li>spatie</li><li>Laravel Reverb</li><li>Redis</li><li>Horizon</li><li>Dexie (IndexedDB)</li><li>Pest</li><li>Playwright</li>
             </ul>
             <div class="impact">
               <div class="p-block-label" data-i18n="ui.impact">Impact</div>
@@ -1327,6 +1327,7 @@
               <table class="tbl keep">
                 <tbody>
                   <tr><td>Backend</td><td>Laravel 12 (PHP 8.4) modular monolith</td></tr>
+                  <tr><td>Rust Migration</td><td>Strangler Fig (Laravel 12 → Rust axum + tower + sqlx) · 12-crate Cargo Workspace (api-monolith, realtime-gateway, sync-worker) · JWT + Argon2 · utoipa OpenAPI · optional Tauri POS wrapper</td></tr>
                   <tr><td>Data</td><td>PostgreSQL 16 branch-scoped · append-only inventory mutation ledger</td></tr>
                   <tr><td>Frontend &amp; Offline</td><td>React 18 PWA · Service Worker + IndexedDB (Dexie) transaction outbox</td></tr>
                   <tr><td>Auth</td><td>Laravel Sanctum + spatie permissions · device code + role-scoped PINs</td></tr>
@@ -1356,10 +1357,10 @@
                 <tbody>
                   <tr><td>Shipped</td><td>Foundation, auth, nine roles, master data, POS with shifts/receipts, inventory ledger, offline outbox.</td></tr>
                   <tr><td>In progress</td><td>Recipe &amp; BOM, stock opname, purchase/transfer between branches, master-data sync.</td></tr>
-                  <tr><td>Next</td><td>Group dashboards &amp; reports, UAT, deployment.</td></tr>
+                  <tr><td>Next</td><td>Group dashboards &amp; reports, UAT, deployment, and phased Rust (Axum + SQLx) backend cutover via Strangler Fig proxy.</td></tr>
                 </tbody>
               </table>
-              <p class="g-note">Stack: Laravel 12 (PHP 8.4), modular monolith; PostgreSQL 16 branch-scoped; React 18 PWA; Sanctum + spatie permissions; Laravel Reverb for KDS; Redis + Horizon; Pest &amp; Playwright for tests.</p>
+              <p class="g-note">Stack: Laravel 12 (PHP 8.4) modular monolith transitioning to Rust (axum + tower + sqlx, 12-crate Cargo Workspace); PostgreSQL 16 branch-scoped (73 migrations); React 18 PWA (+ optional Tauri wrapper); Sanctum / JWT + Argon2; Laravel Reverb for KDS; Redis + Horizon; Pest &amp; Playwright for tests.</p>
             </details>
           </div>
         </div>
@@ -1826,7 +1827,7 @@
         <li><a class="primary" href="mailto:azharoce@gmail.com">azharoce@gmail.com</a></li>
         <li><a href="https://www.linkedin.com/in/azharoce" rel="me">LinkedIn</a></li>
         <li><a href="https://github.com/azharuddin-arrosis" rel="me">GitHub</a></li>
-        <li><a href="azharuddin-arrosis.pdf?cache=1">CV (PDF)</a></li>
+        <li><a href="azharuddin-arrosis.pdf?cache=2">CV (PDF)</a></li>
       </ul>
       <p class="sig">Gresik, East Java · GMT+7 · rev 2026.12</p>
     </div>
@@ -1956,7 +1957,7 @@
       'exp.sisi2.desc': 'Platform e-procurement end-to-end untuk Peruri: gerbang persiapan tender KKPK/D, mesin PDF dan spreadsheet otomatis dengan verifikasi QR, editor kaya fitur, dan pembaruan realtime.',
       'exp.tbs.lede': 'Studio milik sendiri. Setiap klien sejak 2020 saya dapatkan sendiri — saya menggali kebutuhan, menulis spesifikasi, menentukan arsitektur, dan merilisnya. Proyek klien sekaligus produk internal.',
       'exp.tbs.erp.desc': 'Purchase-to-Pay enterprise dan ERP multi-modul lintas enam repositori. Menulis layanan inti ERP dan layanan IAM, beserta kontrak Protobuf dan API gateway yang menjadi acuan layanan lain.',
-      'exp.tbs.saji.desc': 'POS restoran offline-first, kitchen display, handheld pramusaji, denah meja, QR self-order, dan inventaris multi-gudang dengan buku besar mutasi stok append-only.',
+      'exp.tbs.saji.desc': 'POS restoran offline-first, kitchen display, handheld pramusaji, denah meja, QR self-order, dan inventaris multi-gudang dengan buku besar mutasi stok append-only — disertai rencana migrasi backend Strangler Fig dari Laravel 12 ke Rust Cargo Workspace 12 crate (Axum + SQLx).',
       'exp.comodo.lede': 'Platform commerce lintas negara end-to-end untuk komoditas kelautan, mencakup storefront, CMS backoffice, dan penetapan harga multi-mata uang.',
       'exp.comodo.desc': 'Go + Next.js untuk komoditas kelautan: storefront dengan pencarian, keranjang, checkout, dan pelacakan; CMS untuk produk, paket, pesanan → faktur, pelanggan, dan admin, didukung master mata uang dan kurs untuk harga lintas negara.',
       'exp.astra.lede': 'Aplikasi pemantauan acara promo yang menghubungkan pengajuan proposal, persetujuan bertingkat, pelacakan anggaran per titik, dan eksekusi geografis secara langsung.',
@@ -2077,7 +2078,7 @@
   // Client-side browser cache via Service Worker (registered after load).
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {
-      navigator.serviceWorker.register('/sw.js?cache=1').catch(function () {});
+      navigator.serviceWorker.register('/sw.js?cache=2').catch(function () {});
     });
   }
 

@@ -1,4 +1,4 @@
-const CACHE_VERSION = '1';
+const CACHE_VERSION = '2';
 const CACHE_NAME = 'azhar-cv-v' + CACHE_VERSION;
 const PRECACHE_URLS = [
   '/',
