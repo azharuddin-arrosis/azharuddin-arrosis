@@ -45,8 +45,8 @@
 <meta property="og:locale" content="en_US" />
 <meta property="profile:first_name" content="Azharuddin" />
 <meta property="profile:last_name" content="Arrosis" />
-<meta property="og:image" content="https://azharuddinarrosis.twinbrotherstudio.com/assets/og-card.png?cache=4" />
-<meta property="og:image:secure_url" content="https://azharuddinarrosis.twinbrotherstudio.com/assets/og-card.png?cache=4" />
+<meta property="og:image" content="https://azharuddinarrosis.twinbrotherstudio.com/assets/og-card.png?cache=5" />
+<meta property="og:image:secure_url" content="https://azharuddinarrosis.twinbrotherstudio.com/assets/og-card.png?cache=5" />
 <meta property="og:image:type" content="image/png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
@@ -55,12 +55,12 @@
 <meta name="twitter:url" content="https://azharuddinarrosis.twinbrotherstudio.com/" />
 <meta name="twitter:title" content="Azharuddin Arrosis — Senior Software Engineer, Go &amp; ERP" />
 <meta name="twitter:description" content="Senior software engineer in Gresik, Indonesia. Ten years of e-commerce at production scale — Go, PostgreSQL, ERP and IAM — now shipping with AI agent pipelines." />
-<meta name="twitter:image" content="https://azharuddinarrosis.twinbrotherstudio.com/assets/og-card.png?cache=4" />
+<meta name="twitter:image" content="https://azharuddinarrosis.twinbrotherstudio.com/assets/og-card.png?cache=5" />
 <meta name="twitter:image:alt" content="Azharuddin Arrosis — senior software engineer, Go and TypeScript" />
 <link rel="alternate" type="text/plain" href="llms.txt" title="Plain-text summary for AI agents" />
 <link rel="sitemap" type="application/xml" href="sitemap.xml" />
-<link rel="icon" href="favicon.svg?cache=4" type="image/svg+xml" />
-<link rel="apple-touch-icon" href="assets/og-card.png?cache=4" />
+<link rel="icon" href="favicon.svg?cache=5" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="assets/og-card.png?cache=5" />
 <link rel="preload" as="image" type="image/webp"
       imagesrcset="assets/portrait-f0c5c283-600.webp 600w, assets/portrait-f0c5c283-900.webp 900w"
       imagesizes="264px" fetchpriority="high" />
@@ -259,14 +259,15 @@
   .jump a{color:var(--graphite);text-decoration:none;transition:color .15s ease}
   .jump a:hover{color:var(--accent)}
   .jump a span{color:var(--accent);margin-right:4px}
-  .print-btn{
+  .print-btn,.jump a.print-btn{
+    display:inline-block;text-decoration:none;
     background:none;border:1px solid var(--rule-strong);border-radius:2px;
     padding:4px 10px;cursor:pointer;
     font-family:"IBM Plex Mono",monospace;font-size:10px;
     letter-spacing:.1em;text-transform:uppercase;color:var(--ink);
     transition:border-color .15s ease,color .15s ease;
   }
-  .print-btn:hover{border-color:var(--accent);color:var(--accent)}
+  .print-btn:hover,.jump a.print-btn:hover{border-color:var(--accent);color:var(--accent)}
 
   /* ── section scaffolding ──────────────────────────────── */
   section{padding-top:var(--step)}
@@ -866,7 +867,7 @@
         <span class="dot">·</span>
         <a href="mailto:azharoce@gmail.com">Email</a>
         <span class="dot">·</span>
-        <a href="azharuddin-arrosis.pdf?cache=4">PDF</a>
+        <a href="azharuddin-arrosis.pdf?cache=5">PDF</a>
       </span>
     </div>
 
@@ -933,7 +934,7 @@
           <button type="button" class="ctrl-btn" data-lang-btn="id" aria-pressed="false">ID</button>
         </div>
         <button type="button" class="ctrl-btn theme-btn" id="theme-toggle" aria-pressed="false" aria-label="Toggle dark mode">Dark</button>
-        <button type="button" class="print-btn" data-i18n="nav.print" onclick="window.print()">Print / PDF</button>
+        <a class="print-btn" href="azharuddin-arrosis.pdf?cache=5" download="azharuddin-arrosis.pdf" data-i18n="nav.print">Download PDF</a>
       </div>
     </nav>
   </header>
@@ -1827,7 +1828,7 @@
         <li><a class="primary" href="mailto:azharoce@gmail.com">azharoce@gmail.com</a></li>
         <li><a href="https://www.linkedin.com/in/azharoce" rel="me">LinkedIn</a></li>
         <li><a href="https://github.com/azharuddin-arrosis" rel="me">GitHub</a></li>
-        <li><a href="azharuddin-arrosis.pdf?cache=4">CV (PDF)</a></li>
+        <li><a href="azharuddin-arrosis.pdf?cache=5">CV (PDF)</a></li>
       </ul>
       <p class="sig">Gresik, East Java · GMT+7 · rev 2026.12</p>
     </div>
@@ -1905,7 +1906,7 @@
       'nav.method': '<span>02</span>Metode',
       'nav.experience': '<span>03</span>Pengalaman',
       'nav.contact': '<span>04</span>Kontak',
-      'nav.print': 'Cetak / PDF',
+      'nav.print': 'Unduh PDF',
 
       'tracks.id': '01 — Jejak',
       'tracks.h2': 'Sepuluh tahun di enam keterlibatan',
@@ -2078,7 +2079,7 @@
   // Client-side browser cache via Service Worker (registered after load).
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {
-      navigator.serviceWorker.register('/sw.js?cache=4').catch(function () {});
+      navigator.serviceWorker.register('/sw.js?cache=5').catch(function () {});
     });
   }
 
