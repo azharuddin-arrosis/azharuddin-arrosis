@@ -2074,6 +2074,13 @@
     else updateThemeBtn();
   })();
 
+  // Client-side browser cache via Service Worker (registered after load).
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('/sw.js').catch(function () {});
+    });
+  }
+
   /* ── Analytics ──────────────────────────────────────────────────────────
      Every interaction worth counting pushes a named event into the GTM
      dataLayer. GA4 picks these up as event names; nothing fires unless a
