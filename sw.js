@@ -1,7 +1,8 @@
-const CACHE_NAME = 'azhar-cv-v1';
+const CACHE_VERSION = '1';
+const CACHE_NAME = 'azhar-cv-v' + CACHE_VERSION;
 const PRECACHE_URLS = [
   '/',
-  '/favicon.svg',
+  '/favicon.svg?cache=' + CACHE_VERSION,
   '/assets/portrait-f0c5c283-600.webp',
   '/assets/portrait-f0c5c283-600.jpg'
 ];
