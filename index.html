@@ -3,14 +3,44 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<!-- ── Google Tag Manager ── -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+</script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5VBVMVDF"></script>
+<!-- ── end GTM ── -->
 <title>Azharuddin Arrosis — Senior Software Engineer</title>
 <meta name="description" content="Senior software engineer, AI-augmented. Ten years of e-commerce at production scale, now running three concurrent engagements on agent pipelines with real gates." />
 <meta name="theme-color" content="#F6F7F3" />
+
+<!-- ── canonical: change these two lines when a custom domain is live ── -->
+<link rel="canonical" href="https://azharuddin-arrosis.github.io/" />
+<meta property="og:url" content="https://azharuddin-arrosis.github.io/" />
+
+<meta name="author" content="Azharuddin Arrosis" />
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
 <meta property="og:type" content="profile" />
+<meta property="og:site_name" content="Azharuddin Arrosis" />
 <meta property="og:title" content="Azharuddin Arrosis — Senior Software Engineer" />
 <meta property="og:description" content="Ten years of production e-commerce, from a PHP monolith to a multi-tenant Go platform. Today: three concurrent engagements on an AI delivery pipeline with real gates." />
 <meta property="og:locale" content="en_US" />
+<meta property="profile:first_name" content="Azharuddin" />
+<meta property="profile:last_name" content="Arrosis" />
+<meta property="og:image" content="https://azharuddin-arrosis.github.io/assets/og-card.png" />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Azharuddin Arrosis — senior software engineer, Go and TypeScript" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Azharuddin Arrosis — Senior Software Engineer" />
+<meta name="twitter:description" content="Ten years of production e-commerce, from a PHP monolith to a multi-tenant Go platform. Today: three concurrent engagements on an AI delivery pipeline with real gates." />
+<meta name="twitter:image" content="https://azharuddin-arrosis.github.io/assets/og-card.png" />
+<link rel="alternate" type="text/plain" href="llms.txt" title="Plain-text summary for AI agents" />
+<link rel="sitemap" type="application/xml" href="sitemap.xml" />
 <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="assets/og-card.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
@@ -573,20 +603,104 @@
   }
 
   /* ── print ───────────────────────────────────────────── */
+  @page{size:A4;margin:14mm 12mm}
+
   @media print{
     :root{--paper:#fff;--ink:#000;--graphite:#333;--rule:#C4C4C4;--rule-strong:#999;--accent:#000;--accent-tint:#F0F0F0;--live:#000;--closed:#555}
-    body{font-size:10.5pt;line-height:1.45}
+    body{font-size:10.2pt;line-height:1.4}
     .wrap{width:auto;margin:0;padding:0}
+    .hero{grid-template-columns:minmax(0,1fr) 150px;gap:20px}
     .topline a::after{content:" (" attr(href) ")";font-size:8pt}
     .jump,.tracks,.bar-area{display:none}
-    .role,.group,.stage,.sys-card{break-inside:avoid}
-    section{padding-top:22px}
+    section{padding-top:16px}
+    .tbl{font-size:9.4pt}
+    .tbl td,.tbl th{padding:4px 8px}
+    #contact{break-inside:avoid;break-before:page;padding-top:0}
+
+    /* Nothing may be hidden behind a disclosure on paper. */
+    details > *:not(summary){display:block !important}
+    .role summary,.group summary .g-name::before{display:none}
+    .group summary{cursor:default;padding:10px 0 6px}
+    .group summary:hover .g-name{color:var(--ink)}
+    .role details{margin-top:10px;border-top:0}
+
+    /* Break where it costs least: between cards, never inside a row. */
+    .stage,.sys-card,.role li,.tbl tr,.tbl.keep{break-inside:avoid}
+    .role{break-inside:auto}
+    .role .stamp,.role h3,.role .org,.role .lede,.head,.group summary{break-after:avoid}
+    .group{break-inside:auto}
+    thead{display:table-header-group}
+    .tbl{margin-bottom:12px}
+
     .chip{border-color:#999}
     .contact a{border:none;padding:0;background:none !important;color:#000 !important}
     .js .reveal{opacity:1 !important;transform:none !important}
     h1{font-size:34pt}
   }
 </style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://azharuddin-arrosis.github.io/#person",
+      "name": "Azharuddin Arrosis",
+      "givenName": "Azharuddin",
+      "familyName": "Arrosis",
+      "jobTitle": "Senior Software Engineer",
+      "description": "Senior software engineer building production systems with Go, gRPC and PostgreSQL. Ten years of e-commerce at production scale, from a PHP monolith to a multi-tenant Go platform, now running AI-augmented delivery pipelines with written gates.",
+      "url": "https://azharuddin-arrosis.github.io/",
+      "image": "https://azharuddin-arrosis.github.io/assets/portrait-f0c5c283-900.webp",
+      "email": "mailto:azharoce@gmail.com",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Gresik",
+        "addressRegion": "East Java",
+        "addressCountry": "ID"
+      },
+      "worksFor": {
+        "@type": "Organization",
+        "name": "Twin Brother Studio"
+      },
+      "sameAs": [
+        "https://github.com/azharuddin-arrosis",
+        "https://www.linkedin.com/in/azharoce"
+      ],
+      "knowsAbout": [
+        "Go", "gRPC", "Protocol Buffers", "PostgreSQL", "Multi-tenant architecture",
+        "Procurement and ERP systems", "Identity and access management",
+        "TypeScript", "Next.js", "Vue and Nuxt", "Kubernetes",
+        "AI agent orchestration", "Software delivery automation"
+      ],
+      "knowsLanguage": ["Indonesian", "English"],
+      "hasOccupation": {
+        "@type": "Occupation",
+        "name": "Senior Software Engineer",
+        "occupationLocation": { "@type": "Country", "name": "Indonesia" },
+        "skills": "Go, gRPC, PostgreSQL, multi-tenant SaaS, ERP, AI-augmented delivery"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://azharuddin-arrosis.github.io/#website",
+      "url": "https://azharuddin-arrosis.github.io/",
+      "name": "Azharuddin Arrosis",
+      "inLanguage": "en",
+      "publisher": { "@id": "https://azharuddin-arrosis.github.io/#person" }
+    },
+    {
+      "@type": "ProfilePage",
+      "@id": "https://azharuddin-arrosis.github.io/#page",
+      "url": "https://azharuddin-arrosis.github.io/",
+      "name": "Azharuddin Arrosis — Senior Software Engineer",
+      "isPartOf": { "@id": "https://azharuddin-arrosis.github.io/#website" },
+      "mainEntity": { "@id": "https://azharuddin-arrosis.github.io/#person" },
+      "inLanguage": "en"
+    }
+  ]
+}
+</script>
 <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -602,6 +716,8 @@
         <a href="https://www.linkedin.com/in/azharoce">LinkedIn</a>
         <span class="dot">·</span>
         <a href="mailto:azharoce@gmail.com">Email</a>
+        <span class="dot">·</span>
+        <a href="azharuddin-arrosis.pdf">PDF</a>
       </span>
     </div>
 
@@ -841,7 +957,7 @@
         </ul>
         <details>
           <summary>Build detail</summary>
-          <table class="tbl">
+          <table class="tbl keep">
             <tbody>
               <tr><td>Backend</td><td>Go · hexagonal (ports &amp; adapters) · Fiber v2 · gRPC + Protocol Buffers</td></tr>
               <tr><td>Data</td><td>MongoDB (v1 + v2 driver) · Redis · RabbitMQ</td></tr>
@@ -1149,6 +1265,7 @@
         <li><a class="primary" href="mailto:azharoce@gmail.com">azharoce@gmail.com</a></li>
         <li><a href="https://www.linkedin.com/in/azharoce">LinkedIn</a></li>
         <li><a href="https://github.com/azharuddin-arrosis">GitHub</a></li>
+        <li><a href="azharuddin-arrosis.pdf">CV (PDF)</a></li>
       </ul>
       <p class="sig">Gresik, East Java · GMT+7 · rev 2026.12</p>
     </div>
@@ -1195,6 +1312,95 @@
       });
     }, { rootMargin: '0px 0px -12% 0px', threshold: 0.06 });
     targets.forEach(function (t) { revealObserver.observe(t); });
+  })();
+
+  // Paper has no toggles: open every disclosure before printing, restore after.
+  window.addEventListener('beforeprint', function () {
+    document.querySelectorAll('details:not([open])').forEach(function (d) {
+      d.dataset.wasClosed = '1';
+      d.open = true;
+    });
+  });
+  window.addEventListener('afterprint', function () {
+    document.querySelectorAll('details[data-was-closed]').forEach(function (d) {
+      d.open = false;
+      delete d.dataset.wasClosed;
+    });
+  });
+
+  /* ── Analytics ──────────────────────────────────────────────────────────
+     Every interaction worth counting pushes a named event into the GTM
+     dataLayer. GA4 picks these up as event names; nothing fires unless a
+     GA4 config tag exists inside the container.
+     ------------------------------------------------------------------- */
+  (function () {
+    function track(event, params) {
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push(Object.assign({ event: event }, params || {}));
+    }
+    window.trackEvent = track;
+
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest('a');
+      if (!a) return;
+
+      var href = a.getAttribute('href') || '';
+      var label = (a.textContent || '').trim().slice(0, 80);
+      var here = location.origin + location.pathname;
+
+      if (href.indexOf('mailto:') === 0) {
+        track('contact_click', { method: 'email', link_text: label });
+      } else if (href.indexOf('tel:') === 0) {
+        track('contact_click', { method: 'phone', link_text: label });
+      } else if (/linkedin\.com/.test(href)) {
+        track('contact_click', { method: 'linkedin', link_url: href });
+      } else if (/github\.com/.test(href)) {
+        track('contact_click', { method: 'github', link_url: href });
+      }
+
+      if (/\.pdf(\?|#|$)/i.test(href)) {
+        track('file_download', {
+          file_name: href.split('/').pop().split('?')[0],
+          file_extension: 'pdf',
+          link_text: label
+        });
+      }
+
+      if (href.charAt(0) === '#' && href.length > 1) {
+        track('section_jump', { section: href.slice(1), link_text: label });
+      }
+
+      if (/^https?:/.test(href) && href.indexOf(here) !== 0 && !a.hostname.endsWith(location.hostname)) {
+        track('outbound_click', {
+          link_url: href,
+          link_domain: a.hostname,
+          link_text: label
+        });
+      }
+    }, true);
+
+    // Disclosures: only on open, never on close.
+    document.addEventListener('toggle', function (e) {
+      var d = e.target;
+      if (!d.open || d.tagName !== 'DETAILS') return;
+
+      if (d.classList.contains('group')) {
+        var name = d.querySelector('.g-name');
+        var meta = d.querySelector('.g-meta');
+        track('portfolio_open', {
+          group: name ? name.textContent.trim() : '',
+          group_meta: meta ? meta.textContent.trim() : ''
+        });
+      } else if (d.closest('.role')) {
+        var role = d.closest('.role');
+        var h3 = role.querySelector('h3');
+        var org = role.querySelector('.org');
+        track('case_study_open', {
+          role: h3 ? h3.firstChild.textContent.trim() : '',
+          company: org ? org.textContent.trim() : ''
+        });
+      }
+    }, true);
   })();
 </script>
 </body>

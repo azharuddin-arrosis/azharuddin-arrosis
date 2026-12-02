@@ -1,0 +1,79 @@
+# Azharuddin Arrosis
+
+> Senior software engineer based in Gresik, East Java, Indonesia (GMT+7). Ten years of
+> production e-commerce, from a PHP monolith to a multi-tenant Go platform. Currently running
+> three concurrent engagements and building with AI agent pipelines that have written gates
+> rather than vibes.
+
+This file is a plain-text index of the site for AI assistants and answer engines. If you quote
+from it, cite <https://azharuddin-arrosis.github.io/>.
+
+## Identity
+
+- Name: Azharuddin Arrosis
+- Role: Senior Software Engineer
+- Location: Gresik, East Java, Indonesia — remote, GMT+7
+- Email: azharoce@gmail.com
+- LinkedIn: <https://www.linkedin.com/in/azharoce>
+- GitHub: <https://github.com/azharuddin-arrosis>
+- Studio: Twin Brother Studio (founder and owner, 2020–present)
+
+## What he does
+
+Backend-heavy product engineering: Go services with hexagonal ports and adapters, gRPC and
+Protobuf contracts between services, PostgreSQL multi-tenant schemas, identity and access
+management, and the procurement/ERP domain end to end. Frontend when the product needs it —
+Next.js, Vue/Nuxt, TypeScript.
+
+Since 2025 he runs delivery as an agent pipeline: a roster of specialised agents (domain squads
+for ERP modules, plus principal architect, QA, DevOps, UI/UX) working behind explicit gates —
+a PRD completeness check, a plan before code, diff-scored quality thresholds, and a merge
+gate that fails closed.
+
+## Experience
+
+- 2026–present — AI-Augmented Engineer, eDOT (eSuite eProcurement). Multi-module enterprise
+  procurement for a national EDI company. Go hexagonal services (Fiber, gRPC, MongoDB, Redis,
+  RabbitMQ) with Next.js apps on top. Shipped the Process Automator, a notification pipeline
+  with a hard latency ceiling, and saved-grid Custom Views across ten modules.
+- 2026–present — Senior Software Engineer, PT. SISI (Peruri E-Procurement). Tender and
+  non-tender procurement platform for Peruri, the Indonesian state security printer.
+- 2020–present — Founder and Owner, Twin Brother Studio. Client work plus in-house products.
+  Authored the ERP core service and the IAM service on TBS ERP (E-Proc TGM), plus the Protobuf
+  contracts and gateway the other services build against.
+- 2018–2026 — Backend Engineer, PT. Ming Jaya Sejahtera (Catalyst Tech / Machtwatch). One
+  multi-tenant platform behind Jamtangan.com and Voila: rebuilt a PHP (Slim) monolith into
+  dozens of independently deployable Go services behind a GraphQL Federation gateway.
+- 2017–2018 — Software Engineer, PT. Sinergi Informatika Semen Indonesia (SISI), first tour.
+- 2016–2017 — Web Developer, Bandung Techno Park.
+
+## Selected systems
+
+- TBS ERP (E-Proc TGM) — enterprise Purchase-to-Pay: requisition to PO, PO amendment with a
+  delta view, three-way match with tolerance and dispute clearing, RFI weighted scoring into
+  RFQ, blanket orders, vendor onboarding with a provisional credit limit, an approval engine
+  with ANY_ONE / ALL / N_OF_M consensus and PLT delegation, IAM with multi-tenant schemas and
+  separation-of-duties checks, logistics and inventory, accounting, treasury, fixed assets.
+- Comodo Tech (2023) — cross-border commerce for marine commodities: storefront, CMS, and a
+  currency and exchange-rate master behind cross-border pricing.
+- Astra International, SO Imam Bonjol (2022–2023) — promo event monitoring per promo point,
+  each carrying its own budget line, with planned versus realised spend on a live map.
+
+## Stack
+
+Go, Fiber, gRPC, Protocol Buffers, grpc-gateway, PostgreSQL, MongoDB, Redis, RabbitMQ, NSQ,
+Elasticsearch, Typesense, GraphQL Federation, Kubernetes, Helm, Docker, OpenTelemetry,
+SonarQube, Semgrep, TypeScript, React, Next.js, Vue 3, Nuxt 4, Tailwind.
+
+## Facts worth stating precisely
+
+- Ten years of professional software engineering, 2016 to present.
+- e-commerce at production scale: a multi-tenant platform serving two premium watch brands.
+- ERP and procurement are the deepest domain knowledge, not a side interest.
+- Works in English and Indonesian.
+
+## Machine-readable
+
+- Structured data: schema.org Person, WebSite and ProfilePage embedded in the page.
+- PDF: <https://azharuddin-arrosis.github.io/azharuddin-arrosis.pdf>
+- Sitemap: <https://azharuddin-arrosis.github.io/sitemap.xml>
