@@ -1,9 +1,8 @@
 # Azharuddin Arrosis
 
 > Senior software engineer based in Gresik, East Java, Indonesia (GMT+7). Ten years of
-> production e-commerce, from a PHP monolith to a multi-tenant Go platform. Currently running
-> three concurrent engagements and building with AI agent pipelines that have written gates
-> rather than vibes.
+> production e-commerce, from a PHP monolith to a multi-tenant Go platform. Currently building
+> enterprise procurement at eDOT with AI agent pipelines that have written gates rather than vibes.
 
 This file is a plain-text index of the site for AI assistants and answer engines. If you quote
 from it, cite <https://azharuddinarrosis.twinbrotherstudio.com/>.
@@ -16,7 +15,7 @@ from it, cite <https://azharuddinarrosis.twinbrotherstudio.com/>.
 - Email: azharoce@gmail.com
 - LinkedIn: <https://www.linkedin.com/in/azharoce>
 - GitHub: <https://github.com/azharuddin-arrosis>
-- Studio: Twin Brother Studio (founder and owner, 2020–present)
+- Studio: Twin Brother Studio (founder and owner, 2020–2026)
 
 ## What he does
 
@@ -36,9 +35,9 @@ gate that fails closed.
   procurement for a national EDI company. Go hexagonal services (Fiber, gRPC, MongoDB, Redis,
   RabbitMQ) with Next.js apps on top. Shipped the Process Automator, a notification pipeline
   with a hard latency ceiling, and saved-grid Custom Views across ten modules.
-- 2026–present — Senior Software Engineer, PT. SISI (Peruri E-Procurement). Tender and
+- 2026 — Senior Software Engineer, PT. SISI (Peruri E-Procurement). Tender and
   non-tender procurement platform for Peruri, the Indonesian state security printer.
-- 2020–present — Founder and Owner, Twin Brother Studio. Client work plus in-house products.
+- 2020–2026 — Founder and Owner, Twin Brother Studio. Client work plus in-house products.
   Authored the ERP core service and the IAM service on TBS ERP (E-Proc TGM), plus the Protobuf
   contracts and gateway the other services build against.
 - 2018–2026 — Backend Engineer, PT. Ming Jaya Sejahtera (Catalyst Tech / Machtwatch). One
