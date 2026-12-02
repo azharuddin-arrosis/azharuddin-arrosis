@@ -527,35 +527,109 @@
     .tbl tr:last-child{border-bottom:none}
   }
 
-  /* ── portfolio groups ────────────────────────────────── */
-  .groups{margin-top:22px;border-top:1px solid var(--rule)}
-  .group{border-bottom:1px solid var(--rule)}
-  .group summary{
-    cursor:pointer;list-style:none;
-    display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline;
-    justify-content:space-between;
-    padding:14px 0;
-  }
-  .group summary::-webkit-details-marker{display:none}
-  .group summary .g-name{
-    font-family:"Bricolage Grotesque",sans-serif;
-    font-weight:600;font-size:1.02rem;letter-spacing:-.01em;
-  }
-  .group summary .g-name::before{
-    content:"+";
-    display:inline-block;width:1.2em;
+  /* ── hierarchy: company / self-host -> product -> explanation ── */
+  .kind-tag{
     font-family:"IBM Plex Mono",monospace;
-    font-weight:400;font-size:.85em;
+    font-size:9px;letter-spacing:.12em;text-transform:uppercase;
+    color:var(--graphite);
+  }
+  .products{
+    margin-top:18px;
+    padding-left:18px;
+    border-left:2px solid var(--rule-strong);
+    display:grid;
+    gap:18px;
+  }
+  .product{
+    position:relative;
+    padding:14px 16px 16px;
+    background:rgba(255,255,255,.45);
+    border:1px solid var(--rule);
+    border-radius:3px;
+  }
+  .product::before{
+    content:"";
+    position:absolute;
+    left:-20px;
+    top:22px;
+    width:18px;
+    height:2px;
+    background:var(--rule-strong);
+  }
+  .product-head{
+    display:flex;
+    flex-wrap:wrap;
+    gap:6px 14px;
+    align-items:baseline;
+    justify-content:space-between;
+  }
+  .product-title{
+    margin:0;
+    font-family:"Bricolage Grotesque",sans-serif;
+    font-weight:600;
+    font-size:1.05rem;
+    letter-spacing:-.01em;
+    color:var(--ink);
+  }
+  .product-title::before{
+    content:"-- ";
+    font-family:"IBM Plex Mono",monospace;
+    font-weight:400;
+    color:var(--accent);
+    font-size:.9em;
+  }
+  .product-meta{
+    font-family:"IBM Plex Mono",monospace;
+    font-size:10px;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    color:var(--graphite);
+  }
+  .product-desc{
+    margin:8px 0 0;
+    padding-left:14px;
+    border-left:1px dashed var(--rule-strong);
+    font-size:.93rem;
+    color:#2E353C;
+    max-width:68ch;
+  }
+  .product .stack{margin-top:10px}
+  .product .facts{margin-top:10px}
+  .product details{margin-top:12px;border-top:1px dashed var(--rule)}
+  .product-desc .mono{
+    font-family:"IBM Plex Mono",monospace;
+    font-size:.86em;color:var(--ink);
+    background:#EDEFE9;border:1px solid #E2E5DD;
+    padding:1px 5px;border-radius:3px;
+  }
+  .g-h{
+    font-family:"IBM Plex Mono",monospace;font-size:10px;font-weight:400;
+    letter-spacing:.14em;text-transform:uppercase;color:var(--accent);
+    margin:18px 0 8px;
+  }
+  .g-note{
+    margin:14px 0 0;padding-left:12px;border-left:2px solid var(--accent);
+    color:#333A42;font-size:.9rem;max-width:66ch;
+  }
+  .p-block-label{
+    margin:12px 0 6px;
+    font-family:"IBM Plex Mono",monospace;
+    font-size:9.5px;
+    letter-spacing:.13em;
+    text-transform:uppercase;
     color:var(--accent);
   }
-  .group[open] summary .g-name::before{content:"−"}
-  .group summary .g-meta{
-    font-family:"IBM Plex Mono",monospace;
-    font-size:10px;letter-spacing:.11em;text-transform:uppercase;color:var(--graphite);
+  .impact{
+    margin:12px 0 0;
+    padding:10px 12px;
+    background:var(--accent-tint);
+    border-left:2px solid var(--accent);
+    border-radius:0 3px 3px 0;
   }
-  .group[open] summary{border-bottom:1px solid var(--rule)}
-  .group summary:hover .g-name{color:var(--accent)}
-  .group .tbl{margin:0 0 20px}
+  .impact .p-block-label{margin:0 0 6px}
+  .impact .facts{margin:0}
+  .impact .facts li{font-size:.9rem;color:#222830}
+  .impact .facts li::before{background:var(--accent)}
 
   /* ── footer ──────────────────────────────────────────── */
   footer{
@@ -622,16 +696,15 @@
 
     /* Nothing may be hidden behind a disclosure on paper. */
     details > *:not(summary){display:block !important}
-    .role summary,.group summary .g-name::before{display:none}
-    .group summary{cursor:default;padding:10px 0 6px}
-    .group summary:hover .g-name{color:var(--ink)}
+    .role summary{display:none}
     .role details{margin-top:10px;border-top:0}
+    .products{padding-left:12px;gap:12px}
+    .product{background:none;padding:10px 12px}
 
     /* Break where it costs least: between cards, never inside a row. */
     .stage,.sys-card,.role li,.tbl tr,.tbl.keep{break-inside:avoid}
-    .role{break-inside:auto}
-    .role .stamp,.role h3,.role .org,.role .lede,.head,.group summary{break-after:avoid}
-    .group{break-inside:auto}
+    .role,.product{break-inside:auto}
+    .role .stamp,.role h3,.role .org,.role .lede,.head,.product-head{break-after:avoid}
     thead{display:table-header-group}
     .tbl{margin-bottom:12px}
 
@@ -802,8 +875,7 @@
         <a href="#tracks"><span>01</span>Tracks</a>
         <a href="#workflow"><span>02</span>Method</a>
         <a href="#experience"><span>03</span>Experience</a>
-        <a href="#portfolio"><span>04</span>Portfolio</a>
-        <a href="#contact"><span>05</span>Contact</a>
+        <a href="#contact"><span>04</span>Contact</a>
       </div>
       <button type="button" class="print-btn" onclick="window.print()">Print / PDF</button>
     </nav>
@@ -834,7 +906,7 @@
       </div>
 
       <div class="lane">
-        <div class="who">Ming Jaya Sejahtera<small>Jamtangan · Voila</small><span class="mobile-range">2018 → Jul 2026</span></div>
+        <div class="who">PT. Ming Jaya Sejahtera / Catalyst Tech<small>Jamtangan · Voila</small><span class="mobile-range">2018 → Jul 2026</span></div>
         <div class="bar-area">
           <div class="bar is-closed" style="grid-column:3 / 12"><span>Jamtangan.com · Voila · Catalyst platform</span></div>
         </div>
@@ -856,7 +928,7 @@
       </div>
 
       <div class="lane">
-        <div class="who">Bandung Techno Park<small>First job</small><span class="mobile-range">2016 → 2017</span></div>
+        <div class="who">Bandung Techno Park (BTP)<small>First job</small><span class="mobile-range">2016 → 2017</span></div>
         <div class="bar-area">
           <div class="bar is-closed" style="grid-column:1 / 3"><span>Web developer</span></div>
         </div>
@@ -960,330 +1032,733 @@
   <section id="experience">
     <div class="head">
       <div class="id">03 — Experience</div>
-      <h2>Experience — where the work happened</h2>
-      <p>Six engagements, newest first. Open any row for the build detail — stack by layer, and the products underneath.</p>
+      <h2>Experience — where the work happened, and what shipped</h2>
+      <p>Eight engagements, newest first. Each company, studio, or freelance engagement holds its products, what was built there, and the impact it delivered.</p>
     </div>
 
+    <!-- 1. eDOT -->
     <article class="role reveal">
       <div class="stamp">
         <span class="years">Sept 2026 — Present</span>
         <span class="chip live">Active</span>
+        <span class="kind-tag">Company</span>
       </div>
       <div class="body">
-        <h3>AI-Augmented Engineer <span class="org">eDOT — eSuite eProcurement</span></h3>
+        <h3>AI-Augmented Engineer <span class="org">PT Elektronik Distribusi Otomatisasi Terkemuka (eDOT)</span></h3>
         <p class="lede">Multi-module enterprise procurement for a national EDI company. Procurement, supply, QSR and finance each live as their own Go service with their own Next.js app on top.</p>
-        <ul class="stack">
-          <li>Go</li><li>hexagonal</li><li>Fiber</li><li>gRPC</li><li>Protobuf</li><li>MongoDB</li><li>Redis</li><li>RabbitMQ</li><li>OpenTelemetry</li><li>Next.js</li><li>React</li><li>Turborepo</li><li>TanStack Query</li><li>Vitest</li><li>Playwright</li><li>SonarQube</li>
-        </ul>
-        <ul class="facts">
-          <li><b>Process Automator</b> — no-code automation builder for procurement documents: triggers, ordered steps, and a Send Notification action. Flag-gated per company so it ships dark, with an activity diff and per-run execution history.</li>
-          <li><b>Notification pipeline</b> — template-driven email per document type, with a hard 3-second ceiling when calling the Notification Engine so a slow render can't hold a request open.</li>
-          <li><b>Custom Views</b> — saved grids across ten modules. Fixed a leak where one user's default view bled into everyone else's screen.</li>
-          <li><b>Purchase Order &amp; PO Changes</b> — multi-column search, human-readable statuses in activity logs, pinned action column, related-document tables matched to Figma.</li>
-        </ul>
-        <details>
-          <summary>Build detail</summary>
-          <table class="tbl keep">
-            <tbody>
-              <tr><td>Backend</td><td>Go · hexagonal (ports &amp; adapters) · Fiber v2 · gRPC + Protocol Buffers</td></tr>
-              <tr><td>Data</td><td>MongoDB (v1 + v2 driver) · Redis · RabbitMQ</td></tr>
-              <tr><td>Observability</td><td>OpenTelemetry OTLP traces and metrics via otelfiber / otelmongo / redisotel · Swagger</td></tr>
-              <tr><td>Frontend</td><td>Next.js · React · TypeScript · Turborepo + pnpm monorepo</td></tr>
-              <tr><td>Testing</td><td>Vitest · Playwright · Maestro · endpoint tests against the API spec</td></tr>
-              <tr><td>Quality</td><td>Sonar diff-scored KPI ≥ 90 · Semgrep · Gitleaks · coverage tiers 80 / 90 / 95</td></tr>
-              <tr><td>Delivery</td><td>GitLab MR per repo + target branch · Docker · CI gates before Ready</td></tr>
-            </tbody>
-          </table>
-        </details>
+
+        <div class="products">
+          <div class="product">
+            <div class="product-head">
+              <h4 class="product-title">eSuite eProcurement</h4>
+              <span class="product-meta">2026 — present · 10 shipped areas</span>
+            </div>
+            <p class="product-desc">Enterprise procurement suite across Go hexagonal microservices and Next.js frontends, with template-driven notifications, saved views, and no-code document automation.</p>
+            <ul class="stack">
+              <li>Go</li><li>hexagonal</li><li>Fiber</li><li>gRPC</li><li>Protobuf</li><li>MongoDB</li><li>Redis</li><li>RabbitMQ</li><li>OpenTelemetry</li><li>Next.js</li><li>React</li><li>Turborepo</li><li>TanStack Query</li><li>Vitest</li><li>Playwright</li><li>SonarQube</li>
+            </ul>
+            <div class="p-block-label">What was built</div>
+            <ul class="facts">
+              <li><b>Process Automator</b> — no-code automation builder for procurement documents: triggers, ordered steps, and a Send Notification action, flag-gated per company with activity diff and per-run execution history.</li>
+              <li><b>Notification pipeline &amp; Custom Views</b> — template-driven email per document type; saved grids across ten modules; Purchase Order &amp; PO Changes with multi-column search, readable statuses, pinned actions, and Figma-matched tables.</li>
+            </ul>
+            <div class="impact">
+              <div class="p-block-label">Impact</div>
+              <ul class="facts">
+                <li>Flag-gated no-code automation ships dark per company with full auditability (activity diff + execution history).</li>
+                <li>Hard 3-second ceiling on Notification Engine calls keeps slow template renders from holding procurement requests open.</li>
+                <li>Fixed a Custom Views leak where one user's default view bled into everyone else's screen across ten modules, and gated Bank Statement by permission instead of visibility.</li>
+              </ul>
+            </div>
+            <details>
+              <summary>Build detail</summary>
+              <table class="tbl keep">
+                <tbody>
+                  <tr><td>Backend</td><td>Go · hexagonal (ports &amp; adapters) · Fiber v2 · gRPC + Protocol Buffers</td></tr>
+                  <tr><td>Data</td><td>MongoDB (v1 + v2 driver) · Redis · RabbitMQ</td></tr>
+                  <tr><td>Observability</td><td>OpenTelemetry OTLP traces and metrics via otelfiber / otelmongo / redisotel · Swagger</td></tr>
+                  <tr><td>Frontend</td><td>Next.js · React · TypeScript · Turborepo + pnpm monorepo</td></tr>
+                  <tr><td>Testing</td><td>Vitest · Playwright · Maestro · endpoint tests against the API spec</td></tr>
+                  <tr><td>Quality</td><td>Sonar diff-scored KPI ≥ 90 · Semgrep · Gitleaks · coverage tiers 80 / 90 / 95</td></tr>
+                  <tr><td>Delivery</td><td>GitLab MR per repo + target branch · Docker · CI gates before Ready</td></tr>
+                </tbody>
+              </table>
+            </details>
+            <details>
+              <summary>What shipped (10 areas)</summary>
+              <table class="tbl">
+                <thead><tr><th>Area</th><th>What it does</th><th>Stack</th></tr></thead>
+                <tbody>
+                  <tr><td>Process Automator</td><td>No-code triggers and steps for procurement documents, with a Send Notification action, flag gating, activity diff and execution history</td><td class="mono">Go · Next.js</td></tr>
+                  <tr><td>Notification pipeline</td><td>Per-document email templates and a 3-second ceiling on the Notification Engine call</td><td class="mono">Go gRPC · Hermes</td></tr>
+                  <tr><td>Custom Views</td><td>Saved grids across ten modules, creator-scoped defaults, guarded by tests</td><td class="mono">React · vitest</td></tr>
+                  <tr><td>Purchase Order &amp; PO Changes</td><td>Multi-column search, readable statuses, pinned actions, Figma-matched tables</td><td class="mono">Go · Next.js</td></tr>
+                  <tr><td>Catalogue &amp; branch availability</td><td>Per-line branch handling, explicit “All Branches”, editable availability</td><td class="mono">Go · MongoDB</td></tr>
+                  <tr><td>Scheduled Reports</td><td>Recipients by email, saved views by name, legacy files skipped</td><td class="mono">Next.js · Go</td></tr>
+                  <tr><td>Sourcing Event</td><td>Published-and-active forms only; approver rendered once</td><td class="mono">Go · React</td></tr>
+                  <tr><td>Comment attribution</td><td>Vendor and buyer company name stamped across PO, PO change, contract and job request</td><td class="mono">Go</td></tr>
+                  <tr><td>Access control</td><td>Bank statement gated by permission instead of visibility</td><td class="mono">React · RBAC</td></tr>
+                  <tr><td>Data operations</td><td>Media bucket migration public → private with a runbook, sequence backfills, feeder design</td><td class="mono">Go · MongoDB</td></tr>
+                </tbody>
+              </table>
+            </details>
+          </div>
+        </div>
       </div>
     </article>
 
+    <!-- 2. PT. SISI (Return) -->
     <article class="role reveal">
       <div class="stamp">
         <span class="years">Aug 2026 — Present</span>
         <span class="chip live">Active</span>
+        <span class="kind-tag">Company</span>
       </div>
       <div class="body">
-        <h3>Senior Software Engineer <span class="org">PT. Sinergi Informatika Semen Indonesia (SISI) · Second tour</span></h3>
-        <p class="lede">Came back to SISI in 2026 to build the Peruri e-procurement portal — a state-owned (BUMN) platform — as a senior engineer on an agent-run team under least privilege.</p>
-        <ul class="stack">
-          <li>PHP 8.2</li><li>Laravel 11</li><li>PostgreSQL</li><li>React 18</li><li>Redux</li><li>Bootstrap</li><li>Pusher</li><li>PHPUnit</li><li>Jest</li><li>Playwright</li><li>PHPStan</li><li>OpenProject</li><li>Figma</li>
-        </ul>
-        <ul class="facts">
-          <li><b>Five roles, two coders.</b> PM, backend coder, frontend coder, reviewer, QA auditor. Only the coders may touch code; the reviewer and QA verify the diff, pipeline and UI. If the reviewer can also patch the code, review becomes cosmetic.</li>
-          <li><b>Worktree isolation.</b> Each coder works in its own git worktree, which removes the class of bug where two agents revert each other's edits.</li>
-          <li><b>Visual QA.</b> Playwright flows plus a diff of the running UI against the Figma reference, attached to the ticket as evidence.</li>
-          <li><b>Hard gates.</b> Production build mandatory before any MR, zero code smell, one ticket = one commit, post-merge retest to Ready to Test.</li>
-        </ul>
-        <details>
-          <summary>Build detail</summary>
-          <table class="tbl">
-            <tbody>
-              <tr><td>Backend</td><td>PHP 8.2 · Laravel 11 · REST · JWT auth · spatie/laravel-permission</td></tr>
-              <tr><td>Data</td><td>PostgreSQL · Eloquent · queued jobs · S3-compatible storage</td></tr>
-              <tr><td>Frontend</td><td>React 18 · Redux · React Router · Bootstrap 4 / reactstrap · Sass · webpack</td></tr>
-              <tr><td>Domain libs</td><td>CKEditor 5 · Handsontable · ApexCharts · FilePond · i18next via Tolgee</td></tr>
-              <tr><td>Docs &amp; exports</td><td>Scramble OpenAPI · Dompdf · Laravel Excel · QR codes</td></tr>
-              <tr><td>Testing</td><td>Pest / PHPUnit · Jest · Playwright · visual diff against Figma</td></tr>
-              <tr><td>Delivery</td><td>OpenProject parent → subtask · worktree per coder · 1 ticket = 1 commit</td></tr>
-            </tbody>
-          </table>
-        </details>
+        <h3>Software Engineer <span class="org">PT. Sinergi Informatika Semen Indonesia (SISI) · Return</span></h3>
+        <p class="lede">Returned to SISI for state-owned enterprise procurement delivery, building BUMN tender preparation, document generation, and collaborative authoring workflows.</p>
+
+        <div class="products">
+          <div class="product">
+            <div class="product-head">
+              <h4 class="product-title">Peruri E-Procurement</h4>
+              <span class="product-meta">2026 — present · 1 platform · 6 areas</span>
+            </div>
+            <p class="product-desc">End-to-end e-procurement platform for Peruri: KKPK/D tender preparation gates, automated PDF and spreadsheet engines with QR verification, rich authoring, and live updates.</p>
+            <ul class="stack">
+              <li>Laravel</li><li>React</li><li>PostgreSQL</li><li>spatie</li><li>Dompdf</li><li>Laravel Excel</li><li>CKEditor 5</li><li>Handsontable</li><li>Pusher</li><li>Tolgee</li>
+            </ul>
+            <div class="p-block-label">What was built</div>
+            <ul class="facts">
+              <li><b>Procurement preparation &amp; authoring</b> — tender preparation flows including the KKPK/D document path, collaborative rich authoring (CKEditor 5), and spreadsheet-style tabular entry (Handsontable).</li>
+              <li><b>Document engine &amp; platform</b> — generated PDFs, spreadsheet exports, QR verification, uploaded supplier file parsing, RBAC via spatie/PostgreSQL, realtime updates (Pusher), and live i18n (Tolgee).</li>
+            </ul>
+            <div class="impact">
+              <div class="p-block-label">Impact</div>
+              <ul class="facts">
+                <li>Enforces complete and verified tender preparation (including KKPK/D) before any tender is published.</li>
+                <li>Automates PDF/spreadsheet generation with QR verification and supplier file parsing, replacing manual document checks.</li>
+                <li>Allows teams to update copy/translations via Tolgee without a code deploy.</li>
+              </ul>
+            </div>
+            <details>
+              <summary>Build detail</summary>
+              <table class="tbl keep">
+                <tbody>
+                  <tr><td>Backend</td><td>Laravel · REST endpoints · tender preparation &amp; KKPK/D validation flows</td></tr>
+                  <tr><td>Frontend</td><td>React · collaborative rich authoring (CKEditor 5) · spreadsheet grids (Handsontable)</td></tr>
+                  <tr><td>Documents</td><td>Dompdf (generated PDFs + QR verification) · Laravel Excel (exports &amp; supplier file parsing)</td></tr>
+                  <tr><td>Data &amp; Auth</td><td>PostgreSQL · spatie roles &amp; permissions · admin datatable listings</td></tr>
+                  <tr><td>Realtime &amp; i18n</td><td>Pusher live updates · Tolgee runtime-editable translations</td></tr>
+                </tbody>
+              </table>
+            </details>
+            <details>
+              <summary>What shipped (6 areas)</summary>
+              <table class="tbl">
+                <thead><tr><th>Area</th><th>Scope</th><th>Stack</th></tr></thead>
+                <tbody>
+                  <tr><td>Procurement preparation</td><td>Tender preparation flows including the KKPK/D document path — complete and correct before anything is published</td><td class="mono">Laravel · React</td></tr>
+                  <tr><td>Document engine</td><td>Generated PDFs, spreadsheet exports, QR verification, parsing of uploaded supplier files</td><td class="mono">Dompdf · Laravel Excel</td></tr>
+                  <tr><td>Rich authoring</td><td>Tender documents and announcements with collaborative editing pieces</td><td class="mono">CKEditor 5</td></tr>
+                  <tr><td>Tabular entry</td><td>Spreadsheet-style grids where the data genuinely is a table</td><td class="mono">Handsontable</td></tr>
+                  <tr><td>Admin &amp; access</td><td>Roles and permissions, admin screens, datatable listings</td><td class="mono">spatie · PostgreSQL</td></tr>
+                  <tr><td>Realtime &amp; i18n</td><td>Live updates, translations editable without a deploy</td><td class="mono">Pusher · Tolgee</td></tr>
+                </tbody>
+              </table>
+            </details>
+          </div>
+        </div>
       </div>
     </article>
 
+    <!-- 3. Twin Brother Studio (Self-host) -->
     <article class="role reveal">
       <div class="stamp">
         <span class="years">2020 — Present</span>
         <span class="chip live">Active</span>
+        <span class="kind-tag">Self-host · Studio</span>
       </div>
       <div class="body">
         <h3>Founder &amp; Owner <span class="org">Twin Brother Studio</span></h3>
-        <p class="lede">My own studio. Every client since 2020 I found on my own — I take the requirement, write the spec, decide the architecture and ship. Client work plus in-house products. On TBS ERP that meant authoring the ERP core service and the IAM service, plus the Protobuf contracts and gateway the other services build against.</p>
-        <ul class="stack">
-          <li>Go</li><li>Fiber</li><li>gRPC</li><li>grpc-gateway</li><li>PostgreSQL</li><li>Redis</li><li>RabbitMQ</li><li>JWT Ed25519</li><li>Nuxt 4</li><li>Vue 3</li><li>TypeScript</li><li>Tailwind</li><li>Next.js</li><li>Docker</li><li>K3s</li><li>SonarQube</li>
-        </ul>
-        <ul class="facts">
-          <li><b>Procurement — requisition to payment.</b> PR with items and delivery schedules → PO, including a PO raised straight from a BAHP award → amendment with a stated reason and a delta view → three-way match across goods receipt, invoice and PO, with tolerance handling and dispute clearing. Blanket orders with allocation, RFI questionnaires scored by weight and shortlisted into RFQ in one click, and purchase returns.</li>
-          <li><b>Vendors — onboarding as a workflow.</b> Registration periods, candidate registration, verification, documents, fast-track, and a provisional credit limit that stops a PO before the paperwork is done. Plus a self-service portal: tenders, quotations, invoices, payment tracker.</li>
-          <li><b>IAM treated as a product.</b> Multi-tenant schemas, company hierarchy, module subscriptions, hierarchical menus, role and per-user privilege overrides, separation-of-duties checks, audit trail — and an approval engine with ANY_ONE / ALL / N_OF_M consensus plus PLT delegation.</li>
-          <li><b>Logistics, finance and assets.</b> Item/SKU catalog, warehouses, goods receipt (LPB), stock card, transfers, dispatches, stock opname and QC quarantine on one side; COA → journal → general ledger → trial balance, AP vouchers, AR invoices, cash budget, bank reconciliation, employee loans, fixed assets and a heavy-equipment fleet on the other.</li>
-          <li><b>Comodo Tech — cross-border commerce.</b> Go + Next.js for marine commodities: storefront with search, cart, checkout and tracking; CMS for products, packages, orders → invoice, customers and admin users, with a currency and exchange-rate master behind cross-border pricing.</li>
-          <li><b>Astra International — promo event monitoring.</b> Submission → approval → execution, with the budget attached to each promo point, so planned versus realised spend per point sits next to a live map of where the events are.</li>
-        </ul>
-        <details>
-          <summary>Build detail</summary>
-          <table class="tbl">
-            <tbody>
-              <tr><td>Repos</td><td>Workspace orchestrator · API gateway · IAM service · ERP core · Protobuf contracts · Nuxt frontend</td></tr>
-              <tr><td>Modules</td><td>organization · procurement · logistics · accounting · treasury · assets · sales · manufacturing</td></tr>
-              <tr><td>Backend</td><td>Go · hexagonal · Fiber v2 · gRPC + grpc-gateway</td></tr>
-              <tr><td>Data</td><td>PostgreSQL multi-tenant schemas · 22 migrations · Redis · RabbitMQ</td></tr>
-              <tr><td>Auth</td><td>JWT Ed25519 · dynamic RBAC · approval engine (ANY_ONE / ALL / N_OF_M) · PLT delegation · SoD</td></tr>
-              <tr><td>Frontend</td><td>Nuxt 3/4 · Vue 3 · TypeScript · Tailwind · universal DataGrid</td></tr>
-              <tr><td>Ops</td><td>Docker Compose · K3s · OpenObserve · OpenTelemetry</td></tr>
-              <tr><td>Quality</td><td>SonarQube · golangci-lint · coverage floor on money-moving modules</td></tr>
-            </tbody>
-          </table>
-        </details>
+        <p class="lede">My own studio. Every client since 2020 I found on my own — I take the requirement, write the spec, decide the architecture and ship. Client work plus in-house products.</p>
+
+        <div class="products">
+          <!-- Product 1: TBS ERP -->
+          <div class="product">
+            <div class="product-head">
+              <h4 class="product-title">TBS ERP</h4>
+              <span class="product-meta">2024 — present · 6 repositories · 15 feature areas</span>
+            </div>
+            <p class="product-desc">Enterprise Purchase-to-Pay and multi-module ERP across six repositories. Authored the ERP core service and the IAM service, plus the Protobuf contracts and API gateway the other services build against.</p>
+            <ul class="stack">
+              <li>Go</li><li>Fiber</li><li>gRPC</li><li>grpc-gateway</li><li>PostgreSQL</li><li>Redis</li><li>RabbitMQ</li><li>JWT Ed25519</li><li>Nuxt 4</li><li>Vue 3</li><li>TypeScript</li><li>Tailwind</li><li>Docker</li><li>K3s</li><li>SonarQube</li>
+            </ul>
+            <div class="p-block-label">What was built</div>
+            <ul class="facts">
+              <li><b>Procurement — requisition to payment.</b> PR with items and delivery schedules → PO, including a PO raised straight from a BAHP award → amendment with a stated reason and a delta view → three-way match across goods receipt, invoice and PO. Blanket orders with allocation, RFI questionnaires scored by weight and shortlisted into RFQ in one click, and purchase returns.</li>
+              <li><b>Vendors &amp; IAM.</b> Vendor onboarding workflow with self-service portal (tenders, quotations, invoices, payment tracker); multi-tenant IAM with schema provisioning, company hierarchy, module subscriptions, per-user privilege overrides, and an approval engine with ANY_ONE / ALL / N_OF_M consensus plus PLT delegation.</li>
+              <li><b>Logistics, finance and assets.</b> Item/SKU catalog, warehouses, goods receipt (LPB), stock card, transfers, dispatches, stock opname and QC quarantine; COA → journal → general ledger → trial balance, AP/AR, cash budget, bank reconciliation, employee loans, fixed assets and heavy-equipment fleet.</li>
+            </ul>
+            <div class="impact">
+              <div class="p-block-label">Impact</div>
+              <ul class="facts">
+                <li>Provisional credit limits block POs before vendor paperwork is complete, preventing unauthorized spend.</li>
+                <li>Three-way match with tolerance rules, separation-of-duties (SoD) checks, and full audit trails enforce financial control across money-moving modules.</li>
+                <li>Multi-tenant schema isolation and an 8-scenario tested approval engine allow multiple companies to run safely on one platform.</li>
+              </ul>
+            </div>
+            <details>
+              <summary>Build detail</summary>
+              <table class="tbl">
+                <tbody>
+                  <tr><td>Repos</td><td>Workspace orchestrator · API gateway · IAM service · ERP core · Protobuf contracts · Nuxt frontend</td></tr>
+                  <tr><td>Modules</td><td>organization · procurement · logistics · accounting · treasury · assets · sales · manufacturing</td></tr>
+                  <tr><td>Backend</td><td>Go · hexagonal · Fiber v2 · gRPC + grpc-gateway</td></tr>
+                  <tr><td>Data</td><td>PostgreSQL multi-tenant schemas · 22 migrations · Redis · RabbitMQ</td></tr>
+                  <tr><td>Auth</td><td>JWT Ed25519 · dynamic RBAC · approval engine (ANY_ONE / ALL / N_OF_M) · PLT delegation · SoD</td></tr>
+                  <tr><td>Frontend</td><td>Nuxt 3/4 · Vue 3 · TypeScript · Tailwind · universal DataGrid</td></tr>
+                  <tr><td>Ops</td><td>Docker Compose · K3s · OpenObserve · OpenTelemetry</td></tr>
+                  <tr><td>Quality</td><td>SonarQube · golangci-lint · coverage floor on money-moving modules</td></tr>
+                </tbody>
+              </table>
+            </details>
+            <details>
+              <summary>Feature areas (15)</summary>
+              <table class="tbl">
+                <thead><tr><th>Feature area</th><th>What it does</th><th>Stack</th></tr></thead>
+                <tbody>
+                  <tr><td>Requisition &amp; PO</td><td>Purchase requisition with items and delivery schedules, approve or reject with reason; PO created directly or generated from a BAHP award, cancelled with reason</td><td class="mono">Go · PostgreSQL</td></tr>
+                  <tr><td>PO amendment</td><td>Header and detail changes with a mandatory reason and a delta view of exactly what moved</td><td class="mono">Go</td></tr>
+                  <tr><td>Three-way match</td><td>Goods receipt, supplier invoice and PO reconciled under tolerance rules, with dispute resolution and clearing</td><td class="mono">Go · gRPC</td></tr>
+                  <tr><td>Sourcing — RFI to RFQ</td><td>RFI questionnaire with weighted scoring and an evaluation matrix, one-click shortlist into RFQ, vendor quotations compared side by side</td><td class="mono">Go</td></tr>
+                  <tr><td>Blanket orders</td><td>Allocation against an agreed volume, with colour and size breakdowns</td><td class="mono">Go</td></tr>
+                  <tr><td>Vendors</td><td>Registration periods and candidates, verification, documents, fast-track onboarding and a provisional credit limit that blocks a PO before the paperwork is done — plus a self-service portal for tenders, quotations, invoices and payment tracking</td><td class="mono">Go · Nuxt</td></tr>
+                  <tr><td>Approval engine</td><td>Tiers, matrix and logs, consensus modes ANY_ONE / ALL / N_OF_M per department, PLT delegation, eight multi-role scenarios under test</td><td class="mono">Go</td></tr>
+                  <tr><td>IAM / UAM</td><td>Multi-tenant schema provisioning, company hierarchy, module subscriptions, hierarchical menus, roles with per-user privilege overrides, separation-of-duties checks, audit trail</td><td class="mono">Go · Ed25519 JWT</td></tr>
+                  <tr><td>Goods receipt &amp; inventory</td><td>LPB with items, stock card, transfers, dispatches, warehouses and storage locations</td><td class="mono">Go</td></tr>
+                  <tr><td>Stock opname &amp; QC</td><td>Opname sessions with item entries, inspection rules and quarantine, weighbridge integration</td><td class="mono">Go</td></tr>
+                  <tr><td>Accounting</td><td>Chart of accounts, journal entries, general ledger, trial balance, fiscal periods, taxes and payment terms</td><td class="mono">Go</td></tr>
+                  <tr><td>AP &amp; AR</td><td>Payment vouchers with approve → post, AR invoices and receipts</td><td class="mono">Go</td></tr>
+                  <tr><td>Treasury</td><td>Cash budget, authorization limits, bank reconciliation, employee loans with installments</td><td class="mono">Go</td></tr>
+                  <tr><td>Fixed assets &amp; fleet</td><td>Asset registry with barcode, heavy-equipment fleet, asset transactions</td><td class="mono">Go</td></tr>
+                  <tr><td>Platform</td><td>API gateway with proxy and rate limiter, Protobuf contracts between services, Nuxt 4 / Vue 3 frontend with a universal DataGrid, K3s + OpenObserve</td><td class="mono">Gateway · Nuxt</td></tr>
+                </tbody>
+              </table>
+            </details>
+          </div>
+
+          <!-- Product 2: SAJI -->
+          <div class="product">
+            <div class="product-head">
+              <h4 class="product-title">SAJI — restaurant POS &amp; inventory</h4>
+              <span class="product-meta">2025 — present · 20+ branches · offline-first</span>
+            </div>
+            <p class="product-desc">Offline-first restaurant POS, kitchen display, waiter handheld, floor plan, QR self-order, and multi-warehouse inventory with append-only stock ledger.</p>
+            <ul class="stack">
+              <li>Laravel 12 (PHP 8.4)</li><li>PostgreSQL 16</li><li>React 18 PWA</li><li>Sanctum</li><li>spatie</li><li>Laravel Reverb</li><li>Redis</li><li>Horizon</li><li>Dexie (IndexedDB)</li><li>Pest</li><li>Playwright</li>
+            </ul>
+            <div class="impact">
+              <div class="p-block-label">Impact</div>
+              <ul class="facts">
+                <li>Keeps 20+ branches taking orders and printing receipts when internet drops via Service Worker + IndexedDB outbox and sync diagnostics.</li>
+                <li>Prevents unauthorized voids and discounts via role-scoped manager PINs, while an append-only mutation ledger preserves full inventory traceability.</li>
+              </ul>
+            </div>
+            <details>
+              <summary>Build detail</summary>
+              <table class="tbl keep">
+                <tbody>
+                  <tr><td>Backend</td><td>Laravel 12 (PHP 8.4) modular monolith</td></tr>
+                  <tr><td>Data</td><td>PostgreSQL 16 branch-scoped · append-only inventory mutation ledger</td></tr>
+                  <tr><td>Frontend &amp; Offline</td><td>React 18 PWA · Service Worker + IndexedDB (Dexie) transaction outbox</td></tr>
+                  <tr><td>Auth</td><td>Laravel Sanctum + spatie permissions · device code + role-scoped PINs</td></tr>
+                  <tr><td>Realtime &amp; Queue</td><td>Laravel Reverb (KDS &amp; waiter boards) · Redis + Horizon</td></tr>
+                  <tr><td>Testing</td><td>Pest · Playwright</td></tr>
+                </tbody>
+              </table>
+            </details>
+            <details>
+              <summary>Capabilities &amp; status (9 areas)</summary>
+              <table class="tbl">
+                <thead><tr><th>Capability</th><th>What it does</th></tr></thead>
+                <tbody>
+                  <tr><td>POS without passwords</td><td>A till activated by device code + cashier PIN, no email/password.</td></tr>
+                  <tr><td>Shift &amp; cash</td><td>Open shift with starting float, petty cash, blind close, handover.</td></tr>
+                  <tr><td>Layered authorization</td><td>Voids &amp; direct discounts need manager PIN; PIN differs per role.</td></tr>
+                  <tr><td>Kitchen display</td><td>Separate kitchen/bar queues with timers, queued→cooking→ready, presensi masuk/keluar kru.</td></tr>
+                  <tr><td>Waiter handheld</td><td>Pick table, order with variants, send to kitchen, “ready to serve” board with notification.</td></tr>
+                  <tr><td>Floor plan</td><td>Tables empty/seated/bill/dirty, occupy/release/clean actions.</td></tr>
+                  <tr><td>Inventory</td><td>Raw materials with multi-UoM, yield, shelf life, average cost; stock per warehouse with critical badge; waste; append-only mutation ledger.</td></tr>
+                  <tr><td>Offline</td><td>Service worker + IndexedDB (Dexie) with transaction outbox; diagnostic page for pending sync.</td></tr>
+                  <tr><td>Self-order</td><td>QR per table &amp; online order page, no login, status visible after ordering.</td></tr>
+                </tbody>
+              </table>
+              <h5 class="g-h">Where it stands</h5>
+              <table class="tbl">
+                <tbody>
+                  <tr><td>Shipped</td><td>Foundation, auth, nine roles, master data, POS with shifts/receipts, inventory ledger, offline outbox.</td></tr>
+                  <tr><td>In progress</td><td>Recipe &amp; BOM, stock opname, purchase/transfer between branches, master-data sync.</td></tr>
+                  <tr><td>Next</td><td>Group dashboards &amp; reports, UAT, deployment.</td></tr>
+                </tbody>
+              </table>
+              <p class="g-note">Stack: Laravel 12 (PHP 8.4), modular monolith; PostgreSQL 16 branch-scoped; React 18 PWA; Sanctum + spatie permissions; Laravel Reverb for KDS; Redis + Horizon; Pest &amp; Playwright for tests.</p>
+            </details>
+          </div>
+        </div>
       </div>
     </article>
 
+    <!-- 4. Comodo Tech (Freelance) -->
+    <article class="role reveal">
+      <div class="stamp">
+        <span class="years">2023</span>
+        <span class="chip">Closed</span>
+        <span class="kind-tag">Freelance</span>
+      </div>
+      <div class="body">
+        <h3>Full-Stack Engineer <span class="org">Comodo Tech</span></h3>
+        <p class="lede">End-to-end cross-border commerce platform for marine commodities, covering storefront, backoffice CMS, and multi-currency exchange pricing.</p>
+
+        <div class="products">
+          <div class="product">
+            <div class="product-head">
+              <h4 class="product-title">Cross-border Marine Commerce</h4>
+              <span class="product-meta">2023 · 3 feature areas</span>
+            </div>
+            <p class="product-desc">Go + Next.js for marine commodities: storefront with search, cart, checkout and tracking; CMS for products, packages, orders → invoice, customers and admin users, with a currency and exchange-rate master behind cross-border pricing.</p>
+            <ul class="stack">
+              <li>Go</li><li>Next.js</li>
+            </ul>
+            <div class="impact">
+              <div class="p-block-label">Impact</div>
+              <ul class="facts">
+                <li>Unified storefront and backoffice CMS with automated currency and exchange-rate handling for cross-border marine commodity pricing.</li>
+              </ul>
+            </div>
+            <details>
+              <summary>Build detail</summary>
+              <table class="tbl keep">
+                <tbody>
+                  <tr><td>Backend</td><td>Go · products, packages, orders → invoice, customers, admin users, currency &amp; exchange-rate master</td></tr>
+                  <tr><td>Frontend</td><td>Next.js · marine commodity storefront (search, cart, checkout, tracking) &amp; CMS</td></tr>
+                </tbody>
+              </table>
+            </details>
+            <details>
+              <summary>Feature areas (3)</summary>
+              <table class="tbl">
+                <thead><tr><th>Feature area</th><th>What it does</th><th>Stack</th></tr></thead>
+                <tbody>
+                  <tr><td>Storefront</td><td>Marine commodity catalog and search, cart, checkout, order tracking</td><td class="mono">Next.js</td></tr>
+                  <tr><td>CMS</td><td>Products, packages, orders → invoice with order-item editing, customers, admin users</td><td class="mono">Next.js · Go</td></tr>
+                  <tr><td>Currency &amp; exchange</td><td>Currency master, exchange-rate master and exchange transactions behind cross-border pricing</td><td class="mono">Next.js · Go</td></tr>
+                </tbody>
+              </table>
+            </details>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- 5. Astra International (Freelance) -->
+    <article class="role reveal">
+      <div class="stamp">
+        <span class="years">2022 — 2023</span>
+        <span class="chip">Closed</span>
+        <span class="kind-tag">Freelance</span>
+      </div>
+      <div class="body">
+        <h3>Software Engineer <span class="org">Astra International — SO Imam Bonjol</span></h3>
+        <p class="lede">Promo event monitoring application linking proposal submission, tiered approvals, per-point budget tracking, and live geographic execution.</p>
+
+        <div class="products">
+          <div class="product">
+            <div class="product-head">
+              <h4 class="product-title">Promo Event Monitoring</h4>
+              <span class="product-meta">2022 — 2023 · 2 feature areas</span>
+            </div>
+            <p class="product-desc">Submission → approval → execution, with the budget attached to each promo point, so planned versus realised spend per point sits next to a live map of where the events are.</p>
+            <div class="impact">
+              <div class="p-block-label">Impact</div>
+              <ul class="facts">
+                <li>Gave teams real-time visibility of planned vs. realised spend per promo point alongside geographic execution on a live map.</li>
+              </ul>
+            </div>
+            <details>
+              <summary>Build detail</summary>
+              <table class="tbl keep">
+                <tbody>
+                  <tr><td>Workflow</td><td>Event proposal submission per promo point → tiered approval → execution</td></tr>
+                  <tr><td>Tracking</td><td>Per-point budget lines (planned vs. realised spend) · live geographic event map</td></tr>
+                </tbody>
+              </table>
+            </details>
+            <details>
+              <summary>Feature areas (2)</summary>
+              <table class="tbl">
+                <thead><tr><th>Feature area</th><th>What it does</th><th>Stack</th></tr></thead>
+                <tbody>
+                  <tr><td>Submission</td><td>Event proposal filed per promo point, each carrying its own budget line</td><td class="mono">Approvals</td></tr>
+                  <tr><td>Approval &amp; execution</td><td>Tiered approval before an event may run, then realised spend tracked against the budget per point on a live map</td><td class="mono">Maps</td></tr>
+                </tbody>
+              </table>
+            </details>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- 4. PT. Ming Jaya Sejahtera -->
     <article class="role reveal">
       <div class="stamp">
         <span class="years">2018 — Jul 2026</span>
         <span class="chip">Closed</span>
+        <span class="kind-tag">Company</span>
       </div>
       <div class="body">
-        <h3>Backend Engineer <span class="org">PT. Ming Jaya Sejahtera (Catalyst Tech / Machtwatch)</span></h3>
+        <h3>Backend Engineer <span class="org">PT. Ming Jaya Sejahtera / Catalyst Tech</span></h3>
         <p class="lede">One multi-tenant platform, two premium sub-brands: Jamtangan.com and Voila. Started as a PHP (Slim) monolith and was rebuilt, domain by domain, into dozens of independently deployable Go services behind a GraphQL Federation gateway.</p>
-        <ul class="stack">
-          <li>Go 1.13 → 1.24</li><li>GraphQL Federation</li><li>gRPC</li><li>Protobuf</li><li>Elasticsearch</li><li>Typesense</li><li>Redis</li><li>NSQ</li><li>RabbitMQ</li><li>Kubernetes</li><li>Helm</li><li>AWS CodeBuild</li><li>OpenTelemetry</li><li>New Relic</li><li>React</li>
-        </ul>
-        <ul class="facts">
-          <li><b>Multi-tenant core.</b> Custom <span class="mono">X-Client-Id</span> routing in Go chi isolating per-brand payment flows, notification templates and ERP handlers. One codebase, two products that behave differently where it matters.</li>
-          <li><b>Commerce.</b> Catalog and search, order lifecycle, marketplace ingestion from Shopee, Tokopedia and Lazada, payments across Midtrans, transfer, e-wallet and COD with refunds and reconciliation.</li>
-          <li><b>Inventory &amp; ERP.</b> Warehouse + store + marketplace + channel quota all feeding one stock service, with an ERP bridge and per-brand handlers.</li>
-          <li><b>Platform.</b> Internal SDK (cache, HMAC auth, middleware, encryption), messaging over NSQ and RabbitMQ with Protobuf payloads, Helm on Kubernetes, OpenTelemetry + Prometheus + New Relic.</li>
-        </ul>
-        <details>
-          <summary>Build detail</summary>
-          <table class="tbl">
-            <tbody>
-              <tr><td>Tenancy</td><td>X-Client-Id routing (Go chi) · per-brand payments, templates, ERP handlers</td></tr>
-              <tr><td>Data &amp; search</td><td>Elasticsearch · Typesense autocomplete · Redis</td></tr>
-              <tr><td>Messaging</td><td>NSQ + RabbitMQ with Protobuf payloads</td></tr>
-              <tr><td>Ops</td><td>Docker multi-stage · Kubernetes (Helm) · AWS CodeBuild</td></tr>
-              <tr><td>Quality</td><td>≥ 80% coverage · SonarQube + golangci-lint gates in CI</td></tr>
-            </tbody>
-          </table>
-        </details>
+
+        <div class="products">
+          <!-- Product 1: Catalyst Multi-tenant Core -->
+          <div class="product">
+            <div class="product-head">
+              <h4 class="product-title">Catalyst Multi-tenant Core &amp; Platform</h4>
+              <span class="product-meta">2018 — 2026 · Go microservices · GraphQL Federation</span>
+            </div>
+            <p class="product-desc">Shared Go microservices core isolating per-brand payment flows, notification templates, search, marketplace ingestion, and unified stock via <span class="mono">X-Client-Id</span>.</p>
+            <ul class="stack">
+              <li>Go 1.13 → 1.24</li><li>GraphQL Federation</li><li>gRPC</li><li>Protobuf</li><li>Elasticsearch</li><li>Typesense</li><li>Redis</li><li>NSQ</li><li>RabbitMQ</li><li>Kubernetes</li><li>Helm</li><li>AWS CodeBuild</li><li>OpenTelemetry</li><li>New Relic</li>
+            </ul>
+            <div class="p-block-label">What was built</div>
+            <ul class="facts">
+              <li><b>Multi-tenant core &amp; commerce.</b> Custom <span class="mono">X-Client-Id</span> routing in Go chi; catalog &amp; search (Elasticsearch, Typesense); marketplace ingestion (Shopee, Tokopedia, Lazada); payments across Midtrans, transfer, e-wallet and COD with refunds and reconciliation.</li>
+              <li><b>Platform &amp; SDK.</b> Internal Go SDK (cache, HMAC auth, middleware, encryption), messaging over NSQ and RabbitMQ with Protobuf payloads, Helm on Kubernetes, OpenTelemetry + Prometheus + New Relic.</li>
+            </ul>
+            <div class="impact">
+              <div class="p-block-label">Impact</div>
+              <ul class="facts">
+                <li>Rebuilt a PHP (Slim) monolith domain by domain into independently deployable Go services behind GraphQL Federation, allowing Jamtangan.com and Voila to share one codebase while isolating per-brand payments, templates, and ERP handlers.</li>
+              </ul>
+            </div>
+            <details>
+              <summary>Build detail</summary>
+              <table class="tbl">
+                <tbody>
+                  <tr><td>Tenancy</td><td>X-Client-Id routing (Go chi) · per-brand payments, templates, ERP handlers</td></tr>
+                  <tr><td>Data &amp; search</td><td>Elasticsearch · Typesense autocomplete · Redis</td></tr>
+                  <tr><td>Messaging</td><td>NSQ + RabbitMQ with Protobuf payloads</td></tr>
+                  <tr><td>Ops</td><td>Docker multi-stage · Kubernetes (Helm) · AWS CodeBuild</td></tr>
+                  <tr><td>Quality</td><td>≥ 80% coverage · SonarQube + golangci-lint gates in CI</td></tr>
+                </tbody>
+              </table>
+            </details>
+          </div>
+
+          <!-- Product 2: Jamtangan.com -->
+          <div class="product">
+            <div class="product-head">
+              <h4 class="product-title">Jamtangan.com — Storefront, POS &amp; Internal Tools</h4>
+              <span class="product-meta">e-commerce · omnichannel POS · backoffice</span>
+            </div>
+            <p class="product-desc">Premium watch storefront (catalog, PDP, reviews, flashsale engine), physical-store POS with stock sync and channel source tracking, and internal operational tooling.</p>
+            <ul class="stack">
+              <li>Elasticsearch</li><li>GraphQL</li><li>POS · Omnichannel</li><li>Backoffice</li>
+            </ul>
+            <div class="impact">
+              <div class="p-block-label">Impact</div>
+              <ul class="facts">
+                <li>Connected online storefront, flashsale engine, and physical-store POS to one real-time stock and order pipeline.</li>
+              </ul>
+            </div>
+            <details>
+              <summary>Build detail</summary>
+              <table class="tbl keep">
+                <tbody>
+                  <tr><td>Storefront</td><td>Elasticsearch · GraphQL Federation · catalog, PDP, reviews, flashsale engine</td></tr>
+                  <tr><td>POS</td><td>Physical-store point of sale · real-time stock sync · channel source tracking</td></tr>
+                  <tr><td>Backoffice</td><td>Internal operational tooling for order, content, and config management</td></tr>
+                </tbody>
+              </table>
+            </details>
+          </div>
+
+          <!-- Product 3: Voila -->
+          <div class="product">
+            <div class="product-head">
+              <h4 class="product-title">Voila — Storefront, POS, Reseller &amp; Internal Tools</h4>
+              <span class="product-meta">multi-tenant sub-brand · B2B reseller</span>
+            </div>
+            <p class="product-desc">Second luxury brand running on the same multi-tenant core: storefront, tenant-configured POS, shared internal operational panel, and B2B reseller portal (orders, special pricing, performance).</p>
+            <ul class="stack">
+              <li>Multi-tenant</li><li>POS</li><li>B2B</li><li>Backoffice</li>
+            </ul>
+            <div class="impact">
+              <div class="p-block-label">Impact</div>
+              <ul class="facts">
+                <li>Shipped a full second brand (storefront, POS, ops panel, and B2B reseller portal) on the existing multi-tenant engine without duplicating the backend.</li>
+              </ul>
+            </div>
+            <details>
+              <summary>Build detail</summary>
+              <table class="tbl keep">
+                <tbody>
+                  <tr><td>Storefront &amp; POS</td><td>Multi-tenant storefront &amp; per-tenant POS running on the shared Catalyst engine</td></tr>
+                  <tr><td>B2B Reseller</td><td>Reseller portal: orders, special pricing, performance tracking</td></tr>
+                  <tr><td>Backoffice</td><td>Voila operational panel sharing components with Jamtangan internal tools</td></tr>
+                </tbody>
+              </table>
+            </details>
+          </div>
+
+          <!-- Product 4: XMS & Inventory -->
+          <div class="product">
+            <div class="product-head">
+              <h4 class="product-title">XMS — Catalyst Backoffice &amp; Inventory Management</h4>
+              <span class="product-meta">RBAC · tenant switcher · supply chain</span>
+            </div>
+            <p class="product-desc">Multi-tenant backoffice for products, orders, content, and RBAC with a tenant switcher on <span class="mono">X-Client-Id</span>, paired with multi-location inventory management and ERP bridge.</p>
+            <ul class="stack">
+              <li>React</li><li>RBAC</li><li>Isolation</li><li>Supply chain</li>
+            </ul>
+            <div class="impact">
+              <div class="p-block-label">Impact</div>
+              <ul class="facts">
+                <li>Unified warehouse, store, marketplace, and channel quotas into one stock service with per-brand ERP handlers and isolated backoffice access.</li>
+              </ul>
+            </div>
+            <details>
+              <summary>Build detail</summary>
+              <table class="tbl keep">
+                <tbody>
+                  <tr><td>Frontend &amp; Auth</td><td>React · Catalyst Backoffice (XMS) · RBAC across brands</td></tr>
+                  <tr><td>Tenancy</td><td>Tenant switcher &amp; per-brand isolation via <span class="mono">X-Client-Id</span></td></tr>
+                  <tr><td>Supply Chain</td><td>Multi-location stock service · ERP bridge · fulfillment across warehouse, store &amp; marketplace</td></tr>
+                </tbody>
+              </table>
+            </details>
+          </div>
+        </div>
       </div>
     </article>
 
+    <!-- 5. PT. SISI (First tour) -->
     <article class="role reveal">
       <div class="stamp">
         <span class="years">2017 — 2018</span>
         <span class="chip">Closed</span>
+        <span class="kind-tag">Company</span>
       </div>
       <div class="body">
         <h3>Software Engineer <span class="org">PT. Sinergi Informatika Semen Indonesia (SISI) · First tour</span></h3>
         <p class="lede">Enterprise internal applications for Indonesia's state-owned cement group, built end to end — schema and API through to the screen, web and mobile. Mostly consolidation work: several small internal tools turned into a few systems people actually used.</p>
-        <ul class="stack">
-          <li>PHP</li><li>Yii</li><li>CodeIgniter</li><li>MySQL</li><li>AngularJS</li><li>React Native</li><li>EasyUI</li><li>Moodle</li>
-        </ul>
-        <ul class="facts">
-          <li><b>Optimus Mobile &amp; Web</b> — the consolidation project: several existing internal applications folded into one product with a single login and a single entry point. AngularJS and React Native frontends, PHP (Yii / CodeIgniter) and MySQL behind, EasyUI for the admin tables. Mobile layouts built to the supplied mockups.</li>
-          <li><b>Media Internal SIG</b> — the internal news portal, rebuilt front to back: new frontend, REST API prepared on top of the old system, with Article, Newsfeeds, Sinergi and Newspapers modules.</li>
-          <li><b>SHE system</b> — safety, hygiene and environment reporting built as a system, replacing the spreadsheet trail it used to live in.</li>
-          <li><b>CLD module</b> — a document management module for learning material per course, per-course role settings, learning-partner management, and the eLearning reports migrated into the application.</li>
-          <li><b>HRIS</b> — bug monitoring and fixes on the SIG Human Resource Information System, PHP (Yii) and EasyUI.</li>
-          <li><b>Integration</b> — REST APIs built for several internal SMIG applications and consumed by other SIG systems, plus monitoring on the eLearning application itself.</li>
-        </ul>
+
+        <div class="products">
+          <div class="product">
+            <div class="product-head">
+              <h4 class="product-title">Optimus Mobile &amp; Web</h4>
+              <span class="product-meta">consolidation portal</span>
+            </div>
+            <p class="product-desc">Several existing internal applications folded into one product with a single login and single entry point. AngularJS and React Native frontends, PHP (Yii / CodeIgniter) and MySQL behind, EasyUI for admin tables, with mobile layouts built to supplied mockups.</p>
+            <ul class="stack">
+              <li>React Native</li><li>AngularJS</li><li>PHP</li><li>Yii</li><li>CodeIgniter</li><li>MySQL</li><li>EasyUI</li>
+            </ul>
+            <div class="impact">
+              <div class="p-block-label">Impact</div>
+              <ul class="facts">
+                <li>Consolidated fragmented internal applications into a single unified entry point and single login across web and mobile.</li>
+              </ul>
+            </div>
+            <details>
+              <summary>Build detail</summary>
+              <table class="tbl keep">
+                <tbody>
+                  <tr><td>Frontend</td><td>React Native (mobile layouts built to supplied mockups) · AngularJS (web) · EasyUI admin tables</td></tr>
+                  <tr><td>Backend &amp; Data</td><td>PHP (Yii / CodeIgniter) · MySQL · unified single-login entry point</td></tr>
+                </tbody>
+              </table>
+            </details>
+          </div>
+
+          <div class="product">
+            <div class="product-head">
+              <h4 class="product-title">Media Internal SIG</h4>
+              <span class="product-meta">internal news portal</span>
+            </div>
+            <p class="product-desc">Company-wide internal news portal rebuilt front to back: new frontend, REST API prepared on top of the old system, with Article, Newsfeeds, Sinergi and Newspapers modules.</p>
+            <ul class="stack">
+              <li>PHP</li><li>MySQL</li><li>REST</li>
+            </ul>
+            <div class="impact">
+              <div class="p-block-label">Impact</div>
+              <ul class="facts">
+                <li>Modernized the internal news portal and exposed REST APIs that other SIG applications could consume.</li>
+              </ul>
+            </div>
+            <details>
+              <summary>Build detail</summary>
+              <table class="tbl keep">
+                <tbody>
+                  <tr><td>Backend &amp; Data</td><td>PHP · MySQL · REST API layered over the legacy system</td></tr>
+                  <tr><td>Modules</td><td>Article · Newsfeeds · Sinergi · Newspapers</td></tr>
+                </tbody>
+              </table>
+            </details>
+          </div>
+
+          <div class="product">
+            <div class="product-head">
+              <h4 class="product-title">SHE system</h4>
+              <span class="product-meta">safety, hygiene &amp; environment</span>
+            </div>
+            <p class="product-desc">Safety, hygiene and environment reporting built as a dedicated web system.</p>
+            <ul class="stack">
+              <li>PHP</li><li>MySQL</li>
+            </ul>
+            <div class="impact">
+              <div class="p-block-label">Impact</div>
+              <ul class="facts">
+                <li>Replaced the manual spreadsheet trail for safety, hygiene, and environment reporting with a structured system.</li>
+              </ul>
+            </div>
+            <details>
+              <summary>Build detail</summary>
+              <table class="tbl keep">
+                <tbody>
+                  <tr><td>Stack</td><td>PHP · MySQL</td></tr>
+                  <tr><td>Scope</td><td>Safety, hygiene, and environment reporting workflows</td></tr>
+                </tbody>
+              </table>
+            </details>
+          </div>
+
+          <div class="product">
+            <div class="product-head">
+              <h4 class="product-title">CLD module</h4>
+              <span class="product-meta">course learning design DMS</span>
+            </div>
+            <p class="product-desc">Document management module for learning material per course, per-course role settings, learning-partner management, and eLearning reports migrated into the application.</p>
+            <ul class="stack">
+              <li>PHP</li><li>MySQL</li><li>Moodle</li>
+            </ul>
+            <div class="impact">
+              <div class="p-block-label">Impact</div>
+              <ul class="facts">
+                <li>Centralized course learning materials, partner roles, and migrated eLearning reports into one module.</li>
+              </ul>
+            </div>
+            <details>
+              <summary>Build detail</summary>
+              <table class="tbl keep">
+                <tbody>
+                  <tr><td>Stack</td><td>PHP · MySQL · Moodle integration</td></tr>
+                  <tr><td>Scope</td><td>Per-course learning material DMS · per-course role settings · learning-partner management · migrated eLearning reports</td></tr>
+                </tbody>
+              </table>
+            </details>
+          </div>
+
+          <div class="product">
+            <div class="product-head">
+              <h4 class="product-title">HRIS &amp; SMIG Integration</h4>
+              <span class="product-meta">maintenance &amp; cross-system APIs</span>
+            </div>
+            <p class="product-desc">Bug monitoring and fixes on the SIG Human Resource Information System (PHP Yii / EasyUI), REST APIs built for internal SMIG applications consumed by other SIG systems, plus monitoring on the eLearning application.</p>
+            <ul class="stack">
+              <li>PHP</li><li>Yii</li><li>EasyUI</li><li>REST</li>
+            </ul>
+            <div class="impact">
+              <div class="p-block-label">Impact</div>
+              <ul class="facts">
+                <li>Connected internal SMIG applications with other SIG systems via shared REST APIs and stabilized HRIS and eLearning operations.</li>
+              </ul>
+            </div>
+            <details>
+              <summary>Build detail</summary>
+              <table class="tbl keep">
+                <tbody>
+                  <tr><td>HRIS</td><td>PHP (Yii) · EasyUI · bug monitoring &amp; fixes on SIG Human Resource Information System</td></tr>
+                  <tr><td>Integration</td><td>PHP · REST APIs for internal SMIG applications consumed by SIG systems · eLearning application monitoring</td></tr>
+                </tbody>
+              </table>
+            </details>
+          </div>
+        </div>
       </div>
     </article>
 
+    <!-- 6. Bandung Techno Park -->
     <article class="role reveal">
       <div class="stamp">
         <span class="years">2016 — 2017</span>
         <span class="chip">Closed</span>
+        <span class="kind-tag">Company</span>
       </div>
       <div class="body">
-        <h3>Web Developer <span class="org">Bandung Techno Park</span></h3>
+        <h3>Web Developer <span class="org">Bandung Techno Park (BTP)</span></h3>
         <p class="lede">First professional job, at the technology incubator attached to Telkom University. Small web products, two-person projects, deployment by hand.</p>
-        <ul class="stack">
-          <li>PHP</li><li>CodeIgniter</li><li>MySQL</li><li>jQuery</li><li>Moodle</li>
-        </ul>
-        <ul class="facts">
-          <li><b>dkantin.com</b> — online store for a campus canteen: product listing, cart, order flow.</li>
-          <li><b>Semen Indonesia e-learning</b> — Moodle platform: course structure, enrolment, the custom theme and extensions.</li>
-          <li><b>eLearning reports</b> — reporting modules over Moodle data so admins could see progress without opening each course.</li>
-        </ul>
+
+        <div class="products">
+          <div class="product">
+            <div class="product-head">
+              <h4 class="product-title">dkantin.com</h4>
+              <span class="product-meta">2016 — 2017 · campus e-commerce</span>
+            </div>
+            <p class="product-desc">Online store for a campus canteen: product listing, cart, and order flow.</p>
+            <ul class="stack">
+              <li>PHP</li><li>CodeIgniter</li><li>MySQL</li><li>jQuery</li>
+            </ul>
+            <div class="impact">
+              <div class="p-block-label">Impact</div>
+              <ul class="facts">
+                <li>Digitised campus canteen ordering with an end-to-end product catalog, cart, and checkout flow.</li>
+              </ul>
+            </div>
+            <details>
+              <summary>Build detail</summary>
+              <table class="tbl keep">
+                <tbody>
+                  <tr><td>Stack</td><td>PHP · CodeIgniter · MySQL · jQuery</td></tr>
+                  <tr><td>Scope</td><td>Product listing · shopping cart · order flow · manual deployment</td></tr>
+                </tbody>
+              </table>
+            </details>
+          </div>
+
+          <div class="product">
+            <div class="product-head">
+              <h4 class="product-title">Semen Indonesia e-learning &amp; reports</h4>
+              <span class="product-meta">2016 — 2017 · Moodle platform</span>
+            </div>
+            <p class="product-desc">Moodle e-learning platform (course structure, enrolment, custom theme and extensions) paired with CodeIgniter reporting modules over Moodle data.</p>
+            <ul class="stack">
+              <li>Moodle</li><li>PHP</li><li>CodeIgniter</li><li>MySQL</li>
+            </ul>
+            <div class="impact">
+              <div class="p-block-label">Impact</div>
+              <ul class="facts">
+                <li>Enabled admins to monitor learner progress across courses from dedicated reporting modules without opening each course individually.</li>
+              </ul>
+            </div>
+            <details>
+              <summary>Build detail</summary>
+              <table class="tbl keep">
+                <tbody>
+                  <tr><td>Platform</td><td>Moodle · PHP · course structure, enrolment, custom theme &amp; extensions</td></tr>
+                  <tr><td>Reporting</td><td>CodeIgniter · MySQL · progress reporting modules over Moodle data</td></tr>
+                </tbody>
+              </table>
+            </details>
+          </div>
+        </div>
       </div>
     </article>
   </section>
 
   <!-- ─────────────────────────────────────────────── 04 -->
-  <section id="portfolio">
-    <div class="head">
-      <div class="id">04 — Portfolio</div>
-      <h2>Portfolio — what was actually shipped</h2>
-      <p>Grouped by engagement. Open a group for the products underneath.</p>
-    </div>
-
-    <div class="groups">
-      <details class="group">
-        <summary><span class="g-name">Twin Brother Studio</span><span class="g-meta">2020 — present · TBS ERP · 15 feature areas</span></summary>
-        <table class="tbl">
-          <thead><tr><th>Feature area</th><th>What it does</th><th>Stack</th></tr></thead>
-          <tbody>
-            <tr><td>Requisition &amp; PO</td><td>Purchase requisition with items and delivery schedules, approve or reject with reason; PO created directly or generated from a BAHP award, cancelled with reason</td><td class="mono">Go · PostgreSQL</td></tr>
-            <tr><td>PO amendment</td><td>Header and detail changes with a mandatory reason and a delta view of exactly what moved</td><td class="mono">Go</td></tr>
-            <tr><td>Three-way match</td><td>Goods receipt, supplier invoice and PO reconciled under tolerance rules, with dispute resolution and clearing</td><td class="mono">Go · gRPC</td></tr>
-            <tr><td>Sourcing — RFI to RFQ</td><td>RFI questionnaire with weighted scoring and an evaluation matrix, one-click shortlist into RFQ, vendor quotations compared side by side</td><td class="mono">Go</td></tr>
-            <tr><td>Blanket orders</td><td>Allocation against an agreed volume, with colour and size breakdowns</td><td class="mono">Go</td></tr>
-            <tr><td>Vendors</td><td>Registration periods and candidates, verification, documents, fast-track onboarding and a provisional credit limit that blocks a PO before the paperwork is done — plus a self-service portal for tenders, quotations, invoices and payment tracking</td><td class="mono">Go · Nuxt</td></tr>
-            <tr><td>Approval engine</td><td>Tiers, matrix and logs, consensus modes ANY_ONE / ALL / N_OF_M per department, PLT delegation, eight multi-role scenarios under test</td><td class="mono">Go</td></tr>
-            <tr><td>IAM / UAM</td><td>Multi-tenant schema provisioning, company hierarchy, module subscriptions, hierarchical menus, roles with per-user privilege overrides, separation-of-duties checks, audit trail</td><td class="mono">Go · Ed25519 JWT</td></tr>
-            <tr><td>Goods receipt &amp; inventory</td><td>LPB with items, stock card, transfers, dispatches, warehouses and storage locations</td><td class="mono">Go</td></tr>
-            <tr><td>Stock opname &amp; QC</td><td>Opname sessions with item entries, inspection rules and quarantine, weighbridge integration</td><td class="mono">Go</td></tr>
-            <tr><td>Accounting</td><td>Chart of accounts, journal entries, general ledger, trial balance, fiscal periods, taxes and payment terms</td><td class="mono">Go</td></tr>
-            <tr><td>AP &amp; AR</td><td>Payment vouchers with approve → post, AR invoices and receipts</td><td class="mono">Go</td></tr>
-            <tr><td>Treasury</td><td>Cash budget, authorization limits, bank reconciliation, employee loans with installments</td><td class="mono">Go</td></tr>
-            <tr><td>Fixed assets &amp; fleet</td><td>Asset registry with barcode, heavy-equipment fleet, asset transactions</td><td class="mono">Go</td></tr>
-            <tr><td>Platform</td><td>API gateway with proxy and rate limiter, Protobuf contracts between services, Nuxt 4 / Vue 3 frontend with a universal DataGrid, K3s + OpenObserve</td><td class="mono">Gateway · Nuxt</td></tr>
-          </tbody>
-        </table>
-      </details>
-
-      <details class="group">
-        <summary><span class="g-name">Comodo Tech</span><span class="g-meta">2023 · cross-border commerce · 3 feature areas</span></summary>
-        <table class="tbl">
-          <thead><tr><th>Feature area</th><th>What it does</th><th>Stack</th></tr></thead>
-          <tbody>
-            <tr><td>Storefront</td><td>Marine commodity catalog and search, cart, checkout, order tracking</td><td class="mono">Next.js</td></tr>
-            <tr><td>CMS</td><td>Products, packages, orders → invoice with order-item editing, customers, admin users</td><td class="mono">Next.js · Go</td></tr>
-            <tr><td>Currency &amp; exchange</td><td>Currency master, exchange-rate master and exchange transactions behind cross-border pricing</td><td class="mono">Next.js · Go</td></tr>
-          </tbody>
-        </table>
-      </details>
-
-      <details class="group">
-        <summary><span class="g-name">Astra International — SO Imam Bonjol</span><span class="g-meta">2022 — 2023 · promo event monitoring · 2 feature areas</span></summary>
-        <table class="tbl">
-          <thead><tr><th>Feature area</th><th>What it does</th><th>Stack</th></tr></thead>
-          <tbody>
-            <tr><td>Submission</td><td>Event proposal filed per promo point, each carrying its own budget line</td><td class="mono">Approvals</td></tr>
-            <tr><td>Approval &amp; execution</td><td>Tiered approval before an event may run, then realised spend tracked against the budget per point on a live map</td><td class="mono">Maps</td></tr>
-          </tbody>
-        </table>
-      </details>
-
-      <details class="group">
-        <summary><span class="g-name">eDOT — eSuite eProcurement</span><span class="g-meta">2026 — present · 10 feature areas</span></summary>
-        <table class="tbl">
-          <thead><tr><th>Feature area</th><th>What it does</th><th>Stack</th></tr></thead>
-          <tbody>
-            <tr><td>Process Automator</td><td>No-code triggers and steps for procurement documents, with a Send Notification action, flag gating, activity diff and execution history</td><td class="mono">Go · Next.js</td></tr>
-            <tr><td>Notification pipeline</td><td>Per-document email templates and a 3-second ceiling on the Notification Engine call</td><td class="mono">Go gRPC · Hermes</td></tr>
-            <tr><td>Custom Views</td><td>Saved grids across ten modules, creator-scoped defaults, guarded by tests</td><td class="mono">React · vitest</td></tr>
-            <tr><td>Purchase Order &amp; PO Changes</td><td>Multi-column search, readable statuses, pinned actions, Figma-matched tables</td><td class="mono">Go · Next.js</td></tr>
-            <tr><td>Catalogue &amp; branch availability</td><td>Per-line branch handling, explicit “All Branches”, editable availability</td><td class="mono">Go · MongoDB</td></tr>
-            <tr><td>Scheduled Reports</td><td>Recipients by email, saved views by name, legacy files skipped</td><td class="mono">Next.js · Go</td></tr>
-            <tr><td>Sourcing Event</td><td>Published-and-active forms only; approver rendered once</td><td class="mono">Go · React</td></tr>
-            <tr><td>Comment attribution</td><td>Vendor/buyer company name stamped across PO, PO Change, contract and job request</td><td class="mono">Go</td></tr>
-            <tr><td>Access control</td><td>Bank Statement gated by permission instead of visibility</td><td class="mono">React · RBAC</td></tr>
-            <tr><td>Data operations</td><td>Media bucket migration public → private with a runbook, sequence backfills, feeder design</td><td class="mono">Go · MongoDB</td></tr>
-          </tbody>
-        </table>
-      </details>
-
-      <details class="group">
-        <summary><span class="g-name">PT. SISI — Peruri E-Procurement</span><span class="g-meta">2026 — present · 1 platform</span></summary>
-        <table class="tbl">
-          <thead><tr><th>Area</th><th>Scope</th><th>Stack</th></tr></thead>
-          <tbody>
-            <tr><td>Procurement preparation</td><td>Tender preparation flows including the KKPK/D document path — complete and correct before anything is published</td><td class="mono">Laravel · React</td></tr>
-            <tr><td>Document engine</td><td>Generated PDFs, spreadsheet exports, QR verification, parsing of uploaded supplier files</td><td class="mono">Dompdf · Laravel Excel</td></tr>
-            <tr><td>Rich authoring</td><td>Tender documents and announcements with collaborative editing pieces</td><td class="mono">CKEditor 5</td></tr>
-            <tr><td>Tabular entry</td><td>Spreadsheet-style grids where the data genuinely is a table</td><td class="mono">Handsontable</td></tr>
-            <tr><td>Admin &amp; access</td><td>Roles and permissions, admin screens, datatable listings</td><td class="mono">spatie · PostgreSQL</td></tr>
-            <tr><td>Realtime &amp; i18n</td><td>Live updates, translations editable without a deploy</td><td class="mono">Pusher · Tolgee</td></tr>
-          </tbody>
-        </table>
-      </details>
-
-      <details class="group">
-        <summary><span class="g-name">PT. Ming Jaya Sejahtera</span><span class="g-meta">2018 — 2026 · 10 products</span></summary>
-        <table class="tbl">
-          <thead><tr><th>Product</th><th>What it is</th><th>Stack</th></tr></thead>
-          <tbody>
-            <tr><td>Jamtangan.com — Storefront</td><td>Premium watch storefront: catalog, PDP, reviews, flashsale engine</td><td class="mono">Elasticsearch · GraphQL</td></tr>
-            <tr><td>Voila — Storefront</td><td>Second brand on the same multi-tenant core</td><td class="mono">Multi-tenant</td></tr>
-            <tr><td>XMS — Catalyst Backoffice</td><td>Products, orders, content and RBAC across brands</td><td class="mono">React · RBAC</td></tr>
-            <tr><td>XMS — Multi-Tenant</td><td>Tenant switcher and per-brand isolation on X-Client-Id</td><td class="mono">Isolation</td></tr>
-            <tr><td>POS — Jamtangan</td><td>Point-of-sale for physical stores with stock sync and channel source tracking</td><td class="mono">POS · Omnichannel</td></tr>
-            <tr><td>POS — Voila</td><td>Voila POS on the same engine, configured per tenant</td><td class="mono">POS · Multi-tenant</td></tr>
-            <tr><td>Internal Tools — Jamtangan</td><td>Operational internal tooling: order, content and config management</td><td class="mono">Internal Tools · Backoffice</td></tr>
-            <tr><td>Internal Tools — Voila</td><td>Voila operational panel, sharing components with the Jamtangan tools</td><td class="mono">Internal Tools · Ops</td></tr>
-            <tr><td>Reseller — Voila</td><td>Reseller portal: orders, special pricing, performance</td><td class="mono">B2B</td></tr>
-            <tr><td>Inventory Management</td><td>Multi-location stock, ERP integration, fulfillment</td><td class="mono">Supply chain</td></tr>
-          </tbody>
-        </table>
-      </details>
-
-      <details class="group">
-        <summary><span class="g-name">PT. SISI — first tour</span><span class="g-meta">2017 — 2018 · 6 systems</span></summary>
-        <table class="tbl">
-          <thead><tr><th>System</th><th>Scope</th><th>Stack</th></tr></thead>
-          <tbody>
-            <tr><td>Optimus Mobile &amp; Web</td><td>Several existing internal apps consolidated into one product with a single login and entry point; mobile layouts built to the supplied mockups</td><td class="mono">React Native · AngularJS</td></tr>
-            <tr><td>Media Internal SIG</td><td>Internal news portal rebuilt front to back, with REST API over the old system and Article / Newsfeeds / Sinergi / Newspapers modules</td><td class="mono">PHP · MySQL</td></tr>
-            <tr><td>SHE system</td><td>Safety, hygiene and environment reporting built as a system, replacing the spreadsheet trail</td><td class="mono">PHP</td></tr>
-            <tr><td>CLD module</td><td>Learning material per course, per-course role settings, learning-partner management, eLearning reports migrated in</td><td class="mono">PHP · MySQL</td></tr>
-            <tr><td>HRIS</td><td>Bug monitoring and fixes on the SIG Human Resource Information System</td><td class="mono">PHP · Yii · EasyUI</td></tr>
-            <tr><td>Integration</td><td>REST APIs for several internal applications, consumed by other SIG systems; eLearning application monitoring</td><td class="mono">PHP · REST</td></tr>
-          </tbody>
-        </table>
-      </details>
-
-      <details class="group">
-        <summary><span class="g-name">Bandung Techno Park</span><span class="g-meta">2016 — 2017 · 3 projects</span></summary>
-        <table class="tbl">
-          <thead><tr><th>Project</th><th>What it is</th><th>Stack</th></tr></thead>
-          <tbody>
-            <tr><td>dkantin.com</td><td>Campus canteen online store</td><td class="mono">CodeIgniter</td></tr>
-            <tr><td>Semen Indonesia e-learning</td><td>Moodle platform — course structure, enrolment, extensions</td><td class="mono">Moodle · PHP</td></tr>
-            <tr><td>eLearning reports</td><td>Reporting modules over Moodle data</td><td class="mono">CodeIgniter</td></tr>
-          </tbody>
-        </table>
-      </details>
-    </div>
-  </section>
-
-  <!-- ─────────────────────────────────────────────── 05 -->
   <footer id="contact">
-    <div class="fid">05 — Contact</div>
+    <div class="fid">04 — Contact</div>
     <div class="fbody">
       <h2>Open to senior engineering work.</h2>
       <p class="thesis" style="margin-top:14px;font-size:1rem;">
@@ -1418,20 +1893,16 @@
       var d = e.target;
       if (!d.open || d.tagName !== 'DETAILS') return;
 
-      if (d.classList.contains('group')) {
-        var name = d.querySelector('.g-name');
-        var meta = d.querySelector('.g-meta');
-        track('portfolio_open', {
-          group: name ? name.textContent.trim() : '',
-          group_meta: meta ? meta.textContent.trim() : ''
-        });
-      } else if (d.closest('.role')) {
+      if (d.closest('.role')) {
         var role = d.closest('.role');
         var h3 = role.querySelector('h3');
         var org = role.querySelector('.org');
+        var prod = d.closest('.product');
+        var pTitle = prod ? prod.querySelector('.product-title') : null;
         track('case_study_open', {
           role: h3 ? h3.firstChild.textContent.trim() : '',
-          company: org ? org.textContent.trim() : ''
+          company: org ? org.textContent.trim() : '',
+          product: pTitle ? pTitle.textContent.trim() : ''
         });
       }
     }, true);
