@@ -377,19 +377,48 @@ Impact: took campus ordering online and gave employees self-service training and
 
 ### Twin Brother Studio · 2020–Present
 
-| Project | What it is | Tags |
-| --- | --- | --- |
-| TBS ERP — ERP core | Eight Go modules — organization, procurement, logistics, accounting, treasury, assets, sales, manufacturing — behind hexagonal ports & adapters, on a multi-tenant PostgreSQL schema (22 migrations) | Go · hexagonal · PostgreSQL |
-| TBS ERP — Procurement | Requisition → PO (including PO from a BAHP award) → amendment with reason + delta view → three-way match with tolerance and dispute clearing. Blanket orders with allocation, RFI questionnaires scored by weight and shortlisted into RFQ in one click, purchase returns, vendor registration periods, provisional limit guard | Go · PostgreSQL |
-| TBS ERP — IAM / UAM | Dynamic RBAC, hierarchical menus, module subscriptions per company, per-user privilege overrides, separation-of-duties checks, approval engine with ANY_ONE / ALL / N_OF_M consensus and PLT delegation, audit trail | Go · Ed25519 JWT |
-| TBS ERP — Logistics & inventory | Item/SKU catalog with category tree and UOM, warehouses and storage locations, goods receipt (LPB), stock card, transfers, dispatches, stock opname, QC inspection and quarantine | Go · gRPC |
-| TBS ERP — Finance, treasury & assets | COA → journal → general ledger → trial balance, AP payment vouchers, AR invoices and receipts, cash budget, bank reconciliation, employee loans, fixed assets and heavy-equipment fleet | Go · PostgreSQL |
-| TBS ERP — Platform | API gateway with proxy and rate limiter, Protobuf contracts between services, Nuxt 4 / Vue 3 frontend with a universal DataGrid, K3s + OpenObserve | Gateway · Nuxt · K3s |
-| Comodo Tech · Storefront · 2023 | Cross-border storefront for marine commodities — catalog and search, cart, checkout, order tracking | Next.js |
-| Comodo Tech · CMS · 2023 | Products, packages, orders → invoice, customers, admin users, plus a currency and exchange-rate master behind cross-border pricing | Next.js · Go |
-| Astra International SO Imam Bonjol · 2022–2023 | Promo event monitoring for the motorcycle network: a proposal is submitted per promo point with its own budget line, approved in tiers, then tracked as planned vs realised spend per point on a live map | Maps · Approvals |
+TBS ERP (E-Proc TGM) — enterprise Purchase-to-Pay across six repos. I authored the ERP core
+service and the IAM service, and set the Protobuf contracts and gateway the other services build
+against.
 
-On TBS ERP I authored the ERP core service and the IAM service, and set the Protobuf contracts and gateway that the other services build against.
+| Feature area | What it does | Stack |
+| --- | --- | --- |
+| Requisition & PO | Purchase requisition with items and delivery schedules, approve or reject with reason; PO created directly or generated from a BAHP award, cancelled with reason | Go · PostgreSQL |
+| PO amendment | Header and detail changes with a mandatory reason and a delta view of exactly what moved | Go |
+| Three-way match | Goods receipt, supplier invoice and PO reconciled under tolerance rules, with dispute resolution and clearing | Go · gRPC |
+| Sourcing — RFI to RFQ | RFI questionnaire with weighted scoring and an evaluation matrix, one-click shortlist into RFQ, vendor quotations compared side by side | Go |
+| Blanket orders | Allocation against an agreed volume, with colour and size breakdowns | Go |
+| Vendors | Registration periods and candidates, verification, documents, fast-track onboarding, provisional credit limit guard, plus a self-service portal for tenders, quotations, invoices and payment tracking | Go · Nuxt |
+| Approval engine | Tiers, matrix and logs, consensus modes ANY_ONE / ALL / N_OF_M per department, PLT delegation, eight multi-role scenarios under test | Go |
+| IAM / UAM | Multi-tenant schema provisioning, company hierarchy, module subscriptions, hierarchical menus, roles with per-user privilege overrides, separation-of-duties checks, audit trail | Go · Ed25519 JWT |
+| Goods receipt & inventory | LPB with items, stock card, transfers, dispatches, warehouses and storage locations | Go |
+| Stock opname & QC | Opname sessions with item entries, inspection rules and quarantine, weighbridge integration | Go |
+| Accounting | Chart of accounts, journal entries, general ledger, trial balance, fiscal periods, taxes and payment terms | Go |
+| AP & AR | Payment vouchers with approve → post, AR invoices and receipts | Go |
+| Treasury | Cash budget, authorization limits, bank reconciliation, employee loans with installments | Go |
+| Fixed assets & fleet | Asset registry with barcode, heavy-equipment fleet, asset transactions | Go |
+| Platform | API gateway with proxy and rate limiter, Protobuf contracts between services, Nuxt 4 / Vue 3 frontend with a universal DataGrid, K3s + OpenObserve | Gateway · Nuxt · K3s |
+
+### Comodo Tech · 2023
+
+Cross-border commerce for marine commodities — prices held in a base currency and converted through
+an exchange-rate master, so an order can settle in a different currency from the one it was quoted in.
+
+| Feature area | What it does | Stack |
+| --- | --- | --- |
+| Storefront | Marine commodity catalog and search, cart, checkout, order tracking | Next.js |
+| CMS | Products, packages, orders → invoice with order-item editing, customers, admin users | Next.js · Go |
+| Currency & exchange | Currency master, exchange-rate master and exchange transactions behind cross-border pricing | Next.js · Go |
+
+### Astra International — SO Imam Bonjol · 2022–2023
+
+Promo event monitoring for the motorcycle network. The unit that matters is the promo point: each one
+carries its own budget line, so plan versus realisation is answerable per location, not just per month.
+
+| Feature area | What it does | Stack |
+| --- | --- | --- |
+| Submission | Event proposal filed per promo point, each carrying its own budget line | Approvals |
+| Approval & execution | Tiered approval before an event may run, then realised spend tracked against the budget per point on a live map | Maps |
 
 ### eDOT — eSuite eProcurement · 2026–Present
 

@@ -952,31 +952,49 @@
     </div>
 
     <div class="groups">
-      <details class="group" open>
-        <summary><span class="g-name">Twin Brother Studio</span><span class="g-meta">2020 — present · 3 products · 20 areas</span></summary>
+      <details class="group">
+        <summary><span class="g-name">Twin Brother Studio</span><span class="g-meta">2020 — present · TBS ERP · 15 feature areas</span></summary>
         <table class="tbl">
-          <thead><tr><th>Area</th><th>What it does</th><th>Stack</th></tr></thead>
+          <thead><tr><th>Feature area</th><th>What it does</th><th>Stack</th></tr></thead>
           <tbody>
-            <tr><td>TBS ERP · Requisition &amp; PO</td><td>Purchase requisition with items and delivery schedules, approve or reject with reason; PO created directly or generated from a BAHP award, cancelled with reason</td><td class="mono">Go · PostgreSQL</td></tr>
-            <tr><td>TBS ERP · PO amendment</td><td>Header and detail changes with a mandatory reason and a delta view of exactly what moved</td><td class="mono">Go</td></tr>
-            <tr><td>TBS ERP · Three-way match</td><td>Goods receipt, supplier invoice and PO reconciled under tolerance rules, with dispute resolution and clearing</td><td class="mono">Go · gRPC</td></tr>
-            <tr><td>TBS ERP · Sourcing — RFI to RFQ</td><td>RFI questionnaire with weighted scoring and an evaluation matrix, one-click shortlist into RFQ, vendor quotations compared side by side</td><td class="mono">Go</td></tr>
-            <tr><td>TBS ERP · Blanket orders</td><td>Allocation against an agreed volume, with colour and size breakdowns</td><td class="mono">Go</td></tr>
-            <tr><td>TBS ERP · Vendors</td><td>Registration periods and candidates, verification, documents, fast-track onboarding and a provisional credit limit that blocks a PO before the paperwork is done — plus a self-service portal for tenders, quotations, invoices and payment tracking</td><td class="mono">Go · Nuxt</td></tr>
-            <tr><td>TBS ERP · Approval engine</td><td>Tiers, matrix and logs, consensus modes ANY_ONE / ALL / N_OF_M per department, PLT delegation, eight multi-role scenarios under test</td><td class="mono">Go</td></tr>
-            <tr><td>TBS ERP · IAM / UAM</td><td>Multi-tenant schema provisioning, company hierarchy, module subscriptions, hierarchical menus, roles with per-user privilege overrides, separation-of-duties checks, audit trail</td><td class="mono">Go · Ed25519 JWT</td></tr>
-            <tr><td>TBS ERP · Goods receipt &amp; inventory</td><td>LPB with items, stock card, transfers, dispatches, warehouses and storage locations</td><td class="mono">Go</td></tr>
-            <tr><td>TBS ERP · Stock opname &amp; QC</td><td>Opname sessions with item entries, inspection rules and quarantine, weighbridge integration</td><td class="mono">Go</td></tr>
-            <tr><td>TBS ERP · Accounting</td><td>Chart of accounts, journal entries, general ledger, trial balance, fiscal periods, taxes and payment terms</td><td class="mono">Go</td></tr>
-            <tr><td>TBS ERP · AP &amp; AR</td><td>Payment vouchers with approve → post, AR invoices and receipts</td><td class="mono">Go</td></tr>
-            <tr><td>TBS ERP · Treasury</td><td>Cash budget, authorization limits, bank reconciliation, employee loans with installments</td><td class="mono">Go</td></tr>
-            <tr><td>TBS ERP · Fixed assets &amp; fleet</td><td>Asset registry with barcode, heavy-equipment fleet, asset transactions</td><td class="mono">Go</td></tr>
-            <tr><td>TBS ERP · Platform</td><td>API gateway with proxy and rate limiter, Protobuf contracts between services, Nuxt 4 / Vue 3 frontend with a universal DataGrid, K3s + OpenObserve</td><td class="mono">Gateway · Nuxt</td></tr>
-            <tr><td>Comodo Tech · Storefront</td><td>Marine commodity catalog and search, cart, checkout, order tracking</td><td class="mono">Next.js</td></tr>
-            <tr><td>Comodo Tech · CMS</td><td>Products, packages, orders → invoice with order-item editing, customers, admin users</td><td class="mono">Next.js · Go</td></tr>
-            <tr><td>Comodo Tech · Currency</td><td>Currency master, exchange-rate master and exchange transactions behind cross-border pricing</td><td class="mono">Next.js · Go</td></tr>
-            <tr><td>Astra · Submission</td><td>Event proposal filed per promo point, each carrying its own budget line</td><td class="mono">Approvals</td></tr>
-            <tr><td>Astra · Approval &amp; execution</td><td>Tiered approval before an event may run, then realised spend tracked against the budget per point on a live map</td><td class="mono">Maps</td></tr>
+            <tr><td>Requisition &amp; PO</td><td>Purchase requisition with items and delivery schedules, approve or reject with reason; PO created directly or generated from a BAHP award, cancelled with reason</td><td class="mono">Go · PostgreSQL</td></tr>
+            <tr><td>PO amendment</td><td>Header and detail changes with a mandatory reason and a delta view of exactly what moved</td><td class="mono">Go</td></tr>
+            <tr><td>Three-way match</td><td>Goods receipt, supplier invoice and PO reconciled under tolerance rules, with dispute resolution and clearing</td><td class="mono">Go · gRPC</td></tr>
+            <tr><td>Sourcing — RFI to RFQ</td><td>RFI questionnaire with weighted scoring and an evaluation matrix, one-click shortlist into RFQ, vendor quotations compared side by side</td><td class="mono">Go</td></tr>
+            <tr><td>Blanket orders</td><td>Allocation against an agreed volume, with colour and size breakdowns</td><td class="mono">Go</td></tr>
+            <tr><td>Vendors</td><td>Registration periods and candidates, verification, documents, fast-track onboarding and a provisional credit limit that blocks a PO before the paperwork is done — plus a self-service portal for tenders, quotations, invoices and payment tracking</td><td class="mono">Go · Nuxt</td></tr>
+            <tr><td>Approval engine</td><td>Tiers, matrix and logs, consensus modes ANY_ONE / ALL / N_OF_M per department, PLT delegation, eight multi-role scenarios under test</td><td class="mono">Go</td></tr>
+            <tr><td>IAM / UAM</td><td>Multi-tenant schema provisioning, company hierarchy, module subscriptions, hierarchical menus, roles with per-user privilege overrides, separation-of-duties checks, audit trail</td><td class="mono">Go · Ed25519 JWT</td></tr>
+            <tr><td>Goods receipt &amp; inventory</td><td>LPB with items, stock card, transfers, dispatches, warehouses and storage locations</td><td class="mono">Go</td></tr>
+            <tr><td>Stock opname &amp; QC</td><td>Opname sessions with item entries, inspection rules and quarantine, weighbridge integration</td><td class="mono">Go</td></tr>
+            <tr><td>Accounting</td><td>Chart of accounts, journal entries, general ledger, trial balance, fiscal periods, taxes and payment terms</td><td class="mono">Go</td></tr>
+            <tr><td>AP &amp; AR</td><td>Payment vouchers with approve → post, AR invoices and receipts</td><td class="mono">Go</td></tr>
+            <tr><td>Treasury</td><td>Cash budget, authorization limits, bank reconciliation, employee loans with installments</td><td class="mono">Go</td></tr>
+            <tr><td>Fixed assets &amp; fleet</td><td>Asset registry with barcode, heavy-equipment fleet, asset transactions</td><td class="mono">Go</td></tr>
+            <tr><td>Platform</td><td>API gateway with proxy and rate limiter, Protobuf contracts between services, Nuxt 4 / Vue 3 frontend with a universal DataGrid, K3s + OpenObserve</td><td class="mono">Gateway · Nuxt</td></tr>
+          </tbody>
+        </table>
+      </details>
+
+      <details class="group">
+        <summary><span class="g-name">Comodo Tech</span><span class="g-meta">2023 · cross-border commerce · 3 feature areas</span></summary>
+        <table class="tbl">
+          <thead><tr><th>Feature area</th><th>What it does</th><th>Stack</th></tr></thead>
+          <tbody>
+            <tr><td>Storefront</td><td>Marine commodity catalog and search, cart, checkout, order tracking</td><td class="mono">Next.js</td></tr>
+            <tr><td>CMS</td><td>Products, packages, orders → invoice with order-item editing, customers, admin users</td><td class="mono">Next.js · Go</td></tr>
+            <tr><td>Currency &amp; exchange</td><td>Currency master, exchange-rate master and exchange transactions behind cross-border pricing</td><td class="mono">Next.js · Go</td></tr>
+          </tbody>
+        </table>
+      </details>
+
+      <details class="group">
+        <summary><span class="g-name">Astra International — SO Imam Bonjol</span><span class="g-meta">2022 — 2023 · promo event monitoring · 2 feature areas</span></summary>
+        <table class="tbl">
+          <thead><tr><th>Feature area</th><th>What it does</th><th>Stack</th></tr></thead>
+          <tbody>
+            <tr><td>Submission</td><td>Event proposal filed per promo point, each carrying its own budget line</td><td class="mono">Approvals</td></tr>
+            <tr><td>Approval &amp; execution</td><td>Tiered approval before an event may run, then realised spend tracked against the budget per point on a live map</td><td class="mono">Maps</td></tr>
           </tbody>
         </table>
       </details>
