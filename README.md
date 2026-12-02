@@ -339,11 +339,12 @@ Enterprise internal apps for Indonesia's state-owned cement group.
 
 | Project | What I built |
 | --- | --- |
-| Optimus Mobile & Web | Consolidated several internal apps into one. React Native + AngularJS frontends, PHP (Yii/CodeIgniter) + MySQL backend, EasyUI |
-| News portal | Company-wide internal news, with REST APIs consumed by other SIG apps |
-| SHE system | Digitized safety, hygiene, and environment reporting into a single system |
-| CLD module | DMS for learning material per course, role settings, and learning-partner management |
-| eLearning reports + HRIS | Migrated eLearning reports into the app and monitored bugs in the SIG HR Information System |
+| Optimus Mobile & Web | Several existing internal apps consolidated into one product with a single login and a single entry point. React Native + AngularJS frontends, PHP (Yii/CodeIgniter) + MySQL backend, EasyUI admin tables. Mobile layouts built to the supplied mockups |
+| Media Internal SIG | Internal news portal rebuilt front to back: new frontend, REST API prepared over the old system, with Article, Newsfeeds, Sinergi and Newspapers modules |
+| SHE system | Safety, hygiene and environment reporting built as a system, replacing the spreadsheet trail |
+| CLD module | Document management for learning material per course, per-course role settings, learning-partner management, and the eLearning reports migrated into the application |
+| HRIS | Bug monitoring and fixes on the SIG Human Resource Information System, PHP (Yii) and EasyUI |
+| Integration | REST APIs built for several internal SMIG applications and consumed by other SIG systems, plus monitoring on the eLearning application |
 
 Impact: collapsed a scattered set of internal tools into one Optimus app with a single entry point, and moved safety and learning workflows from manual processes to centralized systems.
 
