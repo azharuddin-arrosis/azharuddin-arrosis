@@ -14,6 +14,19 @@
 <title>Azharuddin Arrosis — Senior Software Engineer, Go &amp; ERP</title>
 <meta name="description" content="Senior software engineer in Gresik, Indonesia. Ten years of e-commerce at production scale — Go, PostgreSQL, ERP and IAM — now shipping with AI agent pipelines." />
 <meta name="theme-color" content="#F6F7F3" />
+<script>
+  (function () {
+    try {
+      var t = localStorage.getItem('theme');
+      if (t !== 'dark' && t !== 'light') {
+        t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      }
+      document.documentElement.setAttribute('data-theme', t);
+      var m = document.querySelector('meta[name="theme-color"]');
+      if (m) m.setAttribute('content', t === 'dark' ? '#111418' : '#F6F7F3');
+    } catch (e) {}
+  })();
+</script>
 
 <!-- ── canonical & domain SEO ── -->
 <link rel="canonical" href="https://azharuddinarrosis.twinbrotherstudio.com/" />
@@ -59,16 +72,47 @@
   :root{
     --paper:#F6F7F3;
     --ink:#11151A;
+    --ink-soft:#2A3138;
+    --ink-muted:#313840;
+    --ink-impact:#222830;
     --graphite:#5C646C;
     --rule:#DCDFD8;
     --rule-strong:#B9BEB5;
     --accent:#2233A8;
     --accent-tint:#E9EBF8;
     --live:#1E6B46;
+    --live-border:#B4CBBB;
     --closed:#8A8F88;
+    --surface:#EDEFE9;
+    --surface-border:#E2E5DD;
+    --surface-glass:rgba(255,255,255,.45);
+    --portrait-bg:#E7E9E2;
+    --bar-closed:#C9CDC5;
+    --bar-closed-ink:#3E4449;
     --shell:min(1180px, 92vw);
     --gutter:180px;
     --step:clamp(56px, 8vw, 104px);
+  }
+  [data-theme="dark"]{
+    --paper:#111418;
+    --ink:#ECEEE9;
+    --ink-soft:#D5D9D2;
+    --ink-muted:#B8BFC6;
+    --ink-impact:#DCE1E7;
+    --graphite:#9BA3AC;
+    --rule:#252B33;
+    --rule-strong:#38404B;
+    --accent:#7D96FF;
+    --accent-tint:#1C243D;
+    --live:#49B675;
+    --live-border:#2A5C40;
+    --closed:#7D858E;
+    --surface:#181D23;
+    --surface-border:#272E37;
+    --surface-glass:rgba(24,29,35,.65);
+    --portrait-bg:#1B2027;
+    --bar-closed:#2D343D;
+    --bar-closed-ink:#C7CDD4;
   }
 
   *{box-sizing:border-box}
@@ -87,7 +131,7 @@
   }
 
   a{color:inherit}
-  a:focus-visible,summary:focus-visible{
+  a:focus-visible,summary:focus-visible,button:focus-visible{
     outline:2px solid var(--accent);
     outline-offset:3px;
     border-radius:2px;
@@ -116,7 +160,7 @@
     aspect-ratio:2 / 3;
     object-fit:cover;
     border:1px solid var(--rule-strong);
-    background:#E7E9E2;
+    background:var(--portrait-bg);
   }
   .portrait figcaption{
     display:flex;justify-content:space-between;gap:10px;
@@ -161,7 +205,7 @@
     margin:clamp(20px,3vw,30px) 0 0;
     max-width:56ch;
     font-size:clamp(1.02rem,1.6vw,1.18rem);
-    color:#2A3138;
+    color:var(--ink-soft);
   }
 
   /* metadata sheet */
@@ -197,6 +241,21 @@
     font-size:11px;letter-spacing:.08em;text-transform:uppercase;
   }
   .jump-links{display:flex;flex-wrap:wrap;gap:8px 20px}
+  .jump-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .lang-switch{
+    display:inline-flex;border:1px solid var(--rule-strong);border-radius:2px;overflow:hidden;
+  }
+  .ctrl-btn{
+    background:none;border:0;padding:4px 9px;cursor:pointer;
+    font-family:"IBM Plex Mono",monospace;font-size:10px;
+    letter-spacing:.1em;text-transform:uppercase;color:var(--graphite);
+    transition:background .15s ease,color .15s ease,border-color .15s ease;
+  }
+  .lang-switch .ctrl-btn + .ctrl-btn{border-left:1px solid var(--rule-strong)}
+  .ctrl-btn[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+  .ctrl-btn:hover:not([aria-pressed="true"]){color:var(--accent)}
+  .theme-btn{border:1px solid var(--rule-strong);border-radius:2px;color:var(--ink)}
+  .theme-btn:hover{border-color:var(--accent);color:var(--accent)}
   .jump a{color:var(--graphite);text-decoration:none;transition:color .15s ease}
   .jump a:hover{color:var(--accent)}
   .jump a span{color:var(--accent);margin-right:4px}
@@ -316,8 +375,8 @@
     overflow:hidden;
   }
   .bar.is-live{background:var(--accent)}
-  .bar.is-closed{background:#C9CDC5}
-  .bar.is-closed span{color:#3E4449}
+  .bar.is-closed{background:var(--bar-closed)}
+  .bar.is-closed span{color:var(--bar-closed-ink)}
   .bar.is-split{border-radius:2px}
 
   /* mobile fallback for lanes */
@@ -366,7 +425,7 @@
     font-family:"Bricolage Grotesque",sans-serif;
     font-weight:600;font-size:1.05rem;letter-spacing:-.01em;
   }
-  .stage p{margin:2px 0 0;color:#313840;font-size:.93rem;max-width:56ch}
+  .stage p{margin:2px 0 0;color:var(--ink-muted);font-size:.93rem;max-width:56ch}
   .stage .art{
     font-family:"IBM Plex Mono",monospace;
     font-size:10.5px;line-height:1.7;color:var(--graphite);
@@ -405,7 +464,7 @@
     font-family:"Bricolage Grotesque",sans-serif;
     font-weight:600;font-size:1rem;letter-spacing:-.01em;
   }
-  .sys-card p{margin:6px 0 0;font-size:.89rem;color:#313840;line-height:1.55}
+  .sys-card p{margin:6px 0 0;font-size:.89rem;color:var(--ink-muted);line-height:1.55}
   .toolchain{
     margin-top:14px;
     font-family:"IBM Plex Mono",monospace;
@@ -440,7 +499,7 @@
     padding:3px 8px;border:1px solid var(--rule-strong);border-radius:100px;
     color:var(--graphite);width:max-content;
   }
-  .chip.live{color:var(--live);border-color:#B4CBBB}
+  .chip.live{color:var(--live);border-color:var(--live-border)}
   .chip.live::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--live)}
 
   .role h3{
@@ -457,7 +516,7 @@
     font-size:11px;letter-spacing:.06em;text-transform:uppercase;
     color:var(--graphite);margin-top:5px;font-weight:400;
   }
-  .role .lede{margin:10px 0 0;font-size:.96rem;color:#2E353C;max-width:66ch}
+  .role .lede{margin:10px 0 0;font-size:.96rem;color:var(--ink-soft);max-width:66ch}
 
   .stack{
     display:flex;flex-wrap:wrap;gap:5px;
@@ -467,16 +526,16 @@
   .stack li{
     font-family:"IBM Plex Mono",monospace;
     font-size:10.5px;letter-spacing:.03em;
-    color:#2B3238;
-    background:#EDEFE9;
-    border:1px solid #E2E5DD;
+    color:var(--ink-soft);
+    background:var(--surface);
+    border:1px solid var(--surface-border);
     padding:2px 7px;border-radius:3px;
   }
 
   .facts{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:7px;max-width:70ch}
   .facts li{
     position:relative;padding-left:16px;
-    font-size:.93rem;color:#333A42;
+    font-size:.93rem;color:var(--ink-muted);
   }
   .facts li::before{
     content:"";position:absolute;left:0;top:.62em;
@@ -486,7 +545,7 @@
   .facts .mono{
     font-family:"IBM Plex Mono",monospace;
     font-size:.86em;color:var(--ink);
-    background:#EDEFE9;border:1px solid #E2E5DD;
+    background:var(--surface);border:1px solid var(--surface-border);
     padding:1px 5px;border-radius:3px;
   }
 
@@ -521,7 +580,7 @@
     padding:9px 14px 9px 0;
     border-bottom:1px solid var(--rule);
     vertical-align:top;
-    color:#333A42;
+    color:var(--ink-muted);
   }
   .tbl td:first-child{color:var(--ink);font-weight:500;width:30%}
   .tbl td:last-child{width:20%}
@@ -551,7 +610,7 @@
   .product{
     position:relative;
     padding:14px 16px 16px;
-    background:rgba(255,255,255,.45);
+    background:var(--surface-glass);
     border:1px solid var(--rule);
     border-radius:3px;
   }
@@ -598,7 +657,7 @@
     padding-left:14px;
     border-left:1px dashed var(--rule-strong);
     font-size:.93rem;
-    color:#2E353C;
+    color:var(--ink-soft);
     max-width:68ch;
   }
   .product .stack{margin-top:10px}
@@ -607,7 +666,7 @@
   .product-desc .mono{
     font-family:"IBM Plex Mono",monospace;
     font-size:.86em;color:var(--ink);
-    background:#EDEFE9;border:1px solid #E2E5DD;
+    background:var(--surface);border:1px solid var(--surface-border);
     padding:1px 5px;border-radius:3px;
   }
   .g-h{
@@ -617,7 +676,7 @@
   }
   .g-note{
     margin:14px 0 0;padding-left:12px;border-left:2px solid var(--accent);
-    color:#333A42;font-size:.9rem;max-width:66ch;
+    color:var(--ink-muted);font-size:.9rem;max-width:66ch;
   }
   .p-block-label{
     margin:12px 0 6px;
@@ -636,7 +695,7 @@
   }
   .impact .p-block-label{margin:0 0 6px}
   .impact .facts{margin:0}
-  .impact .facts li{font-size:.9rem;color:#222830}
+  .impact .facts li{font-size:.9rem;color:var(--ink-impact)}
   .impact .facts li::before{background:var(--accent)}
 
   /* ── footer ──────────────────────────────────────────── */
@@ -691,7 +750,7 @@
   @page{size:A4;margin:14mm 12mm}
 
   @media print{
-    :root{--paper:#fff;--ink:#000;--graphite:#333;--rule:#C4C4C4;--rule-strong:#999;--accent:#000;--accent-tint:#F0F0F0;--live:#000;--closed:#555}
+    :root,[data-theme="dark"]{--paper:#fff;--ink:#000;--ink-soft:#222;--ink-muted:#222;--ink-impact:#000;--graphite:#333;--rule:#C4C4C4;--rule-strong:#999;--accent:#000;--accent-tint:#F0F0F0;--live:#000;--live-border:#999;--closed:#555;--surface:#F4F4F4;--surface-border:#DDD;--surface-glass:#fff;--portrait-bg:#eee;--bar-closed:#ccc;--bar-closed-ink:#222}
     body{font-size:10.2pt;line-height:1.4}
     .wrap{width:auto;margin:0;padding:0}
     .hero{grid-template-columns:minmax(0,1fr) 150px;gap:20px}
@@ -826,7 +885,7 @@
       <div class="hero-copy">
         <h1><span>Azharuddin</span> <span class="surname">Arrosis</span></h1>
 
-        <p class="thesis">
+        <p class="thesis" data-i18n="hero.thesis">
           Azharuddin Arrosis — senior software engineer in Gresik, Indonesia. I build production
           systems with AI as a partner I direct, not autocomplete I lean on: agent rosters, written
           workflows, and gates that hold. Ten years shipping e-commerce at production scale, from a
@@ -855,40 +914,47 @@
 
     <dl class="meta">
       <div>
-        <dt class="k">Role</dt>
+        <dt class="k" data-i18n="meta.role.k">Role</dt>
         <dd class="v">Senior Software Engineer<br />AI-augmented · Go · TypeScript</dd>
       </div>
       <div>
-        <dt class="k">Based</dt>
-        <dd class="v">Gresik, East Java, Indonesia<br />Remote, GMT+7</dd>
+        <dt class="k" data-i18n="meta.based.k">Based</dt>
+        <dd class="v" data-i18n="meta.based.v">Gresik, East Java, Indonesia<br />Remote, GMT+7</dd>
       </div>
       <div>
-        <dt class="k">Status</dt>
-        <dd class="v">3 concurrent engagements<br />TBS · eDOT · SISI</dd>
+        <dt class="k" data-i18n="meta.status.k">Status</dt>
+        <dd class="v" data-i18n="meta.status.v">3 concurrent engagements<br />TBS · eDOT · SISI</dd>
       </div>
       <div>
-        <dt class="k">Contact</dt>
+        <dt class="k" data-i18n="meta.contact.k">Contact</dt>
         <dd class="v"><a href="mailto:azharoce@gmail.com">azharoce@gmail.com</a><br /><a href="https://www.linkedin.com/in/azharoce" rel="me">linkedin.com/in/azharoce</a></dd>
       </div>
     </dl>
 
     <nav class="jump" aria-label="Sections">
       <div class="jump-links">
-        <a href="#tracks"><span>01</span>Tracks</a>
-        <a href="#workflow"><span>02</span>Method</a>
-        <a href="#experience"><span>03</span>Experience</a>
-        <a href="#contact"><span>04</span>Contact</a>
+        <a href="#tracks" data-i18n="nav.tracks"><span>01</span>Tracks</a>
+        <a href="#workflow" data-i18n="nav.method"><span>02</span>Method</a>
+        <a href="#experience" data-i18n="nav.experience"><span>03</span>Experience</a>
+        <a href="#contact" data-i18n="nav.contact"><span>04</span>Contact</a>
       </div>
-      <button type="button" class="print-btn" onclick="window.print()">Print / PDF</button>
+      <div class="jump-actions">
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" class="ctrl-btn" data-lang-btn="en" aria-pressed="true">EN</button>
+          <button type="button" class="ctrl-btn" data-lang-btn="id" aria-pressed="false">ID</button>
+        </div>
+        <button type="button" class="ctrl-btn theme-btn" id="theme-toggle" aria-pressed="false" aria-label="Toggle dark mode">Dark</button>
+        <button type="button" class="print-btn" data-i18n="nav.print" onclick="window.print()">Print / PDF</button>
+      </div>
     </nav>
   </header>
 
   <!-- ─────────────────────────────────────────────── 01 -->
   <section id="tracks">
     <div class="head">
-      <div class="id">01 — Tracks</div>
-      <h2>Ten years, three of them concurrent</h2>
-      <p>Each bar is a real engagement. Two of them overlapped in 2026 — that overlap is the point, not an accident of formatting.</p>
+      <div class="id" data-i18n="tracks.id">01 — Tracks</div>
+      <h2 data-i18n="tracks.h2">Ten years, three of them concurrent</h2>
+      <p data-i18n="tracks.p">Each bar is a real engagement. Two of them overlapped in 2026 — that overlap is the point, not an accident of formatting.</p>
     </div>
 
     <div class="tracks" id="track-board">
@@ -901,9 +967,9 @@
       </div>
 
       <div class="lane">
-        <div class="who">Twin Brother Studio<small>Founder &amp; owner</small><span class="mobile-range">2020 → present</span></div>
+        <div class="who">Twin Brother Studio<small data-i18n="tracks.tbs.sub">Founder &amp; owner</small><span class="mobile-range" data-i18n="tracks.tbs.range">2020 → present</span></div>
         <div class="bar-area">
-          <div class="bar is-live" style="grid-column:5 / 12"><span>Studio · own clients</span></div>
+          <div class="bar is-live" style="grid-column:5 / 12"><span data-i18n="tracks.tbs.bar">Studio · own clients</span></div>
         </div>
       </div>
 
@@ -915,22 +981,22 @@
       </div>
 
       <div class="lane">
-        <div class="who">PT. SISI<small>Two tours</small><span class="mobile-range">2017 → 2018 · Aug 2026 → present</span></div>
+        <div class="who">PT. SISI<small data-i18n="tracks.sisi.sub">Two tours</small><span class="mobile-range" data-i18n="tracks.sisi.range">2017 → 2018 · Aug 2026 → present</span></div>
         <div class="bar-area">
-          <div class="bar is-closed is-split" style="grid-column:2 / 4"><span>First tour</span></div>
-          <div class="bar is-live" style="grid-column:11 / 12"><span>Return</span></div>
+          <div class="bar is-closed is-split" style="grid-column:2 / 4"><span data-i18n="tracks.sisi.bar1">First tour</span></div>
+          <div class="bar is-live" style="grid-column:11 / 12"><span data-i18n="tracks.sisi.bar2">Return</span></div>
         </div>
       </div>
 
       <div class="lane">
-        <div class="who">eDOT<small>eSuite eProcurement</small><span class="mobile-range">Sept 2026 → present</span></div>
+        <div class="who">eDOT<small>eSuite eProcurement</small><span class="mobile-range" data-i18n="tracks.edot.range">Sept 2026 → present</span></div>
         <div class="bar-area">
           <div class="bar is-live" style="grid-column:11 / 12"><span>eSuite</span></div>
         </div>
       </div>
 
       <div class="lane">
-        <div class="who">Bandung Techno Park (BTP)<small>First job</small><span class="mobile-range">2016 → 2017</span></div>
+        <div class="who">Bandung Techno Park (BTP)<small data-i18n="tracks.btp.sub">First job</small><span class="mobile-range">2016 → 2017</span></div>
         <div class="bar-area">
           <div class="bar is-closed" style="grid-column:1 / 3"><span>Web developer</span></div>
         </div>
@@ -941,17 +1007,17 @@
   <!-- ─────────────────────────────────────────────── 02 -->
   <section id="workflow">
     <div class="head">
-      <div class="id">02 — Method</div>
-      <h2>The delivery pipeline I run on every feature</h2>
-      <p>PRD to merged MR. Each stage leaves an artifact on disk, so the next session resumes from the last decision instead of re-reading the repo.</p>
+      <div class="id" data-i18n="wf.id">02 — Method</div>
+      <h2 data-i18n="wf.h2">The delivery pipeline I run on every feature</h2>
+      <p data-i18n="wf.p">PRD to merged MR. Each stage leaves an artifact on disk, so the next session resumes from the last decision instead of re-reading the repo.</p>
     </div>
 
     <div class="pipeline">
       <div class="stage">
         <div class="n">01</div>
         <div>
-          <h3>PRD intake — a binary gate</h3>
-          <p>The PRD is pulled from the tracker or the wiki and checked against a six-point completeness list. READY, or NOT READY and the pipeline stops and hands the open questions back to the PM. No guessing past a vague spec.</p>
+          <h3 data-i18n="wf.s1.h3">PRD intake — a binary gate</h3>
+          <p data-i18n="wf.s1.p">The PRD is pulled from the tracker or the wiki and checked against a six-point completeness list. READY, or NOT READY and the pipeline stops and hands the open questions back to the PM. No guessing past a vague spec.</p>
         </div>
         <div class="art"><b>Output</b>prd-verify-report.md<br />prd-questions.md</div>
       </div>
@@ -959,8 +1025,8 @@
       <div class="stage">
         <div class="n">02</div>
         <div>
-          <h3>Upstream — plan before code</h3>
-          <p>Context bundle from both repo sides, the PRD, design system and Figma. Decisions locked with the alternative that was rejected. Task tree sized into waves. Scenarios catalogued before a single test exists.</p>
+          <h3 data-i18n="wf.s2.h3">Upstream — plan before code</h3>
+          <p data-i18n="wf.s2.p">Context bundle from both repo sides, the PRD, design system and Figma. Decisions locked with the alternative that was rejected. Task tree sized into waves. Scenarios catalogued before a single test exists.</p>
         </div>
         <div class="art"><b>Output</b>PLAN.md · TASK.md<br />SCENARIO.md · INTEGRATION_SCENARIO.md</div>
       </div>
@@ -968,8 +1034,8 @@
       <div class="stage">
         <div class="n">03</div>
         <div>
-          <h3>Downstream — three execution modes</h3>
-          <p>Bundle (one agent end-to-end), direct (sequential in the main session), or parallel (agents in separate git worktrees, capped at three concurrent so branches never collide).</p>
+          <h3 data-i18n="wf.s3.h3">Downstream — three execution modes</h3>
+          <p data-i18n="wf.s3.p">Bundle (one agent end-to-end), direct (sequential in the main session), or parallel (agents in separate git worktrees, capped at three concurrent so branches never collide).</p>
         </div>
         <div class="art"><b>Output</b>branches · commits<br />one worktree per ticket</div>
       </div>
@@ -977,8 +1043,8 @@
       <div class="stage">
         <div class="n">04</div>
         <div>
-          <h3>Test cases with evidence</h3>
-          <p>Unit coverage tiered by domain sensitivity — 80 / 90 / 95 — because procurement state transitions deserve more than a settings page. Then endpoint tests against the API spec, E2E in Maestro and Playwright, and a live browser walk for what unit tests structurally cannot catch.</p>
+          <h3 data-i18n="wf.s4.h3">Test cases with evidence</h3>
+          <p data-i18n="wf.s4.p">Unit coverage tiered by domain sensitivity — 80 / 90 / 95 — because procurement state transitions deserve more than a settings page. Then endpoint tests against the API spec, E2E in Maestro and Playwright, and a live browser walk for what unit tests structurally cannot catch.</p>
         </div>
         <div class="art"><b>Output</b>test suites · evidence per row<br />“Pass” with no evidence isn't a pass</div>
       </div>
@@ -986,8 +1052,8 @@
       <div class="stage">
         <div class="n">05</div>
         <div>
-          <h3>Gates before merge</h3>
-          <p>Sonar KPI ≥ 90 scored on the diff only. Semgrep and Gitleaks before push. AI review threads resolved. Types, tests and lint green; race detector and regenerated swagger on the backend.</p>
+          <h3 data-i18n="wf.s5.h3">Gates before merge</h3>
+          <p data-i18n="wf.s5.p">Sonar KPI ≥ 90 scored on the diff only. Semgrep and Gitleaks before push. AI review threads resolved. Types, tests and lint green; race detector and regenerated swagger on the backend.</p>
         </div>
         <div class="art"><b>Output</b>review report<br />blast radius + flag-off cost, in writing</div>
       </div>
@@ -995,8 +1061,8 @@
       <div class="stage">
         <div class="n">06</div>
         <div>
-          <h3>State follows the MR</h3>
-          <p>Draft → Ready to Review → merged → Ready to Test → QA → Done. Code that's done but mis-stated loses its story points, so keeping the tracker honest is a rule, not a habit.</p>
+          <h3 data-i18n="wf.s6.h3">State follows the MR</h3>
+          <p data-i18n="wf.s6.p">Draft → Ready to Review → merged → Ready to Test → QA → Done. Code that's done but mis-stated loses its story points, so keeping the tracker honest is a rule, not a habit.</p>
         </div>
         <div class="art"><b>Output</b>ticket state · logwork entry<br />with a “Next” line</div>
       </div>
@@ -1004,27 +1070,27 @@
 
     <div class="rules">
       <ul>
-        <li><strong>1 repo + 1 target branch = 1 MR.</strong> One commit per ticket, so any ticket reverts alone.</li>
-        <li><strong>Shared-infrastructure check before code.</strong> If a feature hangs a breaker, cache or retry budget on something live features already use, blast radius and the cost of shipping with the flag off get answered first.</li>
-        <li><strong>Locked decisions keep their reason.</strong> Each one records the alternative that was rejected, so an agent can't quietly drift back to the cheaper option mid-implementation.</li>
+        <li data-i18n="wf.r1"><strong>1 repo + 1 target branch = 1 MR.</strong> One commit per ticket, so any ticket reverts alone.</li>
+        <li data-i18n="wf.r2"><strong>Shared-infrastructure check before code.</strong> If a feature hangs a breaker, cache or retry budget on something live features already use, blast radius and the cost of shipping with the flag off get answered first.</li>
+        <li data-i18n="wf.r3"><strong>Locked decisions keep their reason.</strong> Each one records the alternative that was rejected, so an agent can't quietly drift back to the cheaper option mid-implementation.</li>
       </ul>
     </div>
 
     <div class="systems">
       <div class="sys-card">
-        <div class="k">Implementation 01</div>
-        <h4>Domain squad · 15 agents</h4>
-        <p>Enterprise ERP parallelized by business module: PM/orchestrator, principal architect, IAM, procurement, warehouse, finance, assets, sales, production, frontend, DevOps, QA and UI/UX over Protobuf contracts.</p>
+        <div class="k" data-i18n="wf.sys1.k">Implementation 01</div>
+        <h4 data-i18n="wf.sys1.h4">Domain squad · 15 agents</h4>
+        <p data-i18n="wf.sys1.p">Enterprise ERP parallelized by business module: PM/orchestrator, principal architect, IAM, procurement, warehouse, finance, assets, sales, production, frontend, DevOps, QA and UI/UX over Protobuf contracts.</p>
       </div>
       <div class="sys-card">
-        <div class="k">Implementation 02</div>
-        <h4>Reusable kit · any repo</h4>
-        <p>Stack-agnostic orchestrator, backend, frontend and QA kit with role definitions, definition-of-done and anti-patterns, shipped with presets for Laravel + React.</p>
+        <div class="k" data-i18n="wf.sys2.k">Implementation 02</div>
+        <h4 data-i18n="wf.sys2.h4">Reusable kit · any repo</h4>
+        <p data-i18n="wf.sys2.p">Stack-agnostic orchestrator, backend, frontend and QA kit with role definitions, definition-of-done and anti-patterns, shipped with presets for Laravel + React.</p>
       </div>
       <div class="sys-card">
-        <div class="k">Implementation 03</div>
-        <h4>Token &amp; memory standard</h4>
-        <p>Slim tool schemas, on-demand MCP loading and a cross-session WORKLOG discipline so every session resumes from the last decision instead of re-reading the repo.</p>
+        <div class="k" data-i18n="wf.sys3.k">Implementation 03</div>
+        <h4 data-i18n="wf.sys3.h4">Token &amp; memory standard</h4>
+        <p data-i18n="wf.sys3.p">Slim tool schemas, on-demand MCP loading and a cross-session WORKLOG discipline so every session resumes from the last decision instead of re-reading the repo.</p>
       </div>
     </div>
     <p class="toolchain"><b>Toolchain</b>opencode · Claude Code · Antigravity · gemini-cli · Pi · MCP (context7, OpenProject, Figma) · YouTrack · Plane · Jira</p>
@@ -1033,21 +1099,21 @@
   <!-- ─────────────────────────────────────────────── 03 -->
   <section id="experience">
     <div class="head">
-      <div class="id">03 — Experience</div>
-      <h2>Experience — where the work happened, and what shipped</h2>
-      <p>Eight engagements, newest first. Each company, studio, or freelance engagement holds its products, what was built there, and the impact it delivered.</p>
+      <div class="id" data-i18n="exp.id">03 — Experience</div>
+      <h2 data-i18n="exp.h2">Experience — where the work happened, and what shipped</h2>
+      <p data-i18n="exp.p">Eight engagements, newest first. Each company, studio, or freelance engagement holds its products, what was built there, and the impact it delivered.</p>
     </div>
 
     <!-- 1. eDOT -->
     <article class="role reveal">
       <div class="stamp">
         <span class="years">Sept 2026 — Present</span>
-        <span class="chip live">Active</span>
-        <span class="kind-tag">Company</span>
+        <span class="chip live" data-i18n="ui.active">Active</span>
+        <span class="kind-tag" data-i18n="ui.company">Company</span>
       </div>
       <div class="body">
         <h3>AI-Augmented Engineer <span class="org">PT Elektronik Distribusi Otomatisasi Terkemuka (eDOT)</span></h3>
-        <p class="lede">Multi-module enterprise procurement for a national EDI company. Procurement, supply, QSR and finance each live as their own Go service with their own Next.js app on top.</p>
+        <p class="lede" data-i18n="exp.edot.lede">Multi-module enterprise procurement for a national EDI company. Procurement, supply, QSR and finance each live as their own Go service with their own Next.js app on top.</p>
 
         <div class="products">
           <div class="product">
@@ -1055,17 +1121,17 @@
               <h4 class="product-title">eSuite eProcurement</h4>
               <span class="product-meta">2026 — present · 10 shipped areas</span>
             </div>
-            <p class="product-desc">Enterprise procurement suite across Go hexagonal microservices and Next.js frontends, with template-driven notifications, saved views, and no-code document automation.</p>
+            <p class="product-desc" data-i18n="exp.edot.desc">Enterprise procurement suite across Go hexagonal microservices and Next.js frontends, with template-driven notifications, saved views, and no-code document automation.</p>
             <ul class="stack">
               <li>Go</li><li>hexagonal</li><li>Fiber</li><li>gRPC</li><li>Protobuf</li><li>MongoDB</li><li>Redis</li><li>RabbitMQ</li><li>OpenTelemetry</li><li>Next.js</li><li>React</li><li>Turborepo</li><li>TanStack Query</li><li>Vitest</li><li>Playwright</li><li>SonarQube</li>
             </ul>
-            <div class="p-block-label">What was built</div>
+            <div class="p-block-label" data-i18n="ui.built">What was built</div>
             <ul class="facts">
               <li><b>Process Automator</b> — no-code automation builder for procurement documents: triggers, ordered steps, and a Send Notification action, flag-gated per company with activity diff and per-run execution history.</li>
               <li><b>Notification pipeline &amp; Custom Views</b> — template-driven email per document type; saved grids across ten modules; Purchase Order &amp; PO Changes with multi-column search, readable statuses, pinned actions, and Figma-matched tables.</li>
             </ul>
             <div class="impact">
-              <div class="p-block-label">Impact</div>
+              <div class="p-block-label" data-i18n="ui.impact">Impact</div>
               <ul class="facts">
                 <li>Flag-gated no-code automation ships dark per company with full auditability (activity diff + execution history).</li>
                 <li>Hard 3-second ceiling on Notification Engine calls keeps slow template renders from holding procurement requests open.</li>
@@ -1073,7 +1139,7 @@
               </ul>
             </div>
             <details>
-              <summary>Build detail</summary>
+              <summary data-i18n="ui.detail">Build detail</summary>
               <table class="tbl keep">
                 <tbody>
                   <tr><td>Backend</td><td>Go · hexagonal (ports &amp; adapters) · Fiber v2 · gRPC + Protocol Buffers</td></tr>
@@ -1113,12 +1179,12 @@
     <article class="role reveal">
       <div class="stamp">
         <span class="years">Aug 2026 — Present</span>
-        <span class="chip live">Active</span>
-        <span class="kind-tag">Company</span>
+        <span class="chip live" data-i18n="ui.active">Active</span>
+        <span class="kind-tag" data-i18n="ui.company">Company</span>
       </div>
       <div class="body">
         <h3>Software Engineer <span class="org">PT. Sinergi Informatika Semen Indonesia (SISI) · Return</span></h3>
-        <p class="lede">Returned to SISI for state-owned enterprise procurement delivery, building BUMN tender preparation, document generation, and collaborative authoring workflows.</p>
+        <p class="lede" data-i18n="exp.sisi2.lede">Returned to SISI for state-owned enterprise procurement delivery, building BUMN tender preparation, document generation, and collaborative authoring workflows.</p>
 
         <div class="products">
           <div class="product">
@@ -1126,17 +1192,17 @@
               <h4 class="product-title">Peruri E-Procurement</h4>
               <span class="product-meta">2026 — present · 1 platform · 6 areas</span>
             </div>
-            <p class="product-desc">End-to-end e-procurement platform for Peruri: KKPK/D tender preparation gates, automated PDF and spreadsheet engines with QR verification, rich authoring, and live updates.</p>
+            <p class="product-desc" data-i18n="exp.sisi2.desc">End-to-end e-procurement platform for Peruri: KKPK/D tender preparation gates, automated PDF and spreadsheet engines with QR verification, rich authoring, and live updates.</p>
             <ul class="stack">
               <li>Laravel</li><li>React</li><li>PostgreSQL</li><li>spatie</li><li>Dompdf</li><li>Laravel Excel</li><li>CKEditor 5</li><li>Handsontable</li><li>Pusher</li><li>Tolgee</li>
             </ul>
-            <div class="p-block-label">What was built</div>
+            <div class="p-block-label" data-i18n="ui.built">What was built</div>
             <ul class="facts">
               <li><b>Procurement preparation &amp; authoring</b> — tender preparation flows including the KKPK/D document path, collaborative rich authoring (CKEditor 5), and spreadsheet-style tabular entry (Handsontable).</li>
               <li><b>Document engine &amp; platform</b> — generated PDFs, spreadsheet exports, QR verification, uploaded supplier file parsing, RBAC via spatie/PostgreSQL, realtime updates (Pusher), and live i18n (Tolgee).</li>
             </ul>
             <div class="impact">
-              <div class="p-block-label">Impact</div>
+              <div class="p-block-label" data-i18n="ui.impact">Impact</div>
               <ul class="facts">
                 <li>Enforces complete and verified tender preparation (including KKPK/D) before any tender is published.</li>
                 <li>Automates PDF/spreadsheet generation with QR verification and supplier file parsing, replacing manual document checks.</li>
@@ -1144,7 +1210,7 @@
               </ul>
             </div>
             <details>
-              <summary>Build detail</summary>
+              <summary data-i18n="ui.detail">Build detail</summary>
               <table class="tbl keep">
                 <tbody>
                   <tr><td>Backend</td><td>Laravel · REST endpoints · tender preparation &amp; KKPK/D validation flows</td></tr>
@@ -1178,12 +1244,12 @@
     <article class="role reveal">
       <div class="stamp">
         <span class="years">2020 — Present</span>
-        <span class="chip live">Active</span>
-        <span class="kind-tag">Self-host · Studio</span>
+        <span class="chip live" data-i18n="ui.active">Active</span>
+        <span class="kind-tag" data-i18n="ui.studio">Self-host · Studio</span>
       </div>
       <div class="body">
         <h3>Founder &amp; Owner <span class="org">Twin Brother Studio</span></h3>
-        <p class="lede">My own studio. Every client since 2020 I found on my own — I take the requirement, write the spec, decide the architecture and ship. Client work plus in-house products.</p>
+        <p class="lede" data-i18n="exp.tbs.lede">My own studio. Every client since 2020 I found on my own — I take the requirement, write the spec, decide the architecture and ship. Client work plus in-house products.</p>
 
         <div class="products">
           <!-- Product 1: TBS ERP -->
@@ -1192,18 +1258,18 @@
               <h4 class="product-title">TBS ERP</h4>
               <span class="product-meta">2024 — present · 6 repositories · 15 feature areas</span>
             </div>
-            <p class="product-desc">Enterprise Purchase-to-Pay and multi-module ERP across six repositories. Authored the ERP core service and the IAM service, plus the Protobuf contracts and API gateway the other services build against.</p>
+            <p class="product-desc" data-i18n="exp.tbs.erp.desc">Enterprise Purchase-to-Pay and multi-module ERP across six repositories. Authored the ERP core service and the IAM service, plus the Protobuf contracts and API gateway the other services build against.</p>
             <ul class="stack">
               <li>Go</li><li>Fiber</li><li>gRPC</li><li>grpc-gateway</li><li>PostgreSQL</li><li>Redis</li><li>RabbitMQ</li><li>JWT Ed25519</li><li>Nuxt 4</li><li>Vue 3</li><li>TypeScript</li><li>Tailwind</li><li>Docker</li><li>K3s</li><li>SonarQube</li>
             </ul>
-            <div class="p-block-label">What was built</div>
+            <div class="p-block-label" data-i18n="ui.built">What was built</div>
             <ul class="facts">
               <li><b>Procurement — requisition to payment.</b> PR with items and delivery schedules → PO, including a PO raised straight from a BAHP award → amendment with a stated reason and a delta view → three-way match across goods receipt, invoice and PO. Blanket orders with allocation, RFI questionnaires scored by weight and shortlisted into RFQ in one click, and purchase returns.</li>
               <li><b>Vendors &amp; IAM.</b> Vendor onboarding workflow with self-service portal (tenders, quotations, invoices, payment tracker); multi-tenant IAM with schema provisioning, company hierarchy, module subscriptions, per-user privilege overrides, and an approval engine with ANY_ONE / ALL / N_OF_M consensus plus PLT delegation.</li>
               <li><b>Logistics, finance and assets.</b> Item/SKU catalog, warehouses, goods receipt (LPB), stock card, transfers, dispatches, stock opname and QC quarantine; COA → journal → general ledger → trial balance, AP/AR, cash budget, bank reconciliation, employee loans, fixed assets and heavy-equipment fleet.</li>
             </ul>
             <div class="impact">
-              <div class="p-block-label">Impact</div>
+              <div class="p-block-label" data-i18n="ui.impact">Impact</div>
               <ul class="facts">
                 <li>Provisional credit limits block POs before vendor paperwork is complete, preventing unauthorized spend.</li>
                 <li>Three-way match with tolerance rules, separation-of-duties (SoD) checks, and full audit trails enforce financial control across money-moving modules.</li>
@@ -1211,7 +1277,7 @@
               </ul>
             </div>
             <details>
-              <summary>Build detail</summary>
+              <summary data-i18n="ui.detail">Build detail</summary>
               <table class="tbl">
                 <tbody>
                   <tr><td>Repos</td><td>Workspace orchestrator · API gateway · IAM service · ERP core · Protobuf contracts · Nuxt frontend</td></tr>
@@ -1256,19 +1322,19 @@
               <h4 class="product-title">SAJI — restaurant POS &amp; inventory</h4>
               <span class="product-meta">2025 — present · 20+ branches · offline-first</span>
             </div>
-            <p class="product-desc">Offline-first restaurant POS, kitchen display, waiter handheld, floor plan, QR self-order, and multi-warehouse inventory with append-only stock ledger.</p>
+            <p class="product-desc" data-i18n="exp.tbs.saji.desc">Offline-first restaurant POS, kitchen display, waiter handheld, floor plan, QR self-order, and multi-warehouse inventory with append-only stock ledger.</p>
             <ul class="stack">
               <li>Laravel 12 (PHP 8.4)</li><li>PostgreSQL 16</li><li>React 18 PWA</li><li>Sanctum</li><li>spatie</li><li>Laravel Reverb</li><li>Redis</li><li>Horizon</li><li>Dexie (IndexedDB)</li><li>Pest</li><li>Playwright</li>
             </ul>
             <div class="impact">
-              <div class="p-block-label">Impact</div>
+              <div class="p-block-label" data-i18n="ui.impact">Impact</div>
               <ul class="facts">
                 <li>Keeps 20+ branches taking orders and printing receipts when internet drops via Service Worker + IndexedDB outbox and sync diagnostics.</li>
                 <li>Prevents unauthorized voids and discounts via role-scoped manager PINs, while an append-only mutation ledger preserves full inventory traceability.</li>
               </ul>
             </div>
             <details>
-              <summary>Build detail</summary>
+              <summary data-i18n="ui.detail">Build detail</summary>
               <table class="tbl keep">
                 <tbody>
                   <tr><td>Backend</td><td>Laravel 12 (PHP 8.4) modular monolith</td></tr>
@@ -1315,12 +1381,12 @@
     <article class="role reveal">
       <div class="stamp">
         <span class="years">2023</span>
-        <span class="chip">Closed</span>
-        <span class="kind-tag">Freelance</span>
+        <span class="chip" data-i18n="ui.closed">Closed</span>
+        <span class="kind-tag" data-i18n="ui.freelance">Freelance</span>
       </div>
       <div class="body">
         <h3>Full-Stack Engineer <span class="org">Comodo Tech</span></h3>
-        <p class="lede">End-to-end cross-border commerce platform for marine commodities, covering storefront, backoffice CMS, and multi-currency exchange pricing.</p>
+        <p class="lede" data-i18n="exp.comodo.lede">End-to-end cross-border commerce platform for marine commodities, covering storefront, backoffice CMS, and multi-currency exchange pricing.</p>
 
         <div class="products">
           <div class="product">
@@ -1328,18 +1394,18 @@
               <h4 class="product-title">Cross-border Marine Commerce</h4>
               <span class="product-meta">2023 · 3 feature areas</span>
             </div>
-            <p class="product-desc">Go + Next.js for marine commodities: storefront with search, cart, checkout and tracking; CMS for products, packages, orders → invoice, customers and admin users, with a currency and exchange-rate master behind cross-border pricing.</p>
+            <p class="product-desc" data-i18n="exp.comodo.desc">Go + Next.js for marine commodities: storefront with search, cart, checkout and tracking; CMS for products, packages, orders → invoice, customers and admin users, with a currency and exchange-rate master behind cross-border pricing.</p>
             <ul class="stack">
               <li>Go</li><li>Next.js</li>
             </ul>
             <div class="impact">
-              <div class="p-block-label">Impact</div>
+              <div class="p-block-label" data-i18n="ui.impact">Impact</div>
               <ul class="facts">
                 <li>Unified storefront and backoffice CMS with automated currency and exchange-rate handling for cross-border marine commodity pricing.</li>
               </ul>
             </div>
             <details>
-              <summary>Build detail</summary>
+              <summary data-i18n="ui.detail">Build detail</summary>
               <table class="tbl keep">
                 <tbody>
                   <tr><td>Backend</td><td>Go · products, packages, orders → invoice, customers, admin users, currency &amp; exchange-rate master</td></tr>
@@ -1367,12 +1433,12 @@
     <article class="role reveal">
       <div class="stamp">
         <span class="years">2022 — 2023</span>
-        <span class="chip">Closed</span>
-        <span class="kind-tag">Freelance</span>
+        <span class="chip" data-i18n="ui.closed">Closed</span>
+        <span class="kind-tag" data-i18n="ui.freelance">Freelance</span>
       </div>
       <div class="body">
         <h3>Software Engineer <span class="org">Astra International — SO Imam Bonjol</span></h3>
-        <p class="lede">Promo event monitoring application linking proposal submission, tiered approvals, per-point budget tracking, and live geographic execution.</p>
+        <p class="lede" data-i18n="exp.astra.lede">Promo event monitoring application linking proposal submission, tiered approvals, per-point budget tracking, and live geographic execution.</p>
 
         <div class="products">
           <div class="product">
@@ -1380,15 +1446,15 @@
               <h4 class="product-title">Promo Event Monitoring</h4>
               <span class="product-meta">2022 — 2023 · 2 feature areas</span>
             </div>
-            <p class="product-desc">Submission → approval → execution, with the budget attached to each promo point, so planned versus realised spend per point sits next to a live map of where the events are.</p>
+            <p class="product-desc" data-i18n="exp.astra.desc">Submission → approval → execution, with the budget attached to each promo point, so planned versus realised spend per point sits next to a live map of where the events are.</p>
             <div class="impact">
-              <div class="p-block-label">Impact</div>
+              <div class="p-block-label" data-i18n="ui.impact">Impact</div>
               <ul class="facts">
                 <li>Gave teams real-time visibility of planned vs. realised spend per promo point alongside geographic execution on a live map.</li>
               </ul>
             </div>
             <details>
-              <summary>Build detail</summary>
+              <summary data-i18n="ui.detail">Build detail</summary>
               <table class="tbl keep">
                 <tbody>
                   <tr><td>Workflow</td><td>Event proposal submission per promo point → tiered approval → execution</td></tr>
@@ -1415,12 +1481,12 @@
     <article class="role reveal">
       <div class="stamp">
         <span class="years">2018 — Jul 2026</span>
-        <span class="chip">Closed</span>
-        <span class="kind-tag">Company</span>
+        <span class="chip" data-i18n="ui.closed">Closed</span>
+        <span class="kind-tag" data-i18n="ui.company">Company</span>
       </div>
       <div class="body">
         <h3>Backend Engineer <span class="org">PT. Ming Jaya Sejahtera / Catalyst Tech</span></h3>
-        <p class="lede">One multi-tenant platform, two premium sub-brands: Jamtangan.com and Voila. Started as a PHP (Slim) monolith and was rebuilt, domain by domain, into dozens of independently deployable Go services behind a GraphQL Federation gateway.</p>
+        <p class="lede" data-i18n="exp.mjs.lede">One multi-tenant platform, two premium sub-brands: Jamtangan.com and Voila. Started as a PHP (Slim) monolith and was rebuilt, domain by domain, into dozens of independently deployable Go services behind a GraphQL Federation gateway.</p>
 
         <div class="products">
           <!-- Product 1: Catalyst Multi-tenant Core -->
@@ -1429,23 +1495,23 @@
               <h4 class="product-title">Catalyst Multi-tenant Core &amp; Platform</h4>
               <span class="product-meta">2018 — 2026 · Go microservices · GraphQL Federation</span>
             </div>
-            <p class="product-desc">Shared Go microservices core isolating per-brand payment flows, notification templates, search, marketplace ingestion, and unified stock via <span class="mono">X-Client-Id</span>.</p>
+            <p class="product-desc" data-i18n="exp.mjs.core.desc">Shared Go microservices core isolating per-brand payment flows, notification templates, search, marketplace ingestion, and unified stock via <span class="mono">X-Client-Id</span>.</p>
             <ul class="stack">
               <li>Go 1.13 → 1.24</li><li>GraphQL Federation</li><li>gRPC</li><li>Protobuf</li><li>Elasticsearch</li><li>Typesense</li><li>Redis</li><li>NSQ</li><li>RabbitMQ</li><li>Kubernetes</li><li>Helm</li><li>AWS CodeBuild</li><li>OpenTelemetry</li><li>New Relic</li>
             </ul>
-            <div class="p-block-label">What was built</div>
+            <div class="p-block-label" data-i18n="ui.built">What was built</div>
             <ul class="facts">
               <li><b>Multi-tenant core &amp; commerce.</b> Custom <span class="mono">X-Client-Id</span> routing in Go chi; catalog &amp; search (Elasticsearch, Typesense); marketplace ingestion (Shopee, Tokopedia, Lazada); payments across Midtrans, transfer, e-wallet and COD with refunds and reconciliation.</li>
               <li><b>Platform &amp; SDK.</b> Internal Go SDK (cache, HMAC auth, middleware, encryption), messaging over NSQ and RabbitMQ with Protobuf payloads, Helm on Kubernetes, OpenTelemetry + Prometheus + New Relic.</li>
             </ul>
             <div class="impact">
-              <div class="p-block-label">Impact</div>
+              <div class="p-block-label" data-i18n="ui.impact">Impact</div>
               <ul class="facts">
                 <li>Rebuilt a PHP (Slim) monolith domain by domain into independently deployable Go services behind GraphQL Federation, allowing Jamtangan.com and Voila to share one codebase while isolating per-brand payments, templates, and ERP handlers.</li>
               </ul>
             </div>
             <details>
-              <summary>Build detail</summary>
+              <summary data-i18n="ui.detail">Build detail</summary>
               <table class="tbl">
                 <tbody>
                   <tr><td>Tenancy</td><td>X-Client-Id routing (Go chi) · per-brand payments, templates, ERP handlers</td></tr>
@@ -1469,13 +1535,13 @@
               <li>Elasticsearch</li><li>GraphQL</li><li>POS · Omnichannel</li><li>Backoffice</li>
             </ul>
             <div class="impact">
-              <div class="p-block-label">Impact</div>
+              <div class="p-block-label" data-i18n="ui.impact">Impact</div>
               <ul class="facts">
                 <li>Connected online storefront, flashsale engine, and physical-store POS to one real-time stock and order pipeline.</li>
               </ul>
             </div>
             <details>
-              <summary>Build detail</summary>
+              <summary data-i18n="ui.detail">Build detail</summary>
               <table class="tbl keep">
                 <tbody>
                   <tr><td>Storefront</td><td>Elasticsearch · GraphQL Federation · catalog, PDP, reviews, flashsale engine</td></tr>
@@ -1497,13 +1563,13 @@
               <li>Multi-tenant</li><li>POS</li><li>B2B</li><li>Backoffice</li>
             </ul>
             <div class="impact">
-              <div class="p-block-label">Impact</div>
+              <div class="p-block-label" data-i18n="ui.impact">Impact</div>
               <ul class="facts">
                 <li>Shipped a full second brand (storefront, POS, ops panel, and B2B reseller portal) on the existing multi-tenant engine without duplicating the backend.</li>
               </ul>
             </div>
             <details>
-              <summary>Build detail</summary>
+              <summary data-i18n="ui.detail">Build detail</summary>
               <table class="tbl keep">
                 <tbody>
                   <tr><td>Storefront &amp; POS</td><td>Multi-tenant storefront &amp; per-tenant POS running on the shared Catalyst engine</td></tr>
@@ -1525,13 +1591,13 @@
               <li>React</li><li>RBAC</li><li>Isolation</li><li>Supply chain</li>
             </ul>
             <div class="impact">
-              <div class="p-block-label">Impact</div>
+              <div class="p-block-label" data-i18n="ui.impact">Impact</div>
               <ul class="facts">
                 <li>Unified warehouse, store, marketplace, and channel quotas into one stock service with per-brand ERP handlers and isolated backoffice access.</li>
               </ul>
             </div>
             <details>
-              <summary>Build detail</summary>
+              <summary data-i18n="ui.detail">Build detail</summary>
               <table class="tbl keep">
                 <tbody>
                   <tr><td>Frontend &amp; Auth</td><td>React · Catalyst Backoffice (XMS) · RBAC across brands</td></tr>
@@ -1549,12 +1615,12 @@
     <article class="role reveal">
       <div class="stamp">
         <span class="years">2017 — 2018</span>
-        <span class="chip">Closed</span>
-        <span class="kind-tag">Company</span>
+        <span class="chip" data-i18n="ui.closed">Closed</span>
+        <span class="kind-tag" data-i18n="ui.company">Company</span>
       </div>
       <div class="body">
         <h3>Software Engineer <span class="org">PT. Sinergi Informatika Semen Indonesia (SISI) · First tour</span></h3>
-        <p class="lede">Enterprise internal applications for Indonesia's state-owned cement group, built end to end — schema and API through to the screen, web and mobile. Mostly consolidation work: several small internal tools turned into a few systems people actually used.</p>
+        <p class="lede" data-i18n="exp.sisi1.lede">Enterprise internal applications for Indonesia's state-owned cement group, built end to end — schema and API through to the screen, web and mobile. Mostly consolidation work: several small internal tools turned into a few systems people actually used.</p>
 
         <div class="products">
           <div class="product">
@@ -1567,13 +1633,13 @@
               <li>React Native</li><li>AngularJS</li><li>PHP</li><li>Yii</li><li>CodeIgniter</li><li>MySQL</li><li>EasyUI</li>
             </ul>
             <div class="impact">
-              <div class="p-block-label">Impact</div>
+              <div class="p-block-label" data-i18n="ui.impact">Impact</div>
               <ul class="facts">
                 <li>Consolidated fragmented internal applications into a single unified entry point and single login across web and mobile.</li>
               </ul>
             </div>
             <details>
-              <summary>Build detail</summary>
+              <summary data-i18n="ui.detail">Build detail</summary>
               <table class="tbl keep">
                 <tbody>
                   <tr><td>Frontend</td><td>React Native (mobile layouts built to supplied mockups) · AngularJS (web) · EasyUI admin tables</td></tr>
@@ -1593,13 +1659,13 @@
               <li>PHP</li><li>MySQL</li><li>REST</li>
             </ul>
             <div class="impact">
-              <div class="p-block-label">Impact</div>
+              <div class="p-block-label" data-i18n="ui.impact">Impact</div>
               <ul class="facts">
                 <li>Modernized the internal news portal and exposed REST APIs that other SIG applications could consume.</li>
               </ul>
             </div>
             <details>
-              <summary>Build detail</summary>
+              <summary data-i18n="ui.detail">Build detail</summary>
               <table class="tbl keep">
                 <tbody>
                   <tr><td>Backend &amp; Data</td><td>PHP · MySQL · REST API layered over the legacy system</td></tr>
@@ -1619,13 +1685,13 @@
               <li>PHP</li><li>MySQL</li>
             </ul>
             <div class="impact">
-              <div class="p-block-label">Impact</div>
+              <div class="p-block-label" data-i18n="ui.impact">Impact</div>
               <ul class="facts">
                 <li>Replaced the manual spreadsheet trail for safety, hygiene, and environment reporting with a structured system.</li>
               </ul>
             </div>
             <details>
-              <summary>Build detail</summary>
+              <summary data-i18n="ui.detail">Build detail</summary>
               <table class="tbl keep">
                 <tbody>
                   <tr><td>Stack</td><td>PHP · MySQL</td></tr>
@@ -1645,13 +1711,13 @@
               <li>PHP</li><li>MySQL</li><li>Moodle</li>
             </ul>
             <div class="impact">
-              <div class="p-block-label">Impact</div>
+              <div class="p-block-label" data-i18n="ui.impact">Impact</div>
               <ul class="facts">
                 <li>Centralized course learning materials, partner roles, and migrated eLearning reports into one module.</li>
               </ul>
             </div>
             <details>
-              <summary>Build detail</summary>
+              <summary data-i18n="ui.detail">Build detail</summary>
               <table class="tbl keep">
                 <tbody>
                   <tr><td>Stack</td><td>PHP · MySQL · Moodle integration</td></tr>
@@ -1671,13 +1737,13 @@
               <li>PHP</li><li>Yii</li><li>EasyUI</li><li>REST</li>
             </ul>
             <div class="impact">
-              <div class="p-block-label">Impact</div>
+              <div class="p-block-label" data-i18n="ui.impact">Impact</div>
               <ul class="facts">
                 <li>Connected internal SMIG applications with other SIG systems via shared REST APIs and stabilized HRIS and eLearning operations.</li>
               </ul>
             </div>
             <details>
-              <summary>Build detail</summary>
+              <summary data-i18n="ui.detail">Build detail</summary>
               <table class="tbl keep">
                 <tbody>
                   <tr><td>HRIS</td><td>PHP (Yii) · EasyUI · bug monitoring &amp; fixes on SIG Human Resource Information System</td></tr>
@@ -1694,12 +1760,12 @@
     <article class="role reveal">
       <div class="stamp">
         <span class="years">2016 — 2017</span>
-        <span class="chip">Closed</span>
-        <span class="kind-tag">Company</span>
+        <span class="chip" data-i18n="ui.closed">Closed</span>
+        <span class="kind-tag" data-i18n="ui.company">Company</span>
       </div>
       <div class="body">
         <h3>Web Developer <span class="org">Bandung Techno Park (BTP)</span></h3>
-        <p class="lede">First professional job, at the technology incubator attached to Telkom University. Small web products, two-person projects, deployment by hand.</p>
+        <p class="lede" data-i18n="exp.btp.lede">First professional job, at the technology incubator attached to Telkom University. Small web products, two-person projects, deployment by hand.</p>
 
         <div class="products">
           <div class="product">
@@ -1712,13 +1778,13 @@
               <li>PHP</li><li>CodeIgniter</li><li>MySQL</li><li>jQuery</li>
             </ul>
             <div class="impact">
-              <div class="p-block-label">Impact</div>
+              <div class="p-block-label" data-i18n="ui.impact">Impact</div>
               <ul class="facts">
                 <li>Digitised campus canteen ordering with an end-to-end product catalog, cart, and checkout flow.</li>
               </ul>
             </div>
             <details>
-              <summary>Build detail</summary>
+              <summary data-i18n="ui.detail">Build detail</summary>
               <table class="tbl keep">
                 <tbody>
                   <tr><td>Stack</td><td>PHP · CodeIgniter · MySQL · jQuery</td></tr>
@@ -1738,13 +1804,13 @@
               <li>Moodle</li><li>PHP</li><li>CodeIgniter</li><li>MySQL</li>
             </ul>
             <div class="impact">
-              <div class="p-block-label">Impact</div>
+              <div class="p-block-label" data-i18n="ui.impact">Impact</div>
               <ul class="facts">
                 <li>Enabled admins to monitor learner progress across courses from dedicated reporting modules without opening each course individually.</li>
               </ul>
             </div>
             <details>
-              <summary>Build detail</summary>
+              <summary data-i18n="ui.detail">Build detail</summary>
               <table class="tbl keep">
                 <tbody>
                   <tr><td>Platform</td><td>Moodle · PHP · course structure, enrolment, custom theme &amp; extensions</td></tr>
@@ -1760,10 +1826,10 @@
 
   <!-- ─────────────────────────────────────────────── 04 -->
   <footer id="contact">
-    <div class="fid">04 — Contact</div>
+    <div class="fid" data-i18n="contact.id">04 — Contact</div>
     <div class="fbody">
-      <h2>Open to senior engineering work.</h2>
-      <p class="thesis" style="margin-top:14px;font-size:1rem;">
+      <h2 data-i18n="contact.h2">Open to senior engineering work.</h2>
+      <p class="thesis" data-i18n="contact.p" style="margin-top:14px;font-size:1rem;">
         Currently running three engagements, so I'm selective about what comes next — but if it's
         procurement, ERP or an AI-augmented delivery problem, that's the conversation I want.
       </p>
@@ -1833,6 +1899,191 @@
       delete d.dataset.wasClosed;
     });
   });
+
+  /* ── Theme (Light / Dark) & Language (EN / ID) ───────────────────────── */
+  (function () {
+    var I18N_EN = {};
+    var I18N_ID = {
+      'hero.thesis': 'Azharuddin Arrosis — senior software engineer di Gresik, Indonesia. Saya membangun sistem produksi dengan AI sebagai mitra yang saya arahkan, bukan sekadar pelengkap ketik: tim agen terstruktur, alur kerja tertulis, dan gerbang kualitas yang terjaga. Sepuluh tahun membangun e-commerce skala produksi, dari monolit PHP hingga platform Go multi-tenant. Saat ini: tiga produk berjalan paralel.',
+      'meta.role.k': 'Peran',
+      'meta.based.k': 'Domisili',
+      'meta.based.v': 'Gresik, Jawa Timur, Indonesia<br />Remote, GMT+7',
+      'meta.status.k': 'Status',
+      'meta.status.v': '3 keterlibatan paralel<br />TBS · eDOT · SISI',
+      'meta.contact.k': 'Kontak',
+      'nav.tracks': '<span>01</span>Jejak',
+      'nav.method': '<span>02</span>Metode',
+      'nav.experience': '<span>03</span>Pengalaman',
+      'nav.contact': '<span>04</span>Kontak',
+      'nav.print': 'Cetak / PDF',
+
+      'tracks.id': '01 — Jejak',
+      'tracks.h2': 'Sepuluh tahun, tiga di antaranya paralel',
+      'tracks.p': 'Setiap batang adalah keterlibatan nyata. Dua di antaranya berjalan beririsan pada 2026 — irisan itu memang disengaja, bukan kebetulan format.',
+      'tracks.tbs.sub': 'Pendiri &amp; pemilik',
+      'tracks.tbs.range': '2020 → sekarang',
+      'tracks.tbs.bar': 'Studio · klien sendiri',
+      'tracks.sisi.sub': 'Dua periode',
+      'tracks.sisi.range': '2017 → 2018 · Agu 2026 → sekarang',
+      'tracks.sisi.bar1': 'Periode pertama',
+      'tracks.sisi.bar2': 'Kembali',
+      'tracks.edot.range': 'Sep 2026 → sekarang',
+      'tracks.btp.sub': 'Pekerjaan pertama',
+
+      'wf.id': '02 — Metode',
+      'wf.h2': 'Pipeline pengiriman yang saya jalankan di setiap fitur',
+      'wf.p': 'Dari PRD hingga MR ter-merge. Setiap tahap meninggalkan artefak di disk, sehingga sesi berikutnya melanjutkan dari keputusan terakhir tanpa membaca ulang seluruh repo.',
+      'wf.s1.h3': 'Asupan PRD — gerbang biner',
+      'wf.s1.p': 'PRD diambil dari tracker atau wiki lalu diperiksa terhadap daftar kelengkapan enam poin. READY, atau NOT READY sehingga pipeline berhenti dan mengembalikan pertanyaan terbuka ke PM. Tidak ada tebak-tebakan di atas spesifikasi yang kabur.',
+      'wf.s2.h3': 'Upstream — rencana sebelum kode',
+      'wf.s2.p': 'Bundel konteks dari kedua sisi repo, PRD, design system, dan Figma. Keputusan dikunci beserta alternatif yang ditolak. Pohon tugas dibagi ke dalam gelombang. Skenario dikatalogkan sebelum satu pun tes ditulis.',
+      'wf.s3.h3': 'Downstream — tiga mode eksekusi',
+      'wf.s3.p': 'Bundle (satu agen end-to-end), direct (berurutan di sesi utama), atau parallel (agen di git worktree terpisah, dibatasi maksimal tiga bersamaan agar branch tidak bertabrakan).',
+      'wf.s4.h3': 'Kasus uji dengan bukti nyata',
+      'wf.s4.p': 'Cakupan unit bertingkat sesuai sensitivitas domain — 80 / 90 / 95 — karena transisi status procurement menuntut ketelitian lebih tinggi daripada halaman pengaturan. Dilanjutkan tes endpoint terhadap spesifikasi API, E2E di Maestro dan Playwright, serta pengecekan langsung di browser untuk hal yang secara struktural tidak tertangkap unit test.',
+      'wf.s5.h3': 'Gerbang sebelum merge',
+      'wf.s5.p': 'Sonar KPI ≥ 90 diukur khusus pada diff. Semgrep dan Gitleaks sebelum push. Diskusi review AI diselesaikan. Tipe, tes, dan lint hijau; race detector dan regenerasi swagger di backend.',
+      'wf.s6.h3': 'Status mengikuti MR',
+      'wf.s6.p': 'Draft → Ready to Review → merged → Ready to Test → QA → Done. Kode yang selesai tapi statusnya salah akan kehilangan story points, jadi menjaga tracker tetap akurat adalah aturan, bukan sekadar kebiasaan.',
+      'wf.r1': '<strong>1 repo + 1 target branch = 1 MR.</strong> Satu commit per tiket, sehingga setiap tiket dapat di-revert secara terpisah.',
+      'wf.r2': '<strong>Cek infrastruktur bersama sebelum ngoding.</strong> Jika fitur memasang breaker, cache, atau retry budget pada komponen yang sudah dipakai fitur live, blast radius dan biaya rilis dengan flag mati dijawab lebih dulu.',
+      'wf.r3': '<strong>Keputusan terkunci menyimpan alasannya.</strong> Setiap keputusan mencatat alternatif yang ditolak, agar agen tidak diam-diam kembali ke opsi murahan di tengah implementasi.',
+      'wf.sys1.k': 'Implementasi 01',
+      'wf.sys1.h4': 'Skuad domain · 15 agen',
+      'wf.sys1.p': 'ERP enterprise diparalelkan per modul bisnis: PM/orchestrator, principal architect, IAM, procurement, warehouse, finance, assets, sales, production, frontend, DevOps, QA, dan UI/UX di atas kontrak Protobuf.',
+      'wf.sys2.k': 'Implementasi 02',
+      'wf.sys2.h4': 'Kit reusable · lintas repo',
+      'wf.sys2.p': 'Kit orchestrator, backend, frontend, dan QA yang agnostik terhadap stack lengkap dengan definisi peran, definition-of-done, dan anti-pattern, dilengkapi preset untuk Laravel + React.',
+      'wf.sys3.k': 'Implementasi 03',
+      'wf.sys3.h4': 'Standar token &amp; memori',
+      'wf.sys3.p': 'Skema tool yang ramping, pemuatan MCP sesuai kebutuhan, dan disiplin WORKLOG lintas sesi agar setiap sesi melanjutkan dari keputusan terakhir alih-alih membaca ulang repo.',
+
+      'exp.id': '03 — Pengalaman',
+      'exp.h2': 'Pengalaman — di mana karya dibangun, dan apa yang dirilis',
+      'exp.p': 'Delapan keterlibatan, diurutkan dari yang terbaru. Setiap perusahaan, studio, atau proyek lepas memuat produk, apa yang dibangun, serta dampak yang dihasilkan.',
+      'exp.edot.lede': 'Procurement enterprise multi-modul untuk perusahaan EDI nasional. Procurement, supply, QSR, dan finance masing-masing berjalan sebagai layanan Go tersendiri dengan aplikasi Next.js di atasnya.',
+      'exp.edot.desc': 'Suite procurement enterprise di atas microservice Go heksagonal dan frontend Next.js, dilengkapi notifikasi berbasis template, saved views, dan otomasi dokumen tanpa kode.',
+      'exp.sisi2.lede': 'Kembali ke SISI untuk pengiriman platform pengadaan BUMN, membangun alur persiapan tender BUMN, generasi dokumen otomatis, dan penyuntingan kolaboratif.',
+      'exp.sisi2.desc': 'Platform e-procurement end-to-end untuk Peruri: gerbang persiapan tender KKPK/D, mesin PDF dan spreadsheet otomatis dengan verifikasi QR, editor kaya fitur, dan pembaruan realtime.',
+      'exp.tbs.lede': 'Studio milik sendiri. Setiap klien sejak 2020 saya dapatkan sendiri — saya menggali kebutuhan, menulis spesifikasi, menentukan arsitektur, dan merilisnya. Proyek klien sekaligus produk internal.',
+      'exp.tbs.erp.desc': 'Purchase-to-Pay enterprise dan ERP multi-modul lintas enam repositori. Menulis layanan inti ERP dan layanan IAM, beserta kontrak Protobuf dan API gateway yang menjadi acuan layanan lain.',
+      'exp.tbs.saji.desc': 'POS restoran offline-first, kitchen display, handheld pramusaji, denah meja, QR self-order, dan inventaris multi-gudang dengan buku besar mutasi stok append-only.',
+      'exp.comodo.lede': 'Platform commerce lintas negara end-to-end untuk komoditas kelautan, mencakup storefront, CMS backoffice, dan penetapan harga multi-mata uang.',
+      'exp.comodo.desc': 'Go + Next.js untuk komoditas kelautan: storefront dengan pencarian, keranjang, checkout, dan pelacakan; CMS untuk produk, paket, pesanan → faktur, pelanggan, dan admin, didukung master mata uang dan kurs untuk harga lintas negara.',
+      'exp.astra.lede': 'Aplikasi pemantauan acara promo yang menghubungkan pengajuan proposal, persetujuan bertingkat, pelacakan anggaran per titik, dan eksekusi geografis secara langsung.',
+      'exp.astra.desc': 'Pengajuan → persetujuan → eksekusi, dengan anggaran melekat pada setiap titik promo, sehingga perbandingan anggaran rencana vs realisasi per titik tampil berdampingan dengan peta langsung lokasi acara.',
+      'exp.mjs.lede': 'Satu platform multi-tenant untuk dua sub-brand premium: Jamtangan.com dan Voila. Dimulai dari monolit PHP (Slim) dan dibangun ulang domain demi domain menjadi puluhan layanan Go independen di belakang gateway GraphQL Federation.',
+      'exp.mjs.core.desc': 'Inti microservice Go bersama yang mengisolasi alur pembayaran per brand, template notifikasi, pencarian, ingesti marketplace, dan stok terpadu melalui <span class="mono">X-Client-Id</span>.',
+      'exp.sisi1.lede': 'Aplikasi internal enterprise untuk grup semen BUMN Indonesia, dibangun end-to-end — dari skema dan API hingga antarmuka web dan mobile. Sebagian besar berupa konsolidasi: beberapa alat internal kecil disatukan menjadi sistem yang benar-benar dipakai.',
+      'exp.btp.lede': 'Pekerjaan profesional pertama, di inkubator teknologi Telkom University. Produk web skala kecil, proyek berdua, dan deployment manual.',
+
+      'contact.id': '04 — Kontak',
+      'contact.h2': 'Terbuka untuk peran senior engineering.',
+      'contact.p': 'Saat ini menjalankan tiga keterlibatan paralel, jadi saya selektif terhadap langkah berikutnya — namun jika terkait procurement, ERP, atau pengiriman berbasis AI-augmented, itulah diskusi yang saya cari.',
+
+      'ui.active': 'Aktif',
+      'ui.closed': 'Selesai',
+      'ui.company': 'Perusahaan',
+      'ui.freelance': 'Lepas',
+      'ui.studio': 'Mandiri · Studio',
+      'ui.built': 'Yang dibangun',
+      'ui.impact': 'Dampak',
+      'ui.detail': 'Detail teknis'
+    };
+
+    var META_COPY = {
+      en: {
+        title: 'Azharuddin Arrosis — Senior Software Engineer, Go & ERP',
+        desc: 'Senior software engineer in Gresik, Indonesia. Ten years of e-commerce at production scale — Go, PostgreSQL, ERP and IAM — now shipping with AI agent pipelines.'
+      },
+      id: {
+        title: 'Azharuddin Arrosis — Senior Software Engineer, Go & ERP',
+        desc: 'Senior software engineer di Gresik, Indonesia. Sepuluh tahun e-commerce skala produksi — Go, PostgreSQL, ERP dan IAM — kini membangun dengan pipeline agen AI.'
+      }
+    };
+
+    var currentLang = 'en';
+    var themeBtn = document.getElementById('theme-toggle');
+    var langBtns = document.querySelectorAll('[data-lang-btn]');
+
+    function updateThemeBtn() {
+      if (!themeBtn) return;
+      var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      themeBtn.setAttribute('aria-pressed', isDark ? 'true' : 'false');
+      if (currentLang === 'id') {
+        themeBtn.textContent = isDark ? 'Terang' : 'Gelap';
+      } else {
+        themeBtn.textContent = isDark ? 'Light' : 'Dark';
+      }
+    }
+
+    function applyTheme(t, persist) {
+      document.documentElement.setAttribute('data-theme', t);
+      var m = document.querySelector('meta[name="theme-color"]');
+      if (m) m.setAttribute('content', t === 'dark' ? '#111418' : '#F6F7F3');
+      if (persist) {
+        try { localStorage.setItem('theme', t); } catch (e) {}
+      }
+      updateThemeBtn();
+    }
+
+    function applyLang(lang, persist) {
+      if (lang !== 'id' && lang !== 'en') lang = 'en';
+      document.querySelectorAll('[data-i18n]').forEach(function (el) {
+        var key = el.getAttribute('data-i18n');
+        if (!(key in I18N_EN)) I18N_EN[key] = el.innerHTML;
+        if (lang === 'id' && key in I18N_ID) {
+          el.innerHTML = I18N_ID[key];
+        } else if (lang === 'en' && key in I18N_EN) {
+          el.innerHTML = I18N_EN[key];
+        }
+      });
+      currentLang = lang;
+      document.documentElement.lang = lang;
+      if (META_COPY[lang]) {
+        document.title = META_COPY[lang].title;
+        var md = document.querySelector('meta[name="description"]');
+        if (md) md.setAttribute('content', META_COPY[lang].desc);
+      }
+      langBtns.forEach(function (btn) {
+        btn.setAttribute('aria-pressed', btn.getAttribute('data-lang-btn') === lang ? 'true' : 'false');
+      });
+      updateThemeBtn();
+      if (persist) {
+        try { localStorage.setItem('lang', lang); } catch (e) {}
+      }
+    }
+
+    if (themeBtn) {
+      themeBtn.addEventListener('click', function () {
+        var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        applyTheme(next, true);
+        if (window.trackEvent) window.trackEvent('theme_toggle', { theme: next });
+      });
+    }
+
+    langBtns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var next = btn.getAttribute('data-lang-btn');
+        if (next === currentLang) return;
+        applyLang(next, true);
+        if (window.trackEvent) window.trackEvent('lang_switch', { language: next });
+      });
+    });
+
+    // Initialize language from ?lang= or localStorage
+    var initialLang = 'en';
+    try {
+      var qp = new URLSearchParams(location.search).get('lang');
+      if (qp === 'id' || qp === 'en') initialLang = qp;
+      else {
+        var saved = localStorage.getItem('lang');
+        if (saved === 'id' || saved === 'en') initialLang = saved;
+      }
+    } catch (e) {}
+    if (initialLang !== 'en') applyLang(initialLang, false);
+    else updateThemeBtn();
+  })();
 
   /* ── Analytics ──────────────────────────────────────────────────────────
      Every interaction worth counting pushes a named event into the GTM
