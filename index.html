@@ -57,6 +57,40 @@
   /* ── masthead ─────────────────────────────────────────── */
   .masthead{padding:clamp(32px,5vw,56px) 0 0}
 
+  /* hero: name + thesis on the left, portrait plate on the right */
+  .hero{
+    display:grid;
+    gap:clamp(26px,4vw,44px);
+    align-items:start;
+  }
+  @media (min-width:920px){
+    .hero{grid-template-columns:minmax(0,1fr) 264px}
+  }
+
+  .portrait{margin:0}
+  .portrait img{
+    display:block;
+    width:100%;
+    height:auto;
+    aspect-ratio:2 / 3;
+    object-fit:cover;
+    border:1px solid var(--rule-strong);
+    background:#E7E9E2;
+  }
+  .portrait figcaption{
+    display:flex;justify-content:space-between;gap:10px;
+    padding-top:7px;
+    font-family:"IBM Plex Mono",monospace;
+    font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;
+    color:var(--graphite);
+  }
+  @media (max-width:919px){
+    .portrait{max-width:230px}
+  }
+  @media print{
+    .portrait{max-width:150px}
+  }
+
   .topline{
     display:flex;flex-wrap:wrap;gap:12px 28px;align-items:baseline;
     justify-content:space-between;
@@ -571,14 +605,36 @@
       </span>
     </div>
 
-    <h1><span>Azharuddin</span><span class="surname">Arrosis</span></h1>
+    <div class="hero">
+      <div class="hero-copy">
+        <h1><span>Azharuddin</span><span class="surname">Arrosis</span></h1>
 
-    <p class="thesis">
-      Senior software engineer. I build production systems with AI as a partner I direct, not
-      autocomplete I lean on — agent rosters, written workflows, and gates that hold. Ten years
-      shipping e-commerce at production scale, from a PHP monolith to a multi-tenant Go platform.
-      Today: three products moving in parallel.
-    </p>
+        <p class="thesis">
+          Senior software engineer. I build production systems with AI as a partner I direct, not
+          autocomplete I lean on — agent rosters, written workflows, and gates that hold. Ten years
+          shipping e-commerce at production scale, from a PHP monolith to a multi-tenant Go platform.
+          Today: three products moving in parallel.
+        </p>
+      </div>
+
+      <figure class="portrait">
+        <picture>
+          <source
+            type="image/webp"
+            srcset="assets/portrait-f0c5c283-600.webp 600w, assets/portrait-f0c5c283-900.webp 900w"
+            sizes="264px" />
+          <img
+            src="assets/portrait-f0c5c283-600.jpg"
+            width="600"
+            height="869"
+            alt="Azharuddin Arrosis"
+            loading="eager"
+            fetchpriority="high"
+            decoding="async" />
+        </picture>
+        <figcaption><span>Gresik · GMT+7</span><span>Rev. 2026.12</span></figcaption>
+      </figure>
+    </div>
 
     <dl class="meta">
       <div>

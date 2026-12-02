@@ -1,0 +1,7 @@
+.DS_Store
+
+# Source photo — the served copies live in assets/, content-hashed.
+profile.jpg
+
+# Local dev server with live reload (bun dev.ts)
+dev.ts
