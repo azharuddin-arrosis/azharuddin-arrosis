@@ -105,11 +105,34 @@
     font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;
     color:var(--graphite);display:block;margin-bottom:5px;
   }
+  .meta dd{margin:0}
   .meta .v{font-size:.94rem;line-height:1.45}
   @media (min-width:900px){
     .meta{grid-template-columns:repeat(4,1fr);column-gap:28px}
     .meta div{border-bottom:none}
   }
+
+  /* section jump index */
+  .jump{
+    display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;
+    justify-content:space-between;
+    padding:12px 0;
+    border-bottom:1px solid var(--rule);
+    font-family:"IBM Plex Mono",monospace;
+    font-size:11px;letter-spacing:.08em;text-transform:uppercase;
+  }
+  .jump-links{display:flex;flex-wrap:wrap;gap:8px 20px}
+  .jump a{color:var(--graphite);text-decoration:none;transition:color .15s ease}
+  .jump a:hover{color:var(--accent)}
+  .jump a span{color:var(--accent);margin-right:4px}
+  .print-btn{
+    background:none;border:1px solid var(--rule-strong);border-radius:2px;
+    padding:4px 10px;cursor:pointer;
+    font-family:"IBM Plex Mono",monospace;font-size:10px;
+    letter-spacing:.1em;text-transform:uppercase;color:var(--ink);
+    transition:border-color .15s ease,color .15s ease;
+  }
+  .print-btn:hover{border-color:var(--accent);color:var(--accent)}
 
   /* ── section scaffolding ──────────────────────────────── */
   section{padding-top:var(--step)}
@@ -287,6 +310,34 @@
   .rules ul{margin:0;padding-left:18px;display:grid;gap:6px}
   .rules li::marker{color:var(--accent)}
 
+  .systems{
+    margin-top:22px;
+    display:grid;
+    gap:16px 24px;
+    padding-top:20px;
+    border-top:1px solid var(--rule);
+  }
+  @media (min-width:820px){
+    .systems{grid-template-columns:repeat(3,1fr)}
+  }
+  .sys-card .k{
+    font-family:"IBM Plex Mono",monospace;
+    font-size:10px;letter-spacing:.12em;text-transform:uppercase;
+    color:var(--accent);margin-bottom:4px;
+  }
+  .sys-card h4{
+    margin:0;
+    font-family:"Bricolage Grotesque",sans-serif;
+    font-weight:600;font-size:1rem;letter-spacing:-.01em;
+  }
+  .sys-card p{margin:6px 0 0;font-size:.89rem;color:#313840;line-height:1.55}
+  .toolchain{
+    margin-top:14px;
+    font-family:"IBM Plex Mono",monospace;
+    font-size:11px;color:var(--graphite);letter-spacing:.03em;
+  }
+  .toolchain b{color:var(--ink);font-weight:500;text-transform:uppercase;letter-spacing:.1em;font-size:10px;margin-right:8px}
+
   /* ── roles ───────────────────────────────────────────── */
   .role{
     padding:26px 0 22px;
@@ -357,6 +408,12 @@
     width:6px;height:1px;background:var(--rule-strong);
   }
   .facts b{font-weight:600;color:var(--ink)}
+  .facts .mono{
+    font-family:"IBM Plex Mono",monospace;
+    font-size:.86em;color:var(--ink);
+    background:#EDEFE9;border:1px solid #E2E5DD;
+    padding:1px 5px;border-radius:3px;
+  }
 
   .role details{margin-top:14px;border-top:1px dashed var(--rule)}
   .role summary{
@@ -487,8 +544,8 @@
     body{font-size:10.5pt;line-height:1.45}
     .wrap{width:auto;margin:0;padding:0}
     .topline a::after{content:" (" attr(href) ")";font-size:8pt}
-    .tracks,.bar-area{display:none}
-    .role,.group,.stage{break-inside:avoid}
+    .jump,.tracks,.bar-area{display:none}
+    .role,.group,.stage,.sys-card{break-inside:avoid}
     section{padding-top:22px}
     .chip{border-color:#999}
     .contact a{border:none;padding:0;background:none !important;color:#000 !important}
@@ -525,29 +582,40 @@
 
     <dl class="meta">
       <div>
-        <span class="k">Role</span>
-        <div class="v">Senior Software Engineer<br />AI-augmented · Go · TypeScript</div>
+        <dt class="k">Role</dt>
+        <dd class="v">Senior Software Engineer<br />AI-augmented · Go · TypeScript</dd>
       </div>
       <div>
-        <span class="k">Based</span>
-        <div class="v">Gresik, East Java, Indonesia<br />Remote, GMT+7</div>
+        <dt class="k">Based</dt>
+        <dd class="v">Gresik, East Java, Indonesia<br />Remote, GMT+7</dd>
       </div>
       <div>
-        <span class="k">Status</span>
-        <div class="v">3 concurrent engagements<br />TBS · eDOT · SISI</div>
+        <dt class="k">Status</dt>
+        <dd class="v">3 concurrent engagements<br />TBS · eDOT · SISI</dd>
       </div>
       <div>
-        <span class="k">Contact</span>
-        <div class="v"><a href="mailto:azharoce@gmail.com">azharoce@gmail.com</a><br /><a href="https://www.linkedin.com/in/azharoce">linkedin.com/in/azharoce</a></div>
+        <dt class="k">Contact</dt>
+        <dd class="v"><a href="mailto:azharoce@gmail.com">azharoce@gmail.com</a><br /><a href="https://www.linkedin.com/in/azharoce">linkedin.com/in/azharoce</a></dd>
       </div>
     </dl>
+
+    <nav class="jump" aria-label="Sections">
+      <div class="jump-links">
+        <a href="#tracks"><span>01</span>Tracks</a>
+        <a href="#workflow"><span>02</span>Method</a>
+        <a href="#experience"><span>03</span>Experience</a>
+        <a href="#portfolio"><span>04</span>Portfolio</a>
+        <a href="#contact"><span>05</span>Contact</a>
+      </div>
+      <button type="button" class="print-btn" onclick="window.print()">Print / PDF</button>
+    </nav>
   </header>
 
   <!-- ─────────────────────────────────────────────── 01 -->
   <section id="tracks">
     <div class="head">
       <div class="id">01 — Tracks</div>
-      <h2>Nine years, three of them concurrent</h2>
+      <h2>Ten years, three of them concurrent</h2>
       <p>Each bar is a real engagement. Two of them overlapped in 2026 — that overlap is the point, not an accident of formatting.</p>
     </div>
 
@@ -585,7 +653,7 @@
       <div class="lane">
         <div class="who">eDOT<small>eSuite eProcurement</small><span class="mobile-range">Sept 2026 → present</span></div>
         <div class="bar-area">
-          <div class="bar is-live" style="grid-column:11 / 12"></div>
+          <div class="bar is-live" style="grid-column:11 / 12"><span>eSuite</span></div>
         </div>
       </div>
 
@@ -669,6 +737,25 @@
         <li><strong>Locked decisions keep their reason.</strong> Each one records the alternative that was rejected, so an agent can't quietly drift back to the cheaper option mid-implementation.</li>
       </ul>
     </div>
+
+    <div class="systems">
+      <div class="sys-card">
+        <div class="k">Implementation 01</div>
+        <h4>Domain squad · 15 agents</h4>
+        <p>Enterprise ERP parallelized by business module: PM/orchestrator, principal architect, IAM, procurement, warehouse, finance, assets, sales, production, frontend, DevOps, QA and UI/UX over Protobuf contracts.</p>
+      </div>
+      <div class="sys-card">
+        <div class="k">Implementation 02</div>
+        <h4>Reusable kit · any repo</h4>
+        <p>Stack-agnostic orchestrator, backend, frontend and QA kit with role definitions, definition-of-done and anti-patterns, shipped with presets for Laravel + React.</p>
+      </div>
+      <div class="sys-card">
+        <div class="k">Implementation 03</div>
+        <h4>Token &amp; memory standard</h4>
+        <p>Slim tool schemas, on-demand MCP loading and a cross-session WORKLOG discipline so every session resumes from the last decision instead of re-reading the repo.</p>
+      </div>
+    </div>
+    <p class="toolchain"><b>Toolchain</b>opencode · Claude Code · Antigravity · gemini-cli · Pi · MCP (context7, OpenProject, Figma) · YouTrack · Plane · Jira</p>
   </section>
 
   <!-- ─────────────────────────────────────────────── 03 -->
@@ -759,16 +846,21 @@
           <li>Go</li><li>Fiber</li><li>gRPC</li><li>grpc-gateway</li><li>PostgreSQL</li><li>Redis</li><li>RabbitMQ</li><li>JWT Ed25519</li><li>Nuxt 4</li><li>Vue 3</li><li>TypeScript</li><li>Tailwind</li><li>Next.js</li><li>Docker</li><li>K3s</li><li>SonarQube</li>
         </ul>
         <ul class="facts">
-          <li><b>TBS ERP — enterprise Purchase-to-Pay.</b> Procurement, logistics, accounting and fixed assets behind one gateway, with a separate IAM service (dynamic RBAC, Ed25519 JWT, gRPC auth) and Protobuf contracts between services.</li>
-          <li><b>comodo.id — cross-border commerce.</b> Go + Next.js for marine commodities: admin for catalog, orders, RBAC, inventory, payments and reporting; storefront with search, cart, checkout and tracking.</li>
-          <li><b>Astra International — event monitoring.</b> Submission → approval flow with a live map for the operations team.</li>
+          <li><b>TBS ERP — Purchase-to-Pay across six repos.</b> API gateway, IAM/UAM, ERP core, Protobuf contracts, Nuxt frontend. I authored the ERP core service — eight Go modules behind hexagonal ports and adapters — and the IAM service on top of it.</li>
+          <li><b>Procurement, end to end.</b> Requisition → PO (including PO raised straight from a BAHP award) → amendment with a stated reason and a delta view → three-way match on goods receipt, invoice and PO, with tolerance and dispute clearing. Blanket orders with allocation, RFI questionnaires scored by weight and shortlisted into RFQ in one click, vendor onboarding with registration periods and a provisional credit limit.</li>
+          <li><b>IAM treated as a product.</b> Multi-tenant schemas, company hierarchy, module subscriptions, hierarchical menus, role and per-user privilege overrides, separation-of-duties checks, and an approval engine with ANY_ONE / ALL / N_OF_M consensus plus PLT delegation.</li>
+          <li><b>comodo.id — cross-border commerce.</b> Go + Next.js for marine commodities: storefront with search, cart, checkout and tracking; CMS for products, packages, orders → invoice, customers, admin users, and a currency + exchange-rate master that keeps cross-border pricing honest.</li>
+          <li><b>Astra International — promo event monitoring.</b> Submission → approval → execution, with the budget attached to each promo point, so planned versus realised spend per point sits next to a live map of where the events are.</li>
         </ul>
         <details>
           <summary>Build detail</summary>
           <table class="tbl">
             <tbody>
+              <tr><td>Repos</td><td>Workspace orchestrator · API gateway · IAM service · ERP core · Protobuf contracts · Nuxt frontend</td></tr>
+              <tr><td>Modules</td><td>organization · procurement · logistics · accounting · treasury · assets · sales · manufacturing</td></tr>
               <tr><td>Backend</td><td>Go · hexagonal · Fiber v2 · gRPC + grpc-gateway</td></tr>
-              <tr><td>Auth</td><td>JWT Ed25519 · dynamic RBAC · separate IAM service</td></tr>
+              <tr><td>Data</td><td>PostgreSQL multi-tenant schemas · 22 migrations · Redis · RabbitMQ</td></tr>
+              <tr><td>Auth</td><td>JWT Ed25519 · dynamic RBAC · approval engine (ANY_ONE / ALL / N_OF_M) · PLT delegation · SoD</td></tr>
               <tr><td>Frontend</td><td>Nuxt 3/4 · Vue 3 · TypeScript · Tailwind · universal DataGrid</td></tr>
               <tr><td>Ops</td><td>Docker Compose · K3s · OpenObserve · OpenTelemetry</td></tr>
               <tr><td>Quality</td><td>SonarQube · golangci-lint · coverage floor on money-moving modules</td></tr>
@@ -864,9 +956,15 @@
         <table class="tbl">
           <thead><tr><th>Product</th><th>What it is</th><th>Stack</th></tr></thead>
           <tbody>
-            <tr><td>TBS ERP (E-Proc TGM)</td><td>Enterprise Purchase-to-Pay: IAM/UAM, procurement, logistics, accounting, fixed assets, gRPC contracts, Nuxt 3 / Vue 3 frontend across six repos</td><td class="mono">Go · Nuxt · Vue</td></tr>
-            <tr><td>comodo.id</td><td>Cross-border e-commerce for marine commodities — admin and storefront</td><td class="mono">Go · Next.js</td></tr>
-            <tr><td>Astra International — SO Imam Bonjol</td><td>Event monitoring: submission → approval with a live map</td><td class="mono">Maps · Approvals</td></tr>
+            <tr><td>TBS ERP — ERP core</td><td>Eight Go modules: organization, procurement, logistics, accounting, treasury, assets, sales, manufacturing. Hexagonal ports &amp; adapters, 22 SQL migrations on a multi-tenant PostgreSQL</td><td class="mono">Go · hexagonal</td></tr>
+            <tr><td>TBS ERP — Procurement</td><td>Requisition → PO → amendment → three-way match. Blanket orders with allocation, RFI weighted scoring, RFQ quotations, purchase returns, vendor registration periods, provisional limit guard</td><td class="mono">Go · PostgreSQL</td></tr>
+            <tr><td>TBS ERP — IAM / UAM</td><td>Dynamic RBAC, hierarchical menus, module subscription, privilege overrides, separation-of-duties checks, approval engine with ANY_ONE / ALL / N_OF_M consensus and PLT delegation, audit trail</td><td class="mono">Go · Ed25519 JWT</td></tr>
+            <tr><td>TBS ERP — Logistics</td><td>Item/SKU catalog with category tree and UOM, warehouses and storage locations, goods receipt (LPB), stock card, transfers, dispatches, stock opname, QC quarantine</td><td class="mono">Go · gRPC</td></tr>
+            <tr><td>TBS ERP — Finance &amp; assets</td><td>COA → journal → general ledger → trial balance, AP payment vouchers, AR invoices and receipts, cash budget, bank reconciliation, employee loans, fixed assets and heavy-equipment fleet</td><td class="mono">Go · PostgreSQL</td></tr>
+            <tr><td>TBS ERP — Platform</td><td>API gateway with proxy and rate limiter, Protobuf contracts between services, Nuxt 4 / Vue 3 frontend with a universal DataGrid, K3s + OpenObserve</td><td class="mono">Gateway · Nuxt</td></tr>
+            <tr><td>comodo.id — Storefront</td><td>Cross-border storefront for marine commodities: catalog and search, cart, checkout, order tracking</td><td class="mono">Next.js</td></tr>
+            <tr><td>comodo.id — CMS</td><td>Back office for products, packages, orders → invoice, customers and admin users, with a currency and exchange-rate master behind cross-border pricing</td><td class="mono">Next.js · Go</td></tr>
+            <tr><td>Astra International — SO Imam Bonjol</td><td>Promo event monitoring for the motorcycle network: proposal submitted per promo point with its own budget line, tiered approval, then execution tracked as planned vs realised spend per point on a live map</td><td class="mono">Maps · Approvals</td></tr>
           </tbody>
         </table>
       </details>
@@ -914,8 +1012,10 @@
             <tr><td>Voila — Storefront</td><td>Second brand on the same multi-tenant core</td><td class="mono">Multi-tenant</td></tr>
             <tr><td>XMS — Catalyst Backoffice</td><td>Products, orders, content and RBAC across brands</td><td class="mono">React · RBAC</td></tr>
             <tr><td>XMS — Multi-Tenant</td><td>Tenant switcher and per-brand isolation on X-Client-Id</td><td class="mono">Isolation</td></tr>
-            <tr><td>POS — Jamtangan / Voila</td><td>Point-of-sale for physical stores with stock sync and channel tracking</td><td class="mono">POS · Omnichannel</td></tr>
-            <tr><td>Internal Tools</td><td>Operational tooling for orders, content and config, shared across brands</td><td class="mono">Backoffice</td></tr>
+            <tr><td>POS — Jamtangan</td><td>Point-of-sale for physical stores with stock sync and channel source tracking</td><td class="mono">POS · Omnichannel</td></tr>
+            <tr><td>POS — Voila</td><td>Voila POS on the same engine, configured per tenant</td><td class="mono">POS · Multi-tenant</td></tr>
+            <tr><td>Internal Tools — Jamtangan</td><td>Operational internal tooling: order, content and config management</td><td class="mono">Internal Tools · Backoffice</td></tr>
+            <tr><td>Internal Tools — Voila</td><td>Voila operational panel, sharing components with the Jamtangan tools</td><td class="mono">Internal Tools · Ops</td></tr>
             <tr><td>Reseller — Voila</td><td>Reseller portal: orders, special pricing, performance</td><td class="mono">B2B</td></tr>
             <tr><td>Inventory Management</td><td>Multi-location stock, ERP integration, fulfillment</td><td class="mono">Supply chain</td></tr>
           </tbody>
@@ -951,7 +1051,7 @@
   </section>
 
   <!-- ─────────────────────────────────────────────── 05 -->
-  <footer>
+  <footer id="contact">
     <div class="fid">05 — Contact</div>
     <div class="fbody">
       <h2>Open to senior engineering work.</h2>
