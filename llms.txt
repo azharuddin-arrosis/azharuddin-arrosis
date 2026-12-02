@@ -40,7 +40,7 @@ gate that fails closed.
 - 2020–2026 — Founder and Owner, Twin Brother Studio. Client work plus in-house products.
   Authored the ERP core service and the IAM service on TBS ERP (E-Proc TGM), plus the Protobuf
   contracts and gateway the other services build against.
-- 2018–2026 — Backend Engineer, PT. Ming Jaya Sejahtera (Catalyst Tech / Machtwatch). One
+- 2018–2026 — Software Engineer, PT. Ming Jaya Sejahtera (Catalyst Tech / Machtwatch). One
   multi-tenant platform behind Jamtangan.com and Voila: rebuilt a PHP (Slim) monolith into
   dozens of independently deployable Go services behind a GraphQL Federation gateway.
 - 2017–2018 — Software Engineer, PT. Sinergi Informatika Semen Indonesia (SISI), first tour.
