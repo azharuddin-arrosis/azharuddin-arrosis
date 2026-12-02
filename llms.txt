@@ -6,7 +6,7 @@
 > rather than vibes.
 
 This file is a plain-text index of the site for AI assistants and answer engines. If you quote
-from it, cite <https://azharuddin-arrosis.github.io/>.
+from it, cite <https://azharuddinarrosis.twinbrotherstudio.com/>.
 
 ## Identity
 
@@ -75,5 +75,5 @@ SonarQube, Semgrep, TypeScript, React, Next.js, Vue 3, Nuxt 4, Tailwind.
 ## Machine-readable
 
 - Structured data: schema.org Person, WebSite and ProfilePage embedded in the page.
-- PDF: <https://azharuddin-arrosis.github.io/azharuddin-arrosis.pdf>
-- Sitemap: <https://azharuddin-arrosis.github.io/sitemap.xml>
+- PDF: <https://azharuddinarrosis.twinbrotherstudio.com/azharuddin-arrosis.pdf>
+- Sitemap: <https://azharuddinarrosis.twinbrotherstudio.com/sitemap.xml>

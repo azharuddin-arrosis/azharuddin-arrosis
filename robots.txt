@@ -35,4 +35,4 @@ Allow: /
 User-agent: Bingbot
 Allow: /
 
-Sitemap: https://azharuddin-arrosis.github.io/sitemap.xml
+Sitemap: https://azharuddinarrosis.twinbrotherstudio.com/sitemap.xml
